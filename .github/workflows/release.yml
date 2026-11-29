@@ -1,0 +1,34 @@
+# Baut bei jedem Versions-Tag (v*) die Zip und legt ein GitHub-Release mit module.json an.
+# Foundry lädt Updates über: releases/latest/download/module.json
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version prüfen
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          VER=$(jq -r .version module.json)
+          if [ "$TAG" != "$VER" ]; then echo "Tag v$TAG passt nicht zu module.json ($VER)"; exit 1; fi
+
+      - name: Zip bauen
+        run: git archive --format=zip -o impcraft-merchant.zip HEAD -- . ':!.github'
+
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES=$(awk '/^## Änderungen/{f=1;next} f&&/^- \*\*/{print;exit}' README.md)
+          gh release create "$GITHUB_REF_NAME" impcraft-merchant.zip module.json \
+            --title "$GITHUB_REF_NAME – Impcraft · Händler" \
+            --notes "${NOTES:-Siehe README}"$'\n\nManifest: https://github.com/impcraft-vtt/impcraft-merchant/releases/latest/download/module.json'
