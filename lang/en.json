@@ -1,0 +1,523 @@
+{
+  "DQM": {
+    "Settings": {
+      "RespectHours": {
+        "Name": "Respect opening hours",
+        "Hint": "Shops are only open during their opening hours. Uses Foundry world time (dnd5e calendar or Calendaria). Off: shops are always open."
+      },
+      "SpellPrices": {
+        "Name": "Spellcasting service prices (gp)",
+        "Hint": "Price in gold per spell level, comma separated, starting with cantrips (level 0)."
+      },
+      "TradeRange": {
+        "Name": "Range for giving & trading (squares)",
+        "Hint": "How close must both characters' tokens be? 0 = anywhere, even without tokens on the scene."
+      },
+      "TradeInCombat": {
+        "Name": "Allow giving & trading in combat",
+        "Hint": "Off: giving and trading are locked during an active combat involving either character."
+      }
+    },
+    "UI": {
+      "MerchantConfig": "Merchant",
+      "Shop": "Shop",
+      "WalletOf": "Purse · {name}",
+      "NoBuyer": "No character",
+      "NoBuyerPlayer": "You have no assigned character. Select a token or ask the GM to assign you a character.",
+      "NoBuyerGM": "GM view: select a player character's token to trade on their behalf.",
+      "ClosedNote": "The shop is closed right now.",
+      "ClosedGM": "The shop is closed by its opening hours right now (locked for players).",
+      "RangeNote": "You are too far away. Move closer to the merchant.",
+      "Hours": "Open {open}–{close}",
+      "PassiveInsight": "Passive Insight {value}",
+      "OpenNow": "Open",
+      "ClosedNow": "Closed",
+      "ClosedGMManual": "You closed the shop (locked for players)."
+    },
+    "Tab": {
+      "Buy": "Buy",
+      "Sell": "Sell",
+      "Services": "Services",
+      "GM": "GM"
+    },
+    "Col": {
+      "Damage": "Damage",
+      "AC": "AC",
+      "ACShort": "AC",
+      "ACValue": "AC {value}",
+      "Effect": "Effect",
+      "Weight": "Weight",
+      "Stock": "Stock",
+      "Price": "Price",
+      "Value": "Value",
+      "Rate": "Rate",
+      "Qty": "Qty",
+      "Offer": "Offer",
+      "Level": "Level",
+      "Duration": "Duration",
+      "OfferAll": "Offer"
+    },
+    "Category": {
+      "weapon": "Weapons",
+      "armor": "Armor & Shields",
+      "potion": "Potions",
+      "scroll": "Scrolls",
+      "consumable": "Consumables",
+      "tool": "Tools",
+      "gear": "Gear",
+      "treasure": "Treasure",
+      "loot": "Loot"
+    },
+    "Mood": {
+      "friendly": "Mood: friendly",
+      "irritated": "Mood: irritated",
+      "angry": "Mood: angry"
+    },
+    "Buy": {
+      "Search": "Search wares …",
+      "Empty": "The merchant has nothing on offer right now.",
+      "EmptyGM": "No wares yet. Open the configuration in the GM tab and drag items from compendiums into the stock.",
+      "AddTip": "Add to cart",
+      "TooExpensive": "too expensive",
+      "NoDescription": "The compendium item has no description.",
+      "Hidden": "hidden from players",
+      "All": "All"
+    },
+    "Cart": {
+      "Title": "Cart",
+      "Empty": "Use + to add wares. Click a row to read the rules text.",
+      "Discount": "Haggling discount",
+      "Surcharge": "Surcharge (angry)",
+      "Total": "Total",
+      "After": "Left in purse",
+      "Pay": "Pay"
+    },
+    "Pill": {
+      "Stealth": "Stealth disadvantage",
+      "Strength": "Strength {value}",
+      "Magic": "Magical",
+      "Attunement": "Attunement",
+      "Bundle": "{n} pcs"
+    },
+    "Compare": {
+      "Weapon": "max. damage compared to your {name}",
+      "Armor": "compared to your {name} (AC {ac})",
+      "NoArmor": "compared to unarmored (AC {ac})"
+    },
+    "Sell": {
+      "Buys": "{name} buys:",
+      "BuysNothing": "buys nothing",
+      "Cash": "Shop funds",
+      "Unlimited": "unlimited",
+      "CashLow": "funds low",
+      "Inventory": "Your inventory · {name}",
+      "Nothing": "Nothing you could sell.",
+      "Tip": "Sell (Shift: whole stack)",
+      "Unidentified": "Unidentified item",
+      "NotTradeable": "not tradeable",
+      "Equipped": "equipped",
+      "InWork": "currently being worked on",
+      "NotBuying": "does not buy {cat}",
+      "NoMagic": "does not buy magic items",
+      "Worthless": "worthless",
+      "TipStack": "Sell – choose quantity",
+      "QtyTitle": "Sell: {name}",
+      "QtyLabel": "How many? (1–{max})",
+      "QtyTotal": "Proceeds",
+      "PerBundle": "per {n}",
+      "HaggleEffect": "{v} % from haggling"
+    },
+    "Haggle": {
+      "Button": "Haggle",
+      "Done": "Haggled: {pct} %",
+      "Title": "Haggle with {name}",
+      "Intro": "How do you want to lower the price? You roll yourself against the passive Wisdom (Insight) of {owner}. One attempt per day.",
+      "Rules": "DC+5 or more: 15 % off · DC or more: 10 % · just short: nothing · 5 or more short: +10 % surcharge. Natural 20: 20 % off, natural 1: +10 %. Intimidation sours the mood even on a success.",
+      "Result": {
+        "Crit": "Critical success: 20 % off",
+        "Fumble": "Fumble: +10 % surcharge",
+        "Great": "Great success: 15 % off",
+        "Success": "Success: 10 % off",
+        "Fail": "The merchant stays firm",
+        "Bad": "Angered: +10 % surcharge"
+      }
+    },
+    "Service": {
+      "Kind": {
+        "instant": "Services",
+        "order": "Orders with waiting time",
+        "spell": "Spellcasting"
+      },
+      "Orders": "Your orders here",
+      "Ready": "ready",
+      "Pickup": "Pick up",
+      "ReadyIn": "ready in {days} day(s)",
+      "LevelN": "Level {level}",
+      "Days": "{days} day(s)",
+      "Now": "immediately",
+      "Ritual": "Ritual",
+      "NoTarget": "No suitable item in your inventory",
+      "BookTip": "Book",
+      "Target": {
+        "weapon": "Target: a weapon from your inventory",
+        "armor": "Target: armor from your inventory",
+        "unidentified": "Target: an unidentified item"
+      },
+      "Preset": {
+        "repair": {
+          "Name": "Repair gear",
+          "Desc": "Notches, dents and torn straps – done on the spot."
+        },
+        "fitArmor": {
+          "Name": "Fit armor",
+          "Desc": "Fits armor from your inventory to your body."
+        },
+        "silver": {
+          "Name": "Silver a weapon",
+          "Desc": "Coats a weapon from your inventory with silver (silvered property)."
+        },
+        "identifyPoison": {
+          "Name": "Identify poison",
+          "Desc": "Examines a sample and names the poison and its antidote."
+        },
+        "brewOrder": {
+          "Name": "Made to order",
+          "Desc": "Cheaper than from stock, but ready later."
+        }
+      }
+    },
+    "GM": {
+      "Actions": "Actions",
+      "Configure": "Configure merchant",
+      "Restock": "Roll restock now",
+      "ShowAll": "Show shop to all players",
+      "ResetHaggle": "Reset haggling & mood",
+      "Undo": "Undo last transaction",
+      "Status": "Status",
+      "StockCount": "Stock entries: {n}",
+      "OpenOrders": "Open orders: {n}",
+      "Log": "Transactions",
+      "NoLog": "No transactions yet.",
+      "NowOpen": "Currently open for players.",
+      "NowClosed": "Currently closed for players.",
+      "Hide": "Hide from players",
+      "Unhide": "Show to players",
+      "Remove": "Remove from stock",
+      "RemoveTitle": "Remove ware",
+      "RemoveText": "Remove “{name}” from the stock?",
+      "Open": "Open",
+      "Closed": "Closed",
+      "AutoHours": "Opening hours automatically ({open}–{close})",
+      "Sign": "Sign at the door"
+    },
+    "Log": {
+      "Day": "Day",
+      "Buy": "Purchase",
+      "Sell": "Sale",
+      "Haggle": "Haggling",
+      "Service": "Service",
+      "Undo": "Undo",
+      "Restock": "Restock"
+    },
+    "Chat": {
+      "Pays": "{name} pays",
+      "Receives": "{name} receives",
+      "SellFlavor": "{owner} inspects the {item} critically and nods.",
+      "HaggleTitle": "Haggling: {skill}",
+      "HaggleFlavor": "{name} tries to talk {owner} down.",
+      "HaggleRoll": "Roll: {total}",
+      "OrderTaken": "Order accepted: {service} {target}",
+      "OrderReady": "Ready in {days} day(s).",
+      "OrderIsReady": "The order “{service}” for {name} is ready.",
+      "Identify": "{owner} lays hands on the item and murmurs the formula. {old} is a {name}.",
+      "CastsSpell": "{owner} casts {spell} (level {level}) for {name}.",
+      "ServiceDone": "{owner} takes care of it: {service}.",
+      "Pickup": "{name} picks up the order: {service}.",
+      "PickupSilver": "{owner} hands over the freshly silvered {item}.",
+      "PickupItem": "{owner} hands over: {item}.",
+      "RestockTitle": "Restock: {name}",
+      "RestockNone": "The tables yielded nothing new.",
+      "Undone": "The GM undid: {label}"
+    },
+    "Notify": {
+      "NoGM": "No GM is online. Trading requires an active GM.",
+      "Timeout": "No answer from the GM – please try again.",
+      "NoMerchant": "This is not a merchant.",
+      "NoBuyer": "No character selected for trading.",
+      "NotOwner": "You do not own this character.",
+      "Closed": "The shop is closed.",
+      "OutOfRange": "You are too far away.",
+      "OutOfStock": "The merchant doesn't have that many.",
+      "ItemMissing": "This ware no longer exists.",
+      "EmptyCart": "The cart is empty.",
+      "NoFunds": "Not enough money.",
+      "NoCash": "The shop is out of funds.",
+      "HaggleUsed": "You already haggled today.",
+      "NoTarget": "Please choose an item.",
+      "NotReady": "The order is not ready yet.",
+      "Bought": "Purchase complete.",
+      "Sold": "Sold.",
+      "ServiceBooked": "Service booked.",
+      "PickedUp": "Order picked up.",
+      "NothingToUndo": "Nothing to undo.",
+      "HaggleReset": "Haggling and mood reset.",
+      "Shown": "The shop was shown to all players.",
+      "SoldN": "Sold {qty}× {name}.",
+      "UndoNoFunds": "{name} no longer has enough money to return {amount} – undo cancelled."
+    },
+    "Config": {
+      "Title": "Merchant: {name}",
+      "Enabled": "Active merchant",
+      "Save": "Save",
+      "Saved": "Merchant saved.",
+      "Tab": {
+        "general": "General",
+        "stock": "Stock",
+        "buy": "Buying",
+        "restock": "Restock",
+        "services": "Services"
+      },
+      "Theme": "Merchant type (theme)",
+      "ThemeDefaults": "Apply theme buying rules & services",
+      "ThemeApplied": "Theme defaults applied.",
+      "OwnBanner": "Own shop image",
+      "ThemeBanner": "Theme banner",
+      "PickBanner": "Choose shop image",
+      "ClearBanner": "Remove shop image",
+      "BannerHint": "Shop image: 2000 × 450 px. Portrait and name sit bottom left, keep the subject to the right.",
+      "PortraitHint": "The merchant portrait is this actor's image. On the map each token shows its own token image – e.g. a house on the city map and the portrait in the interior scene.",
+      "Open": "Opens at (hour)",
+      "Close": "Closes at (hour)",
+      "Range": "Range (squares)",
+      "IgnoreRange": "Ignore range",
+      "PriceFactor": "Price factor (1 = list price)",
+      "Cash": "Shop funds (gp)",
+      "UnlimitedCash": "Unlimited funds",
+      "HoursHint": "Opening hours only apply if enabled in the module settings.",
+      "DropStock": "Drag items from compendiums or the item directory here (folders work too).",
+      "NoStock": "No wares yet.",
+      "Missing": "Not found",
+      "Bought": "bought",
+      "Infinite": "Unlimited",
+      "HiddenTip": "Hidden from players",
+      "LockedTip": "Keep when rerolling",
+      "BuyHint": "What does the merchant buy, and at what percentage of the list price?",
+      "BuyMagic": "Buys magic items",
+      "DropTables": "Drag roll tables here. Results must reference items.",
+      "NoTables": "No tables set.",
+      "Draws": "Draws",
+      "RestockMode": "Restock",
+      "ModeFill": "Fill up (add to stock)",
+      "ModeReroll": "Reroll (replace stock)",
+      "RestockAuto": "Automatic",
+      "Auto": {
+        "daily": "every day",
+        "weekly": "every week",
+        "manual": "button only"
+      },
+      "RestockHint": "Automatic restock runs when the world time crosses into a new day. Unlimited and locked wares are kept when rerolling.",
+      "RestockNow": "Save & roll restock now",
+      "Services": "Services",
+      "NoServices": "No services yet.",
+      "AddCustom": "Custom service",
+      "NewService": "New service",
+      "Price": "Price (gp)",
+      "Days": "Days",
+      "Description": "Description",
+      "Kind": "Kind",
+      "GiveItem": "Ware",
+      "GivePrice": "Price: 80 % of the ware",
+      "Spells": "Spellcasting services",
+      "DropSpells": "Drag spells from a compendium here.",
+      "SpellHint": "The price depends on the spell level (module settings). “Identify” reveals the buyer's unidentified items.",
+      "WrongDrop": "That doesn't belong here."
+    },
+    "Theme": {
+      "smith": {
+        "Name": "Smith / Weaponsmith",
+        "Greet": {
+          "friendly": "“Come in, the forge is hot. What'll it be?”|“Good blade, bad blade – I only sell good ones.”",
+          "irritated": "“Hm. Buy something or let me work.”",
+          "angry": "“You again. Prices are higher today. For you.”"
+        },
+        "Purchase": "{owner} wipes his hands on his apron and slides the wares across the anvil."
+      },
+      "arcane": {
+        "Name": "Magic shop",
+        "Greet": {
+          "friendly": "“The stars said you would come. Have a look around.”|“Careful with the scrolls – some of them bite.”",
+          "irritated": "“I sense impatience. Mine or yours?”",
+          "angry": "“Haggling with me? Bold. Prices have gone up.”"
+        },
+        "Purchase": "{owner} wraps everything in star-embroidered cloth and whispers: “May they serve you.”"
+      },
+      "alchemy": {
+        "Name": "Alchemist",
+        "Greet": {
+          "friendly": "“Don't touch, that's still bubbling! What are you after?”|“Freshly brewed, almost no side effects, guaranteed.”",
+          "irritated": "“Hmph. I have three cauldrons on the fire.”",
+          "angry": "“For you it's surcharge potions only.”"
+        },
+        "Purchase": "{owner} packs the vials in straw. “Keep them cool! And don't shake them!”"
+      },
+      "general": {
+        "Name": "General store",
+        "Greet": {
+          "friendly": "“Welcome! Whatever you need, I've got it – or can get it.”|“Rope, torches, rations? Come in!”",
+          "irritated": "“Yes, yes. What do you want?”",
+          "angry": "“No friendly prices today.”"
+        },
+        "Purchase": "{owner} ties everything into a neat bundle and nods, satisfied."
+      }
+    },
+    "Give": {
+      "Menu": "Give to …",
+      "Title": "Give: {name}",
+      "To": "To",
+      "Qty": "Quantity (1–{max})",
+      "Button": "Offer",
+      "Waiting": "Offer sent – waiting for an answer …",
+      "AskTitle": "Gift",
+      "AskText": "<b>{giver}</b> wants to give <b>{recipient}</b> {what}. Accept?",
+      "Declined": "{name} declined.",
+      "Done": "Given to {name}.",
+      "ChatTitle": "Handover",
+      "ChatText": "{giver} gives {recipient} {what}.",
+      "CoinsLegend": "Amount",
+      "CoinsButton": "Give coins",
+      "CoinsMenu": "Give coins …",
+      "CoinsTitle": "Give coins",
+      "CoinsHave": "You have {amount}."
+    },
+    "Trade": {
+      "Header": "Trade",
+      "MenuTitle": "Trade",
+      "Partner": "With whom?",
+      "Start": "Offer a trade",
+      "Waiting": "Invitation sent – waiting for an answer …",
+      "AskTitle": "Trade offer",
+      "AskText": "<b>{a}</b> wants to trade with <b>{b}</b>. Open the trade window?",
+      "Accept": "Accept",
+      "Decline": "Decline",
+      "Declined": "{name} doesn't want to trade right now.",
+      "Title": "Trade",
+      "Agreed": "agreed",
+      "Waits": "negotiating …",
+      "EmptyOffer": "Nothing offered yet.",
+      "RemoveTip": "Offer less (Shift: all)",
+      "AddTip": "Offer (Shift: whole stack)",
+      "YourInventory": "Your inventory",
+      "NoItems": "Nothing tradeable (unequip items first).",
+      "YourCoins": "Your coins on offer",
+      "Have": "you have {amount}",
+      "Hint": "Every change is a counteroffer and resets both agreements. The trade happens only when both agree.",
+      "AgreeButton": "Agree",
+      "Withdraw": "Withdraw agreement",
+      "CancelButton": "Cancel",
+      "Cancelled": "Trade cancelled by {name}.",
+      "Done": "Trade complete.",
+      "ChatTitle": "Trade complete",
+      "Gives": "gives",
+      "Nothing": "nothing",
+      "Gone": "This trade no longer exists.",
+      "NotYours": "This is not your trade.",
+      "NoPartner": "Trade partner not found.",
+      "NotOnline": "The player of {name} is not online.",
+      "NoCandidates": "No other player character with an active player found.",
+      "InCombat": "You can't trade during combat.",
+      "NotOnScene": "Both characters need a token on the scene.",
+      "TooFar": "You are too far apart (max. {range} squares).",
+      "ItemGone": "This item is no longer there.",
+      "Equipped": "{name} is equipped – unequip it first.",
+      "ContainerFull": "{name} is not empty – empty it first.",
+      "NotEnough": "There aren't that many {name}.",
+      "NoCoins": "{name} doesn't have enough coins.",
+      "NPC": "NPC – the GM decides",
+      "SelfTrade": "You can't trade with yourself.",
+      "PickTokenGM": "Select the token of the NPC you want to trade for first.",
+      "NoOwnActor": "You don't own a character you could trade with.",
+      "WhoTitle": "Who are you trading for?",
+      "WhoLabel": "Character",
+      "Continue": "Continue",
+      "EmptyOfferDrop": "Nothing offered yet – add items with + or drag them here from your character sheet.",
+      "DropOwnOnly": "You can only offer items from your own inventory.",
+      "DropNotTradeable": "“{name}” can't be handed over right now (equipped, a filled container or worthless).",
+      "DropQtyTitle": "Offer {name}",
+      "DropQty": "How many? (1–{max})",
+      "DropOk": "Offer"
+    },
+    "Token": {
+      "Range": "Merchant range (squares)",
+      "RangeHint": "This token only. Empty = value from the merchant configuration."
+    },
+    "Closed": {
+      "Title": "Closed",
+      "DefaultSign": "Closed today.",
+      "HoursSign": "Open from {open} to {close}.",
+      "Pickup": "You have {n} open order(s) here – pickup is not possible right now.",
+      "Preset": {
+        "Sick": "Closed due to illness.",
+        "Mourning": "Death in the family – closed.",
+        "Inventory": "Closed for stocktaking.",
+        "Travel": "Travelling – back in three days.",
+        "Back": "Back in a moment!"
+      },
+      "Greeting": "The door is locked. A sign hangs on it."
+    },
+    "Spell": {
+      "NoSlots": "{name} has no spell slot left for that today.",
+      "NoCondition": "Your character has no condition this spell can end.",
+      "NoConditionHere": "No matching condition",
+      "Healed": "{owner} casts {spell} on {name}: {hp} HP healed (roll {roll}).",
+      "AlsoEnded": "Also ends: {list}.",
+      "Ended": "{owner} casts {spell} on {name}: {condition} ends.",
+      "Unlimited": "at will",
+      "Left": "{n}× left today",
+      "NoneLeft": "not today",
+      "UsesLeft": "{n}/{max} per day",
+      "NoSlotsCfg": "no slots left",
+      "EffHeal": "heals",
+      "EffCondition": "ends condition",
+      "EffIdentify": "identifies",
+      "EffCard": "spell card",
+      "CastTip": "Have the spell cast",
+      "Section": "Spells by {name}",
+      "Availability": "Available",
+      "OfferTip": "Offer in the shop",
+      "CfgHint": "Only spells {name} has on their sheet are offered. Checked = bookable in the shop. Each cast uses a spell slot or a use.",
+      "CfgNone": "The NPC has no spells on their sheet.",
+      "CfgDrop": "Drag spells from a compendium here – they go straight onto the NPC's sheet.",
+      "CfgRestore": "New day: refill the NPC's spell slots and uses (like a long rest)"
+    },
+    "Craft": {
+      "Name": "Commission",
+      "NotOffered": "This merchant doesn't make that.",
+      "Taken": "{owner} accepts the commission: {item}. Ready in {days} day(s).",
+      "Deposit": "Deposit by {name}",
+      "RestLater": "Balance on pickup: {rest}",
+      "NoFundsRest": "You don't have enough money for the pickup (balance: {rest}).",
+      "PickedUp": "{owner} hands over the finished piece: {item}.",
+      "PaidRest": "{name} pays the balance of {rest}.",
+      "Rest": "balance",
+      "Choose": "What should be made? …",
+      "NamePh": "Custom name (optional)",
+      "Silver": "silvered",
+      "Total": "Total",
+      "DepositNow": "Deposit now",
+      "RestOnPickup": "Balance on pickup",
+      "Ready": "Ready in {days} day(s)",
+      "Helpers": "{n} helper(s)",
+      "Hint": "Pick a weapon or armor. Work time by the rules: price ÷ 10 days, divided by the number of workers. Deposit: half (materials).",
+      "Order": "Commission it",
+      "CfgEnable": "Offer commissions for weapons and armor",
+      "CfgHelpers": "Helpers in the workshop",
+      "CfgTypes": "What is made?",
+      "CfgPacks": "From which compendiums?",
+      "CfgHint": "Only nonmagical weapons and armor with a price. Work time = price in gp ÷ 10 days, divided by (1 + helpers)."
+    },
+    "Migrate": {
+      "Done": "Impcraft · Merchant: data taken over from “DungeonQuill Merchant” ({actors} merchants, {settings} settings, {items} items, {tokens} tokens).",
+      "OldActive": "The old module “DungeonQuill Merchant” is still active. Please disable it under “Manage Modules” – otherwise both run at the same time."
+    }
+  }
+}

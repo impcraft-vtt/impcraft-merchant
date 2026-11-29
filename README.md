@@ -1,0 +1,79 @@
+# Impcraft · Händler (impcraft-merchant)
+
+Immersive Händler für **Foundry VTT V14** mit **dnd5e 6.x**. Alle Itemdaten (Name, Bild, Werte, Preis, Regeltext) kommen aus den Kompendien. Am Händler wird nur festgelegt, *was* er führt und *wie* er handelt.
+
+Teil der Modulreihe **Impcraft** – https://github.com/impcraft-vtt
+
+## Installation
+In Foundry unter *Add-on-Module* → *Modul installieren* diese Manifest-URL eintragen:
+
+```
+https://github.com/impcraft-vtt/impcraft-merchant/releases/latest/download/module.json
+```
+
+Danach in der Welt unter *Module verwalten* „Impcraft · Händler“ aktivieren. Neue Versionen erscheinen in Foundry als Update.
+
+### Umstieg von „DungeonQuill Merchant“ (dq-merchant)
+Das Modul hieß bis v0.6 „DungeonQuill Merchant“. Beim ersten Start übernimmt der SL-Client automatisch alle alten Daten (Händler, Moduleinstellungen, Reichweite an Tokens, Vermerke an angefertigten Items). Danach das alte Modul deaktivieren und bei Gelegenheit löschen. Die alten Daten bleiben an den Akteuren liegen, schaden aber nicht.
+
+## Händler einrichten (SL)
+1. NSC-Akteur öffnen → oben in der Kopfzeile **Händler** (Laden-Symbol).
+2. **Allgemein:** Theme wählen (Schmied, Zauberladen, Alchemist, Gemischtwaren). Bei einem neuen Händler werden dabei Ankaufsregeln und passende Dienste übernommen. Optional ein **Ladenbild 2000 × 450 px** wählen. Das Händlerporträt ist das Bild des Akteurs.
+3. **Sortiment:** Items aus Kompendien (oder ganze Ordner) in die Ablage ziehen, Menge setzen, optional ∞ / verborgen / gesperrt.
+4. **Ankauf:** Kategorien an- oder abhaken und den Prozentsatz vom Listenpreis setzen.
+5. **Nachschub:** Zufallstabellen hineinziehen (Ergebnisse müssen auf Items verweisen), Anzahl der Ziehungen (z. B. `1d4`), Modus und Automatik wählen.
+6. **Dienste:** Vorlagen hinzufügen oder eigene anlegen. Zauberdienste: Zauber aus dem Kompendium hineinziehen, der Preis richtet sich nach dem Grad (Moduleinstellung).
+7. **Speichern.**
+
+## Im Spiel
+- **Doppelklick auf einen Token des Händlers** öffnet den Laden. Jeder Token kann sein eigenes Bild haben, z. B. ein Haus auf der Stadtkarte und das Porträt in der Innenszene. Als SL öffnet **Umschalt + Doppelklick** stattdessen den normalen Bogen.
+- Spieler handeln mit ihrem zugewiesenen Charakter (sonst mit dem ausgewählten eigenen Token). Der Token muss **in Reichweite** stehen, Standard 2 Felder. Abschalten pro Händler mit „Reichweite ignorieren“. Pro Token lässt sich die Reichweite in der Token-Konfiguration (Reiter Identität) überschreiben, z. B. größer für einen Marktstand.
+- **Ein SL muss online sein.** Alle Käufe, Verkäufe und Dienste werden beim SL ausgeführt und geprüft.
+- **Typ-Filter (v0.5):** Über der Warenliste stehen Knöpfe für die vorhandenen Warengruppen (Alle, Waffen, Rüstungen …).
+- **Feilschen:** einmal pro Tag und Charakter. Der Spieler würfelt selbst (Überzeugen, Täuschen oder Einschüchtern) gegen die passive Weisheit (Motiv erkennen) des Händler-Akteurs. Das Ergebnis gilt bis zum nächsten Tag für Waren und Dienste und wirkt spiegelbildlich auch beim Ankauf (−10 % beim Kauf ⇒ +10 % auf den Ankaufspreis, ein Patzer verschlechtert beides).
+- **Öffnung (v0.5):** Im SL-Reiter „Offen | Geschlossen“. Ist die Moduleinstellung „Öffnungszeiten beachten“ an, gibt es zusätzlich das Häkchen „Öffnungszeiten automatisch“ (nutzt die Weltzeit, z. B. den dnd5e-Kalender oben im Bild). Bei „Geschlossen“ trägt der SL den Text für das **Schild am Eingang** ein oder wählt einen Vorschlag. Spieler sehen dann nur Banner, Porträt und das Schild – kein Sortiment.
+- **SL-Schnellaktionen (v0.4):** In jeder Warenzeile kann der SL den Bestand mit − / + ändern, die Ware vor Spielern verbergen (Auge) oder aus dem Sortiment entfernen (Papierkorb).
+- **SL-Tab im Laden:** Konfiguration, Nachschub, Laden allen zeigen, Feilschen zurücksetzen, letzte Transaktion rückgängig, Protokoll. Rückgängig rechnet mit Differenzen: Was der Charakter danach bekommen oder ausgegeben hat (z. B. durch einen Tausch), bleibt erhalten.
+
+## Geben & Tauschen zwischen Spielern (v0.2)
+- **Geben:** Hand-Symbol in der Item-Zeile des Inventars (v0.3), Rechtsklick auf ein Item → „Geben an …“, oder das Item aus dem Bogen auf einen Token ziehen. Bei Stapeln wählt man die Menge.
+- **Tausch anbieten / Münzen geben …:** Knopf „Handeln“ über der Spielerliste unten links (v0.3) oder in der Kopfzeile des eigenen Charakterbogens. Wer mehrere Charaktere besitzt, wird gefragt, für wen er handelt; ein ausgewählter Token hat Vorrang. Der SL wählt vorher den NSC-Token.
+- **Tauschfenster (v0.5):** Items lassen sich auch direkt aus dem eigenen Charakterbogen ins Tauschfenster ziehen; bei Stapeln wird nach der Menge gefragt.
+- Abfragen schließen sich nach 55 Sekunden von selbst und gelten dann als abgelehnt.
+- Der Empfänger muss **annehmen**. Erst dann wird übertragen (abgewickelt beim SL, Chat-Karte für alle).
+- **Tauschfenster:** Beide legen Items und Münzen hinein. Jede Änderung ist ein Gegenangebot und setzt beide Zustimmungen zurück. Getauscht wird, wenn beide „Einverstanden“ sind. Abbrechen geht jederzeit.
+- Ausgerüstete Items und nicht leere Behälter lassen sich nicht weitergeben (erst ablegen bzw. ausräumen).
+- Der Spieler des Empfängers muss online sein, außerdem ein SL.
+- **Mit NSCs (v0.2.1):** Spieler können auch NSCs wählen, die mit Token in Reichweite auf der aktuellen Szene stehen (oder ein Item auf den NSC-Token ziehen). Die Anfrage geht an den SL, der für den NSC entscheidet und im Tauschfenster verhandelt. Bei unverknüpften Tokens wird das Inventar genau dieses Tokens benutzt.
+- Umgekehrt hat der SL den Knopf „Handeln“ und „Geben an …“ auch in NSC-Bögen und kann so einem Spieler etwas anbieten.
+
+## Moduleinstellungen
+- **Öffnungszeiten beachten** (aus = immer geöffnet). Nutzt die Foundry-Weltzeit, funktioniert mit dem dnd5e-Kalender und Calendaria.
+- **Preise für Zauberdienste** je Grad (0–9), durch Kommas getrennt. Die Standardwerte sind Platzhalter, bitte anpassen.
+- **Reichweite für Geben & Tauschen** (Standard 2 Felder, 0 = egal).
+- **Geben & Tauschen im Kampf erlauben** (Standard: aus).
+
+## Verkaufen
+- In der Liste stehen nur Items mit Preis; natürliche Waffen (Waffenloser Schlag) und wertlose Items erscheinen nicht.
+- Bei Stapeln fragt ein Dialog nach der Menge; der Erlös wird für die ganze Menge berechnet (10 Fackeln à 0,4 KM = 4 KM).
+
+## Anfertigung (v0.6)
+Konfiguration → Dienste → „Anfertigung“: einschalten, Gehilfen eintragen, Kompendien und Arten (Waffen/Rüstungen) wählen. Spieler wählen im Reiter Dienste ein Stück, optional mit eigenem Namen und Versilberung, und zahlen die Hälfte an. Ist der Auftrag fertig, holen sie ihn ab und zahlen den Rest.
+
+## Zauberdienste (v0.6)
+Angeboten werden nur Zauber auf dem Bogen des Händler-NSCs, die in der Konfiguration angehakt sind. Zauber aus einem Kompendium dort ablegen = direkt auf den Bogen. Jede Wirkung verbraucht einen Zauberplatz oder eine Anwendung (Zaubertricks/„beliebig oft“ unbegrenzt). Heilzauber würfeln mit den Werten des NSCs und heilen den Käufer direkt; Schwache/Vollständige Genesung und Schutz vor Gift beenden einen gewählten Zustand; Identifizieren deckt ein Item auf; alle anderen Zauber stellen die dnd5e-Zauberkarte in den Chat. Rückgängig gibt Geld, Platz, Heilung und Zustand zurück.
+
+## Bekannte Grenzen
+- Bündel (z. B. 20 Pfeile) werden zum Bündelpreis angekauft. Angebrochene Bündel zahlen anteilig, landen aber nicht im Händlerlager.
+- Rückgängig betrifft nur die letzte Transaktion eines Händlers (bis zu 10 nacheinander).
+
+## Änderungen
+- **0.7.0** – Neuer Name: **Impcraft · Händler** (`impcraft-merchant`), veröffentlicht auf GitHub mit Manifest-URL für Installation und Updates · automatische Übernahme aller Daten aus `dq-merchant` · Hinweis, falls das alte Modul noch aktiv ist.
+- **0.6.0** – Anfertigung beim Händler (nichtmagische Waffen/Rüstungen aus gewählten Kompendien; Regeln 2024: Preis ÷ 10 Tage, geteilt durch 1 + Gehilfen; halbe Anzahlung, Rest bei Abholung; eigener Name, optional versilbert) · Zauberdienste aus dem Bogen des NSCs (Freigabe pro Zauber, Verbrauch von Plätzen/Anwendungen, Heilung mit echtem Wurf direkt auf die TP, Zustände beenden, sonst echte Zauberkarte; Auffüllen am neuen Tag).
+- **0.5.2** – Systematischer Live-Test: Reichweite wird auch ohne mitgeschickten Händler-Token geprüft (Schlupfloch bei „Allen zeigen“ geschlossen) · schnelle Klicks im Tauschfenster gehen nicht mehr verloren · gefüllte Behälter und ausgerüstete Items erscheinen nicht mehr zum Geben/Tauschen · Feilsch-Fenster schmaler · Schulname bei Zauberdiensten übersetzt.
+- **0.5.1** – Wartung: automatischer Aktions-Test (jede Schaltfläche jedes Fensters wird vor dem Einspielen einmal ausgelöst), ungenutzte Imports entfernt.
+- **0.5.0** – Öffnung als „Offen | Geschlossen“ plus Häkchen „Öffnungszeiten automatisch“ · Schild am Eingang mit eigenem Text und Vorschlägen; Spieler sehen bei geschlossenem Laden nur das Schild · Typ-Filter im Laden · Drag & Drop ins Tauschfenster.
+- **0.4.0** – Öffnungsstatus von Hand (Nach Uhrzeit / Offen / Geschlossen) · SL-Schnellaktionen in den Warenzeilen (Bestand ±, verbergen, entfernen) · Eingabefeld „Händler-Reichweite“ in der Token-Konfiguration.
+- **0.3.1** – Live-Test als alleiniger SL: Rückgängig mit Differenzen bestätigt · Hinweis „+10 % durch Feilschen“ im Verkaufen-Reiter · Gewicht von Bündeln (20 Pfeile = 1 lb statt 0,05).
+- **0.3.0** – Feilschen wirkt auch beim Ankauf · Hand-Symbol in der Item-Zeile · Knopf „Handeln“ an der Spielerliste mit Auswahl „Für wen handelst du?“ · getrennte Knöpfe „Tausch anbieten“ und „Münzen geben …“ · Rückgängig mit Differenzen statt Momentaufnahmen.
+- **0.2.4** – Live-Test: Reichweite bei animierten Token-Bewegungen · Absturz des Tauschfensters beim SL · Abfragen mit Zeitablauf · Stapeln beim Tausch/Kauf auch bei unterschiedlicher Herkunft · kein Waffenloser Schlag bei „Waffe versilbern“ · Händler nicht als Tauschpartner · Banner flackert nicht mehr.

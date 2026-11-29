@@ -1,0 +1,523 @@
+{
+  "DQM": {
+    "Settings": {
+      "RespectHours": {
+        "Name": "Öffnungszeiten beachten",
+        "Hint": "Läden haben nur zu ihren Öffnungszeiten geöffnet. Nutzt die Weltzeit von Foundry (dnd5e-Kalender oder Calendaria). Aus: Läden sind immer geöffnet."
+      },
+      "SpellPrices": {
+        "Name": "Preise für Zauberdienste (GM)",
+        "Hint": "Preis in Goldmünzen je Zaubergrad, durch Kommas getrennt, beginnend mit Zaubertricks (Grad 0)."
+      },
+      "TradeRange": {
+        "Name": "Reichweite für Geben & Tauschen (Felder)",
+        "Hint": "Wie nah müssen die Tokens beider Charaktere beieinander stehen? 0 = egal, auch ohne Token auf der Szene."
+      },
+      "TradeInCombat": {
+        "Name": "Geben & Tauschen im Kampf erlauben",
+        "Hint": "Aus: Während eines laufenden Kampfes, an dem einer der beiden beteiligt ist, ist Geben und Tauschen gesperrt."
+      }
+    },
+    "UI": {
+      "MerchantConfig": "Händler",
+      "Shop": "Laden",
+      "WalletOf": "Geldbeutel · {name}",
+      "NoBuyer": "Kein Charakter",
+      "NoBuyerPlayer": "Dir ist kein Charakter zugewiesen. Wähle einen Token aus oder lass dir vom SL einen Charakter zuweisen.",
+      "NoBuyerGM": "SL-Ansicht: Wähle den Token eines Spielercharakters aus, um für ihn zu handeln.",
+      "ClosedNote": "Der Laden hat gerade geschlossen.",
+      "ClosedGM": "Laut Öffnungszeiten ist der Laden gerade geschlossen (für Spieler gesperrt).",
+      "RangeNote": "Du stehst zu weit weg. Geh näher an den Händler heran.",
+      "Hours": "Geöffnet {open}–{close} Uhr",
+      "PassiveInsight": "Passiv Motiv erkennen {value}",
+      "OpenNow": "Geöffnet",
+      "ClosedNow": "Geschlossen",
+      "ClosedGMManual": "Du hast den Laden geschlossen (für Spieler gesperrt)."
+    },
+    "Tab": {
+      "Buy": "Kaufen",
+      "Sell": "Verkaufen",
+      "Services": "Dienstleistungen",
+      "GM": "SL"
+    },
+    "Col": {
+      "Damage": "Schaden",
+      "AC": "RK",
+      "ACShort": "RK",
+      "ACValue": "RK {value}",
+      "Effect": "Wirkung",
+      "Weight": "Gewicht",
+      "Stock": "Bestand",
+      "Price": "Preis",
+      "Value": "Wert",
+      "Rate": "Quote",
+      "Qty": "Menge",
+      "Offer": "Angebot",
+      "Level": "Grad",
+      "Duration": "Dauer",
+      "OfferAll": "Angebot"
+    },
+    "Category": {
+      "weapon": "Waffen",
+      "armor": "Rüstungen & Schilde",
+      "potion": "Tränke",
+      "scroll": "Schriftrollen",
+      "consumable": "Verbrauchsgüter",
+      "tool": "Werkzeuge",
+      "gear": "Ausrüstung",
+      "treasure": "Schätze",
+      "loot": "Beute"
+    },
+    "Mood": {
+      "friendly": "Stimmung: freundlich",
+      "irritated": "Stimmung: gereizt",
+      "angry": "Stimmung: verärgert"
+    },
+    "Buy": {
+      "Search": "Ware suchen …",
+      "Empty": "Der Händler hat gerade nichts im Angebot.",
+      "EmptyGM": "Noch keine Waren. Öffne im SL-Tab die Konfiguration und zieh Items aus den Kompendien ins Sortiment.",
+      "AddTip": "In den Warenkorb",
+      "TooExpensive": "zu teuer",
+      "NoDescription": "Im Kompendium-Item ist kein Beschreibungstext hinterlegt.",
+      "Hidden": "für Spieler verborgen",
+      "All": "Alle"
+    },
+    "Cart": {
+      "Title": "Warenkorb",
+      "Empty": "Mit + legst du Waren in den Korb. Ein Klick auf die Zeile zeigt den Regeltext.",
+      "Discount": "Feilsch-Rabatt",
+      "Surcharge": "Aufschlag (verärgert)",
+      "Total": "Gesamt",
+      "After": "Danach im Beutel",
+      "Pay": "Bezahlen"
+    },
+    "Pill": {
+      "Stealth": "Nachteil Heimlichkeit",
+      "Strength": "Stärke {value}",
+      "Magic": "Magisch",
+      "Attunement": "Einstimmung",
+      "Bundle": "{n} Stück"
+    },
+    "Compare": {
+      "Weapon": "max. Schaden gegenüber deinem {name}",
+      "Armor": "gegenüber deinem {name} (RK {ac})",
+      "NoArmor": "gegenüber ungerüstet (RK {ac})"
+    },
+    "Sell": {
+      "Buys": "{name} kauft an:",
+      "BuysNothing": "kauft nichts an",
+      "Cash": "Ladenkasse",
+      "Unlimited": "unbegrenzt",
+      "CashLow": "Kasse knapp",
+      "Inventory": "Dein Inventar · {name}",
+      "Nothing": "Nichts, was sich verkaufen ließe.",
+      "Tip": "Verkaufen (Umschalt: ganzer Stapel)",
+      "Unidentified": "Unbekannter Gegenstand",
+      "NotTradeable": "nicht handelbar",
+      "Equipped": "ausgerüstet",
+      "InWork": "gerade in Arbeit",
+      "NotBuying": "kauft keine {cat}",
+      "NoMagic": "kauft keine magischen Gegenstände",
+      "Worthless": "wertlos",
+      "TipStack": "Verkaufen – Menge wählen",
+      "QtyTitle": "Verkaufen: {name}",
+      "QtyLabel": "Wie viele? (1–{max})",
+      "QtyTotal": "Erlös",
+      "PerBundle": "je {n} St.",
+      "HaggleEffect": "{v} % durch Feilschen"
+    },
+    "Haggle": {
+      "Button": "Feilschen",
+      "Done": "Gefeilscht: {pct} %",
+      "Title": "Feilschen mit {name}",
+      "Intro": "Wie willst du den Preis drücken? Du würfelst selbst, die Probe geht gegen die passive Weisheit (Motiv erkennen) von {owner}. Ein Versuch pro Tag.",
+      "Rules": "Ab SG+5: 15 % Rabatt · ab SG: 10 % · knapp daneben: nichts · 5 oder mehr daneben: +10 % Aufschlag. Natürliche 20: 20 % Rabatt, natürliche 1: +10 %. Einschüchtern verschlechtert die Stimmung, auch wenn es klappt.",
+      "Result": {
+        "Crit": "Kritischer Erfolg: 20 % Rabatt",
+        "Fumble": "Patzer: +10 % Aufschlag",
+        "Great": "Großer Erfolg: 15 % Rabatt",
+        "Success": "Erfolg: 10 % Rabatt",
+        "Fail": "Der Händler bleibt hart",
+        "Bad": "Verärgert: +10 % Aufschlag"
+      }
+    },
+    "Service": {
+      "Kind": {
+        "instant": "Dienste",
+        "order": "Aufträge mit Wartezeit",
+        "spell": "Zauberwirken"
+      },
+      "Orders": "Deine Aufträge hier",
+      "Ready": "abholbereit",
+      "Pickup": "Abholen",
+      "ReadyIn": "fertig in {days} Tag(en)",
+      "LevelN": "{level}. Grad",
+      "Days": "{days} Tag(e)",
+      "Now": "sofort",
+      "Ritual": "Ritual",
+      "NoTarget": "Kein passender Gegenstand im Inventar",
+      "BookTip": "Buchen",
+      "Target": {
+        "weapon": "Ziel: Waffe aus deinem Inventar",
+        "armor": "Ziel: Rüstung aus deinem Inventar",
+        "unidentified": "Ziel: unbekannter Gegenstand"
+      },
+      "Preset": {
+        "repair": {
+          "Name": "Ausrüstung reparieren",
+          "Desc": "Kerben, Dellen und gerissene Riemen – sofort erledigt."
+        },
+        "fitArmor": {
+          "Name": "Rüstung anpassen",
+          "Desc": "Passt eine Rüstung aus deinem Inventar an deinen Körper an."
+        },
+        "silver": {
+          "Name": "Waffe versilbern",
+          "Desc": "Überzieht eine Waffe aus deinem Inventar mit Silber (Eigenschaft „versilbert“)."
+        },
+        "identifyPoison": {
+          "Name": "Gift bestimmen",
+          "Desc": "Untersucht eine Probe und nennt Gift und Gegenmittel."
+        },
+        "brewOrder": {
+          "Name": "Auf Bestellung",
+          "Desc": "Günstiger als ab Lager, dafür erst später fertig."
+        }
+      }
+    },
+    "GM": {
+      "Actions": "Aktionen",
+      "Configure": "Händler konfigurieren",
+      "Restock": "Nachschub jetzt würfeln",
+      "ShowAll": "Laden allen Spielern zeigen",
+      "ResetHaggle": "Feilschen & Stimmung zurücksetzen",
+      "Undo": "Letzte Transaktion rückgängig",
+      "Status": "Status",
+      "StockCount": "Lagerposten: {n}",
+      "OpenOrders": "Offene Aufträge: {n}",
+      "Log": "Transaktionen",
+      "NoLog": "Noch keine Transaktionen.",
+      "NowOpen": "Für Spieler gerade geöffnet.",
+      "NowClosed": "Für Spieler gerade geschlossen.",
+      "Hide": "Vor Spielern verbergen",
+      "Unhide": "Für Spieler sichtbar machen",
+      "Remove": "Aus dem Sortiment entfernen",
+      "RemoveTitle": "Ware entfernen",
+      "RemoveText": "„{name}“ aus dem Sortiment entfernen?",
+      "Open": "Offen",
+      "Closed": "Geschlossen",
+      "AutoHours": "Öffnungszeiten automatisch ({open}–{close} Uhr)",
+      "Sign": "Schild am Eingang"
+    },
+    "Log": {
+      "Day": "Tag",
+      "Buy": "Kauf",
+      "Sell": "Verkauf",
+      "Haggle": "Feilschen",
+      "Service": "Dienst",
+      "Undo": "Rückgängig",
+      "Restock": "Nachschub"
+    },
+    "Chat": {
+      "Pays": "{name} zahlt",
+      "Receives": "{name} erhält",
+      "SellFlavor": "{owner} prüft {item} kritisch und nickt.",
+      "HaggleTitle": "Feilschen: {skill}",
+      "HaggleFlavor": "{name} versucht, {owner} herunterzuhandeln.",
+      "HaggleRoll": "Probe: {total}",
+      "OrderTaken": "Auftrag angenommen: {service} {target}",
+      "OrderReady": "Abholbereit in {days} Tag(en).",
+      "OrderIsReady": "Der Auftrag „{service}“ für {name} ist abholbereit.",
+      "Identify": "{owner} legt die Hände auf den Gegenstand und murmelt die Formel. {old} ist ein {name}.",
+      "CastsSpell": "{owner} wirkt {spell} ({level}. Grad) für {name}.",
+      "ServiceDone": "{owner} erledigt: {service}.",
+      "Pickup": "{name} holt den Auftrag ab: {service}.",
+      "PickupSilver": "{owner} reicht das frisch versilberte {item} über den Tresen.",
+      "PickupItem": "{owner} übergibt: {item}.",
+      "RestockTitle": "Nachschub: {name}",
+      "RestockNone": "Die Tabellen haben nichts Neues geliefert.",
+      "Undone": "Der SL hat rückgängig gemacht: {label}"
+    },
+    "Notify": {
+      "NoGM": "Es ist kein SL online. Handel ist nur mit aktivem SL möglich.",
+      "Timeout": "Keine Antwort vom SL – bitte erneut versuchen.",
+      "NoMerchant": "Das ist kein Händler.",
+      "NoBuyer": "Kein Charakter zum Handeln ausgewählt.",
+      "NotOwner": "Dieser Charakter gehört dir nicht.",
+      "Closed": "Der Laden hat geschlossen.",
+      "OutOfRange": "Du stehst zu weit weg.",
+      "OutOfStock": "So viel hat der Händler nicht.",
+      "ItemMissing": "Diese Ware gibt es nicht mehr.",
+      "EmptyCart": "Der Warenkorb ist leer.",
+      "NoFunds": "Das Geld reicht nicht.",
+      "NoCash": "Die Ladenkasse ist leer.",
+      "HaggleUsed": "Heute wurde schon gefeilscht.",
+      "NoTarget": "Bitte wähle einen Gegenstand aus.",
+      "NotReady": "Der Auftrag ist noch nicht fertig.",
+      "Bought": "Einkauf abgeschlossen.",
+      "Sold": "Verkauft.",
+      "ServiceBooked": "Dienstleistung gebucht.",
+      "PickedUp": "Auftrag abgeholt.",
+      "NothingToUndo": "Nichts rückgängig zu machen.",
+      "HaggleReset": "Feilschen und Stimmung zurückgesetzt.",
+      "Shown": "Der Laden wurde allen Spielern gezeigt.",
+      "SoldN": "{qty}× {name} verkauft.",
+      "UndoNoFunds": "{name} hat nicht mehr genug Geld, um {amount} zurückzugeben – Rückgängig abgebrochen."
+    },
+    "Config": {
+      "Title": "Händler: {name}",
+      "Enabled": "Als Händler aktiv",
+      "Save": "Speichern",
+      "Saved": "Händler gespeichert.",
+      "Tab": {
+        "general": "Allgemein",
+        "stock": "Sortiment",
+        "buy": "Ankauf",
+        "restock": "Nachschub",
+        "services": "Dienste"
+      },
+      "Theme": "Händlertyp (Theme)",
+      "ThemeDefaults": "Ankauf & Dienste des Themes übernehmen",
+      "ThemeApplied": "Vorgaben des Themes übernommen.",
+      "OwnBanner": "Eigenes Ladenbild",
+      "ThemeBanner": "Banner des Themes",
+      "PickBanner": "Ladenbild wählen",
+      "ClearBanner": "Ladenbild entfernen",
+      "BannerHint": "Ladenbild: 2000 × 450 px. Links unten liegen Porträt und Name, das Motiv gehört eher nach rechts.",
+      "PortraitHint": "Das Händlerporträt ist das Bild dieses Akteurs. Auf der Karte zeigt jeder Token sein eigenes Token-Bild – z. B. ein Haus auf der Stadtkarte und das Porträt in der Innenszene.",
+      "Open": "Öffnet um (Uhr)",
+      "Close": "Schließt um (Uhr)",
+      "Range": "Reichweite (Felder)",
+      "IgnoreRange": "Reichweite ignorieren",
+      "PriceFactor": "Preisfaktor (1 = Listenpreis)",
+      "Cash": "Ladenkasse (GM)",
+      "UnlimitedCash": "Unbegrenzte Kasse",
+      "HoursHint": "Öffnungszeiten greifen nur, wenn sie in den Moduleinstellungen eingeschaltet sind.",
+      "DropStock": "Items aus Kompendien oder der Item-Liste hierher ziehen (auch ganze Ordner).",
+      "NoStock": "Noch keine Waren.",
+      "Missing": "Nicht gefunden",
+      "Bought": "angekauft",
+      "Infinite": "Unbegrenzt",
+      "HiddenTip": "Für Spieler verborgen",
+      "LockedTip": "Beim Neu-Würfeln behalten",
+      "BuyHint": "Was kauft der Händler an, und zu wie viel Prozent des Listenpreises?",
+      "BuyMagic": "Kauft magische Gegenstände an",
+      "DropTables": "Zufallstabellen hierher ziehen. Ergebnisse müssen auf Items verweisen.",
+      "NoTables": "Keine Tabellen hinterlegt.",
+      "Draws": "Ziehungen",
+      "RestockMode": "Nachschub",
+      "ModeFill": "Auffüllen (zum Bestand hinzu)",
+      "ModeReroll": "Neu würfeln (Bestand ersetzen)",
+      "RestockAuto": "Automatisch",
+      "Auto": {
+        "daily": "jeden Tag",
+        "weekly": "jede Woche",
+        "manual": "nur per Knopf"
+      },
+      "RestockHint": "Automatischer Nachschub läuft beim Tageswechsel der Weltzeit. Unbegrenzte und gesperrte Waren bleiben beim Neu-Würfeln erhalten.",
+      "RestockNow": "Speichern & Nachschub jetzt würfeln",
+      "Services": "Dienstleistungen",
+      "NoServices": "Noch keine Dienstleistungen.",
+      "AddCustom": "Eigene Dienstleistung",
+      "NewService": "Neue Dienstleistung",
+      "Price": "Preis (GM)",
+      "Days": "Tage",
+      "Description": "Beschreibung",
+      "Kind": "Art",
+      "GiveItem": "Ware",
+      "GivePrice": "Preis: 80 % der Ware",
+      "Spells": "Zauberdienste",
+      "DropSpells": "Zauber aus dem Kompendium hierher ziehen.",
+      "SpellHint": "Der Preis richtet sich nach dem Zaubergrad (Moduleinstellungen). „Identifizieren“ deckt unbekannte Gegenstände des Käufers auf.",
+      "WrongDrop": "Das passt hier nicht hin."
+    },
+    "Theme": {
+      "smith": {
+        "Name": "Schmied / Waffenhändler",
+        "Greet": {
+          "friendly": "„Komm rein, das Feuer brennt schon. Was darf's sein?“|„Gute Klinge, schlechte Klinge – bei mir gibt's nur gute.“|„Pass auf die Funken auf. Schau dich ruhig um.“",
+          "irritated": "„Mhm. Kauf was oder lass mich arbeiten.“|„Ich hab nicht den ganzen Tag.“",
+          "angry": "„Du schon wieder. Die Preise sind heute höher. Für dich.“"
+        },
+        "Purchase": "{owner} wischt sich die Hände an der Schürze ab und schiebt dir die Ware über den Amboss.|{owner} prüft die Klinge ein letztes Mal im Licht der Esse und reicht sie dir."
+      },
+      "arcane": {
+        "Name": "Zauberladen",
+        "Greet": {
+          "friendly": "„Die Sterne sagten, dass du kommst. Sieh dich ruhig um.“|„Vorsicht mit den Schriftrollen – manche beißen.“",
+          "irritated": "„Ich spüre Ungeduld. Meine oder deine?“",
+          "angry": "„Feilschen mit mir? Mutig. Die Preise sind gestiegen.“"
+        },
+        "Purchase": "{owner} wickelt alles in sternbesticktes Tuch und flüstert: „Mögen sie dir dienen.“"
+      },
+      "alchemy": {
+        "Name": "Alchemist",
+        "Greet": {
+          "friendly": "„Nicht anfassen, das blubbert noch! Was suchst du?“|„Frisch gebraut, garantiert fast ohne Nebenwirkungen.“",
+          "irritated": "„Hmpf. Ich hab drei Kessel auf dem Feuer.“",
+          "angry": "„Für dich gibt's nur noch Aufpreis-Tränke.“"
+        },
+        "Purchase": "{owner} stopft die Phiolen in Stroh. „Kühl lagern! Und nicht schütteln!“"
+      },
+      "general": {
+        "Name": "Gemischtwaren",
+        "Greet": {
+          "friendly": "„Willkommen! Was immer du brauchst, ich hab's – oder kann's besorgen.“|„Seile, Fackeln, Proviant? Nur herein!“",
+          "irritated": "„Ja, ja. Was willst du?“",
+          "angry": "„Heute gibt's keine Freundschaftspreise.“"
+        },
+        "Purchase": "{owner} schnürt alles zu einem ordentlichen Bündel und nickt zufrieden."
+      }
+    },
+    "Give": {
+      "Menu": "Geben an …",
+      "Title": "Geben: {name}",
+      "To": "An",
+      "Qty": "Menge (1–{max})",
+      "Button": "Anbieten",
+      "Waiting": "Angebot gesendet – warte auf Antwort …",
+      "AskTitle": "Geschenk",
+      "AskText": "<b>{giver}</b> möchte <b>{recipient}</b> {what} geben. Annehmen?",
+      "Declined": "{name} hat abgelehnt.",
+      "Done": "Übergeben an {name}.",
+      "ChatTitle": "Übergabe",
+      "ChatText": "{giver} gibt {recipient} {what}.",
+      "CoinsLegend": "Betrag",
+      "CoinsButton": "Münzen geben",
+      "CoinsMenu": "Münzen geben …",
+      "CoinsTitle": "Münzen geben",
+      "CoinsHave": "Du hast {amount}."
+    },
+    "Trade": {
+      "Header": "Handeln",
+      "MenuTitle": "Handeln",
+      "Partner": "Mit wem?",
+      "Start": "Tausch anbieten",
+      "Waiting": "Einladung gesendet – warte auf Antwort …",
+      "AskTitle": "Tauschangebot",
+      "AskText": "<b>{a}</b> möchte mit <b>{b}</b> tauschen. Tauschfenster öffnen?",
+      "Accept": "Annehmen",
+      "Decline": "Ablehnen",
+      "Declined": "{name} möchte gerade nicht tauschen.",
+      "Title": "Tausch",
+      "Agreed": "einverstanden",
+      "Waits": "verhandelt …",
+      "EmptyOffer": "Noch nichts angeboten.",
+      "RemoveTip": "Weniger anbieten (Umschalt: alles)",
+      "AddTip": "Anbieten (Umschalt: ganzer Stapel)",
+      "YourInventory": "Dein Inventar",
+      "NoItems": "Nichts Tauschbares (ausgerüstete Items vorher ablegen).",
+      "YourCoins": "Deine Münzen im Angebot",
+      "Have": "du hast {amount}",
+      "Hint": "Jede Änderung ist ein Gegenangebot und setzt beide Zustimmungen zurück. Getauscht wird erst, wenn beide einverstanden sind.",
+      "AgreeButton": "Einverstanden",
+      "Withdraw": "Zustimmung zurückziehen",
+      "CancelButton": "Abbrechen",
+      "Cancelled": "Tausch abgebrochen von {name}.",
+      "Done": "Tausch abgeschlossen.",
+      "ChatTitle": "Tausch abgeschlossen",
+      "Gives": "gibt",
+      "Nothing": "nichts",
+      "Gone": "Dieser Tausch existiert nicht mehr.",
+      "NotYours": "Das ist nicht dein Tausch.",
+      "NoPartner": "Handelspartner nicht gefunden.",
+      "NotOnline": "Der Spieler von {name} ist nicht online.",
+      "NoCandidates": "Kein anderer Spielercharakter mit aktivem Spieler gefunden.",
+      "InCombat": "Im Kampf kann nicht gehandelt werden.",
+      "NotOnScene": "Beide Charaktere müssen mit einem Token auf der Szene stehen.",
+      "TooFar": "Ihr steht zu weit auseinander (max. {range} Felder).",
+      "ItemGone": "Dieser Gegenstand ist nicht mehr da.",
+      "Equipped": "{name} ist ausgerüstet – erst ablegen.",
+      "ContainerFull": "{name} ist nicht leer – erst ausräumen.",
+      "NotEnough": "So viele {name} sind nicht da.",
+      "NoCoins": "{name} hat nicht genug Münzen.",
+      "NPC": "NSC – der SL entscheidet",
+      "SelfTrade": "Mit dir selbst kannst du nicht handeln.",
+      "PickTokenGM": "Wähle zuerst den Token des NSCs, für den du handeln willst.",
+      "NoOwnActor": "Du besitzt keinen Charakter, mit dem du handeln kannst.",
+      "WhoTitle": "Für wen handelst du?",
+      "WhoLabel": "Charakter",
+      "Continue": "Weiter",
+      "EmptyOfferDrop": "Noch nichts angeboten – Items mit + hinzufügen oder aus dem Charakterbogen hierher ziehen.",
+      "DropOwnOnly": "Nur Items aus dem eigenen Inventar lassen sich anbieten.",
+      "DropNotTradeable": "„{name}“ lässt sich gerade nicht weitergeben (ausgerüstet, gefüllter Behälter oder ohne Wert).",
+      "DropQtyTitle": "{name} anbieten",
+      "DropQty": "Wie viele? (1–{max})",
+      "DropOk": "Anbieten"
+    },
+    "Token": {
+      "Range": "Händler-Reichweite (Felder)",
+      "RangeHint": "Nur für diesen Token. Leer = Wert aus der Händler-Konfiguration."
+    },
+    "Closed": {
+      "Title": "Geschlossen",
+      "DefaultSign": "Heute geschlossen.",
+      "HoursSign": "Geöffnet von {open} bis {close} Uhr.",
+      "Pickup": "Du hast hier {n} offene(n) Auftrag/Aufträge – Abholung derzeit nicht möglich.",
+      "Preset": {
+        "Sick": "Wegen Krankheit geschlossen.",
+        "Mourning": "Trauerfall in der Familie – geschlossen.",
+        "Inventory": "Wegen Inventur geschlossen.",
+        "Travel": "Auf Reisen – zurück in drei Tagen.",
+        "Back": "Bin gleich zurück!"
+      },
+      "Greeting": "Die Tür ist verschlossen. Ein Schild hängt daran."
+    },
+    "Spell": {
+      "NoSlots": "{name} hat dafür heute keinen Zauberplatz mehr.",
+      "NoCondition": "Dein Charakter hat keinen Zustand, den dieser Zauber beenden kann.",
+      "NoConditionHere": "Kein passender Zustand",
+      "Healed": "{owner} wirkt {spell} auf {name}: {hp} TP geheilt (Wurf {roll}).",
+      "AlsoEnded": "Beendet außerdem: {list}.",
+      "Ended": "{owner} wirkt {spell} auf {name}: {condition} ist beendet.",
+      "Unlimited": "beliebig oft",
+      "Left": "noch {n}× heute",
+      "NoneLeft": "heute nicht mehr",
+      "UsesLeft": "{n}/{max} pro Tag",
+      "NoSlotsCfg": "keine Plätze frei",
+      "EffHeal": "heilt",
+      "EffCondition": "beendet Zustand",
+      "EffIdentify": "identifiziert",
+      "EffCard": "Zauberkarte",
+      "CastTip": "Zauber wirken lassen",
+      "Section": "Zauber von {name}",
+      "Availability": "Verfügbar",
+      "OfferTip": "Im Laden anbieten",
+      "CfgHint": "Angeboten werden nur Zauber, die {name} auf seinem Bogen hat. Haken = im Laden buchbar. Jede Wirkung verbraucht einen Zauberplatz bzw. eine Anwendung.",
+      "CfgNone": "Der NSC hat keine Zauber auf seinem Bogen.",
+      "CfgDrop": "Zauber aus einem Kompendium hierher ziehen – sie landen direkt auf dem Bogen des NSCs.",
+      "CfgRestore": "Neuer Tag: Zauberplätze und Anwendungen des NSCs auffüllen (wie nach einer langen Rast)"
+    },
+    "Craft": {
+      "Name": "Anfertigung",
+      "NotOffered": "Das fertigt dieser Händler nicht an.",
+      "Taken": "{owner} nimmt den Auftrag an: {item}. Fertig in {days} Tag(en).",
+      "Deposit": "Anzahlung von {name}",
+      "RestLater": "Rest bei Abholung: {rest}",
+      "NoFundsRest": "Für die Abholung fehlt dir noch Geld (Rest: {rest}).",
+      "PickedUp": "{owner} übergibt das fertige Stück: {item}.",
+      "PaidRest": "{name} zahlt den Rest von {rest}.",
+      "Rest": "Rest",
+      "Choose": "Was soll angefertigt werden? …",
+      "NamePh": "Eigener Name (optional)",
+      "Silver": "versilbern",
+      "Total": "Gesamt",
+      "DepositNow": "Anzahlung jetzt",
+      "RestOnPickup": "Rest bei Abholung",
+      "Ready": "Fertig in {days} Tag(en)",
+      "Helpers": "{n} Gehilfe(n)",
+      "Hint": "Wähle eine Waffe oder Rüstung. Arbeitszeit nach Regeln: Preis ÷ 10 Tage, geteilt durch die Zahl der Arbeiter. Anzahlung: die Hälfte (Material).",
+      "Order": "In Auftrag geben",
+      "CfgEnable": "Anfertigung von Waffen und Rüstungen anbieten",
+      "CfgHelpers": "Gehilfen in der Werkstatt",
+      "CfgTypes": "Was wird gefertigt?",
+      "CfgPacks": "Aus welchen Kompendien?",
+      "CfgHint": "Nur nichtmagische Waffen und Rüstungen mit Preis. Arbeitszeit = Preis in gp ÷ 10 Tage, geteilt durch (1 + Gehilfen)."
+    },
+    "Migrate": {
+      "Done": "Impcraft · Händler: Daten aus „DungeonQuill Merchant“ übernommen ({actors} Händler, {settings} Einstellungen, {items} Items, {tokens} Tokens).",
+      "OldActive": "Das alte Modul „DungeonQuill Merchant“ ist noch aktiv. Bitte unter „Module verwalten“ deaktivieren – sonst laufen beide gleichzeitig."
+    }
+  }
+}
