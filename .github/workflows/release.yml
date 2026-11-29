@@ -1,10 +1,14 @@
-# Baut bei jedem Versions-Tag (v*) die Zip und legt ein GitHub-Release mit module.json an.
-# Foundry lädt Updates über: releases/latest/download/module.json
+# Legt automatisch ein GitHub-Release an, sobald auf main eine neue Version in module.json steht.
+# Ablauf: Version prüfen → falls es das Release noch nicht gibt: Zip bauen, Tag + Release mit
+# impcraft-merchant.zip und module.json anlegen. Foundry lädt Updates über
+# https://github.com/impcraft-vtt/impcraft-merchant/releases/latest/download/module.json
 name: Release
 
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+    paths: ["module.json"]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,20 +19,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Version prüfen
+      - name: Version lesen
+        id: v
+        run: echo "tag=v$(jq -r .version module.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Gibt es das Release schon?
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="${GITHUB_REF_NAME#v}"
-          VER=$(jq -r .version module.json)
-          if [ "$TAG" != "$VER" ]; then echo "Tag v$TAG passt nicht zu module.json ($VER)"; exit 1; fi
+          if gh release view "${{ steps.v.outputs.tag }}" >/dev/null 2>&1; then echo "yes=1" >> "$GITHUB_OUTPUT"; else echo "yes=0" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Download-Adresse prüfen
+        if: steps.exists.outputs.yes == '0'
+        run: |
+          WANT="https://github.com/${{ github.repository }}/releases/download/${{ steps.v.outputs.tag }}/impcraft-merchant.zip"
+          HAVE=$(jq -r .download module.json)
+          if [ "$WANT" != "$HAVE" ]; then echo "module.json download zeigt auf $HAVE statt $WANT"; exit 1; fi
 
       - name: Zip bauen
+        if: steps.exists.outputs.yes == '0'
         run: git archive --format=zip -o impcraft-merchant.zip HEAD -- . ':!.github'
 
       - name: Release anlegen
+        if: steps.exists.outputs.yes == '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           NOTES=$(awk '/^## Änderungen/{f=1;next} f&&/^- \*\*/{print;exit}' README.md)
-          gh release create "$GITHUB_REF_NAME" impcraft-merchant.zip module.json \
-            --title "$GITHUB_REF_NAME – Impcraft · Händler" \
-            --notes "${NOTES:-Siehe README}"$'\n\nManifest: https://github.com/impcraft-vtt/impcraft-merchant/releases/latest/download/module.json'
+          gh release create "${{ steps.v.outputs.tag }}" impcraft-merchant.zip module.json \
+            --target "${{ github.sha }}" \
+            --title "${{ steps.v.outputs.tag }} – Impcraft · Händler" \
+            --notes "${NOTES:-Siehe README}"$'\n\nManifest: https://github.com/${{ github.repository }}/releases/latest/download/module.json'
