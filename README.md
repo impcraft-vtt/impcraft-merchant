@@ -4,6 +4,10 @@ Immersive Händler für **Foundry VTT V14** mit **dnd5e 6.x**. Alle Itemdaten (N
 
 Teil der Modulreihe **Impcraft** – https://github.com/impcraft-vtt
 
+📖 **[Handbuch mit Bildern](docs/README.md)** – Einrichtung, Laden, Dienste, Themes, Vorlagen-Verwaltung.
+
+![Laden](docs/images/shop-buy.webp)
+
 ## Installation
 In Foundry unter *Add-on-Module* → *Modul installieren* diese Manifest-URL eintragen:
 
