@@ -516,8 +516,8 @@
       "CfgHint": "Nur nichtmagische Waffen und Rüstungen mit Preis. Arbeitszeit = Preis in gp ÷ 10 Tage, geteilt durch (1 + Gehilfen)."
     },
     "Migrate": {
-      "Done": "Impcraft · Händler: Daten aus „DungeonQuill Merchant“ übernommen ({actors} Händler, {settings} Einstellungen, {items} Items, {tokens} Tokens).",
-      "OldActive": "Das alte Modul „DungeonQuill Merchant“ ist noch aktiv. Bitte unter „Module verwalten“ deaktivieren – sonst laufen beide gleichzeitig."
+      "Done": "Impcraft · Händler: Daten einer älteren Version übernommen ({actors} Händler, {settings} Einstellungen, {items} Items, {tokens} Tokens).",
+      "OldActive": "Eine ältere Version dieses Händler-Moduls ist noch aktiv. Bitte unter „Module verwalten“ deaktivieren – sonst laufen beide gleichzeitig."
     }
   }
 }

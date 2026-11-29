@@ -1,5 +1,5 @@
 export const MODULE_ID = "impcraft-merchant";
-/** Frühere Modul-ID (bis v0.6) – für die automatische Übernahme alter Daten. */
+/** Frühere Modul-ID interner Testversionen – für die automatische Übernahme alter Daten. */
 export const LEGACY_ID = "dq-merchant";
 export const SOCKET = `module.${MODULE_ID}`;
 export const FLAG = "merchant";

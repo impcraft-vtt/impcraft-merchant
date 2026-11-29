@@ -13,9 +13,6 @@ https://github.com/impcraft-vtt/impcraft-merchant/releases/latest/download/modul
 
 Danach in der Welt unter *Module verwalten* „Impcraft · Händler“ aktivieren. Neue Versionen erscheinen in Foundry als Update.
 
-### Umstieg von „DungeonQuill Merchant“ (dq-merchant)
-Das Modul hieß bis v0.6 „DungeonQuill Merchant“. Beim ersten Start übernimmt der SL-Client automatisch alle alten Daten (Händler, Moduleinstellungen, Reichweite an Tokens, Vermerke an angefertigten Items). Danach das alte Modul deaktivieren und bei Gelegenheit löschen. Die alten Daten bleiben an den Akteuren liegen, schaden aber nicht.
-
 ## Händler einrichten (SL)
 1. NSC-Akteur öffnen → oben in der Kopfzeile **Händler** (Laden-Symbol).
 2. **Allgemein:** Theme wählen (Schmied, Zauberladen, Alchemist, Gemischtwaren). Bei einem neuen Händler werden dabei Ankaufsregeln und passende Dienste übernommen. Optional ein **Ladenbild 2000 × 450 px** wählen. Das Händlerporträt ist das Bild des Akteurs.
@@ -68,7 +65,7 @@ Angeboten werden nur Zauber auf dem Bogen des Händler-NSCs, die in der Konfigur
 - Rückgängig betrifft nur die letzte Transaktion eines Händlers (bis zu 10 nacheinander).
 
 ## Änderungen
-- **0.7.0** – Neuer Name: **Impcraft · Händler** (`impcraft-merchant`), veröffentlicht auf GitHub mit Manifest-URL für Installation und Updates · automatische Übernahme aller Daten aus `dq-merchant` · Hinweis, falls das alte Modul noch aktiv ist.
+- **0.7.1** – Erste öffentliche Version auf GitHub, Installation und Updates über die Manifest-URL.
 - **0.6.0** – Anfertigung beim Händler (nichtmagische Waffen/Rüstungen aus gewählten Kompendien; Regeln 2024: Preis ÷ 10 Tage, geteilt durch 1 + Gehilfen; halbe Anzahlung, Rest bei Abholung; eigener Name, optional versilbert) · Zauberdienste aus dem Bogen des NSCs (Freigabe pro Zauber, Verbrauch von Plätzen/Anwendungen, Heilung mit echtem Wurf direkt auf die TP, Zustände beenden, sonst echte Zauberkarte; Auffüllen am neuen Tag).
 - **0.5.2** – Systematischer Live-Test: Reichweite wird auch ohne mitgeschickten Händler-Token geprüft (Schlupfloch bei „Allen zeigen“ geschlossen) · schnelle Klicks im Tauschfenster gehen nicht mehr verloren · gefüllte Behälter und ausgerüstete Items erscheinen nicht mehr zum Geben/Tauschen · Feilsch-Fenster schmaler · Schulname bei Zauberdiensten übersetzt.
 - **0.5.1** – Wartung: automatischer Aktions-Test (jede Schaltfläche jedes Fensters wird vor dem Einspielen einmal ausgelöst), ungenutzte Imports entfernt.

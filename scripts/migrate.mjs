@@ -1,5 +1,5 @@
 /**
- * Einmalige Übernahme der Daten aus der früheren Modul-ID „dq-merchant“ (bis v0.6).
+ * Einmalige Übernahme der Daten aus einer früheren Modul-ID (interne Testversionen).
  * Läuft beim aktiven SL, kopiert nur – die alten Daten bleiben unangetastet liegen.
  */
 import { MODULE_ID, LEGACY_ID } from "./constants.mjs";

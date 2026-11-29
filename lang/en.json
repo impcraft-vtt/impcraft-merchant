@@ -516,8 +516,8 @@
       "CfgHint": "Only nonmagical weapons and armor with a price. Work time = price in gp ÷ 10 days, divided by (1 + helpers)."
     },
     "Migrate": {
-      "Done": "Impcraft · Merchant: data taken over from “DungeonQuill Merchant” ({actors} merchants, {settings} settings, {items} items, {tokens} tokens).",
-      "OldActive": "The old module “DungeonQuill Merchant” is still active. Please disable it under “Manage Modules” – otherwise both run at the same time."
+      "Done": "Impcraft · Merchant: data from an older version taken over ({actors} merchants, {settings} settings, {items} items, {tokens} tokens).",
+      "OldActive": "An older version of this merchant module is still active. Please disable it under “Manage Modules” – otherwise both run at the same time."
     }
   }
 }
