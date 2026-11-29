@@ -15,7 +15,7 @@ Danach in der Welt unter *Module verwalten* „Impcraft · Händler“ aktiviere
 
 ## Händler einrichten (SL)
 1. NSC-Akteur öffnen → oben in der Kopfzeile **Händler** (Laden-Symbol).
-2. **Allgemein:** Theme wählen (Schmied, Zauberladen, Alchemist, Gemischtwaren). Bei einem neuen Händler werden dabei Ankaufsregeln und passende Dienste übernommen. Optional ein **Ladenbild 2000 × 450 px** wählen. Das Händlerporträt ist das Bild des Akteurs.
+2. **Allgemein:** Theme wählen (Schmied, Zauberladen, Alchemist, Gemischtwaren, Taverne, Tempel, Juwelier, Bogner, Schreiber, Stallmeister, Hehler, Hafenmarkt). Bei einem neuen Händler werden dabei Ankaufsregeln und passende Dienste übernommen. Optional ein **Ladenbild 2000 × 450 px** wählen. Das Händlerporträt ist das Bild des Akteurs.
 3. **Sortiment:** Items aus Kompendien (oder ganze Ordner) in die Ablage ziehen, Menge setzen, optional ∞ / verborgen / gesperrt.
 4. **Ankauf:** Kategorien an- oder abhaken und den Prozentsatz vom Listenpreis setzen.
 5. **Nachschub:** Zufallstabellen hineinziehen (Ergebnisse müssen auf Items verweisen), Anzahl der Ziehungen (z. B. `1d4`), Modus und Automatik wählen.
@@ -60,11 +60,34 @@ Konfiguration → Dienste → „Anfertigung“: einschalten, Gehilfen eintragen
 ## Zauberdienste (v0.6)
 Angeboten werden nur Zauber auf dem Bogen des Händler-NSCs, die in der Konfiguration angehakt sind. Zauber aus einem Kompendium dort ablegen = direkt auf den Bogen. Jede Wirkung verbraucht einen Zauberplatz oder eine Anwendung (Zaubertricks/„beliebig oft“ unbegrenzt). Heilzauber würfeln mit den Werten des NSCs und heilen den Käufer direkt; Schwache/Vollständige Genesung und Schutz vor Gift beenden einen gewählten Zustand; Identifizieren deckt ein Item auf; alle anderen Zauber stellen die dnd5e-Zauberkarte in den Chat. Rückgängig gibt Geld, Platz, Heilung und Zustand zurück.
 
+## Themes (v0.8)
+Jedes Theme bringt eigenes Banner, Farben, Begrüßungen, Ankaufsregeln und passende Dienst-Vorlagen mit:
+
+| Theme | Dienst-Vorlagen | Ankauf |
+|---|---|---|
+| Schmied | Reparieren, Rüstung anpassen, Versilbern | Waffen, Rüstungen, Werkzeug |
+| Zauberladen | – (Zauberdienste vom NSC-Bogen) | Schriftrollen, Schätze |
+| Alchemist | Gift bestimmen, Auf Bestellung | Tränke, Verbrauchsgüter, Beute |
+| Gemischtwaren | – | Ausrüstung, Werkzeug, vieles zu 30–50 % |
+| Taverne | Zimmer, Mahlzeit, Gerüchte | Verbrauchsgüter |
+| Tempel | Spende (Heilung über Zauberdienste des Priesters) | Schätze, Schriftrollen, Tränke |
+| Juwelier | Schätzen und bestimmen (deckt ein unbekanntes Item auf) | Schätze zu 90 % |
+| Bogner | Bogen besehnen, Pfeile auf Bestellung | Waffen, Munition, Felle |
+| Schreiber | Brief, Karte abschreiben | Schriftrollen |
+| Stallmeister | Unterstellen, Hufe beschlagen | Ausrüstung |
+| Hehler | – | fast alles, aber nur 30–40 % |
+| Hafenmarkt | Überfahrt | Proviant, Ausrüstung, Beute |
+
+Das Zimmer in der Taverne löst keine Rast aus – die Spieler starten ihre lange Rast danach selbst. Alle Vorgaben lassen sich pro Händler ändern; ein eigenes Ladenbild ersetzt das Theme-Banner.
+
+**Bildnachweis:** Die Theme-Banner sind KI-generiert (Magnific) und für die Verwendung mit diesem Modul bestimmt. Sie dürfen nicht einzeln weiterverbreitet oder verkauft werden.
+
 ## Bekannte Grenzen
 - Bündel (z. B. 20 Pfeile) werden zum Bündelpreis angekauft. Angebrochene Bündel zahlen anteilig, landen aber nicht im Händlerlager.
 - Rückgängig betrifft nur die letzte Transaktion eines Händlers (bis zu 10 nacheinander).
 
 ## Änderungen
+- **0.8.0** – Acht neue Themes: Taverne, Tempel, Juwelier, Bogner, Schreiber, Stallmeister, Hehler, Hafenmarkt – mit Farben, Begrüßungen, Ankaufsregeln und zwölf neuen Dienst-Vorlagen · gemalte Banner (WebP) für alle zwölf Themes · Dienste können jetzt unbekannte Items bestimmen (Juwelier).
 - **0.7.1** – Erste öffentliche Version auf GitHub, Installation und Updates über die Manifest-URL.
 - **0.6.0** – Anfertigung beim Händler (nichtmagische Waffen/Rüstungen aus gewählten Kompendien; Regeln 2024: Preis ÷ 10 Tage, geteilt durch 1 + Gehilfen; halbe Anzahlung, Rest bei Abholung; eigener Name, optional versilbert) · Zauberdienste aus dem Bogen des NSCs (Freigabe pro Zauber, Verbrauch von Plätzen/Anwendungen, Heilung mit echtem Wurf direkt auf die TP, Zustände beenden, sonst echte Zauberkarte; Auffüllen am neuen Tag).
 - **0.5.2** – Systematischer Live-Test: Reichweite wird auch ohne mitgeschickten Händler-Token geprüft (Schlupfloch bei „Allen zeigen“ geschlossen) · schnelle Klicks im Tauschfenster gehen nicht mehr verloren · gefüllte Behälter und ausgerüstete Items erscheinen nicht mehr zum Geben/Tauschen · Feilsch-Fenster schmaler · Schulname bei Zauberdiensten übersetzt.

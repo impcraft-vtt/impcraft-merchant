@@ -183,6 +183,54 @@
         "brewOrder": {
           "Name": "Auf Bestellung",
           "Desc": "Günstiger als ab Lager, dafür erst später fertig."
+        },
+        "room": {
+          "Name": "Zimmer für die Nacht",
+          "Desc": "Ein Bett, eine Decke, eine Tür zum Abschließen. Die lange Rast startest du danach selbst."
+        },
+        "meal": {
+          "Name": "Warme Mahlzeit",
+          "Desc": "Eintopf, Brot und ein Krug – füllt den Magen."
+        },
+        "rumors": {
+          "Name": "Gerüchte hören",
+          "Desc": "Ein paar Münzen über den Tresen, und der Wirt erzählt, was man sich so erzählt."
+        },
+        "donation": {
+          "Name": "Spende an den Tempel",
+          "Desc": "Eine Gabe für die Götter – und für das Wohlwollen der Priester."
+        },
+        "appraise": {
+          "Name": "Schätzen und bestimmen",
+          "Desc": "Untersucht einen unbekannten Gegenstand aus deinem Inventar und nennt, was er ist."
+        },
+        "restring": {
+          "Name": "Bogen neu besehnen",
+          "Desc": "Neue Sehne, nachgespannt und eingeschossen – sofort erledigt."
+        },
+        "arrowOrder": {
+          "Name": "Pfeile auf Bestellung",
+          "Desc": "Günstiger als ab Lager, dafür erst später fertig."
+        },
+        "letter": {
+          "Name": "Brief verfassen",
+          "Desc": "Schreibt einen Brief nach deinem Diktat, auf Wunsch versiegelt."
+        },
+        "copyMap": {
+          "Name": "Karte abschreiben",
+          "Desc": "Fertigt eine saubere Abschrift einer Karte oder eines Dokuments an."
+        },
+        "stabling": {
+          "Name": "Unterstellen (pro Tag)",
+          "Desc": "Stallplatz, Futter und Striegeln für ein Reittier."
+        },
+        "shoeing": {
+          "Name": "Hufe beschlagen",
+          "Desc": "Neue Eisen für ein Reittier."
+        },
+        "passage": {
+          "Name": "Überfahrt buchen",
+          "Desc": "Ein Platz an Bord des nächsten Schiffs. Ziel und Dauer klärt der SL."
         }
       }
     },
@@ -368,6 +416,78 @@
           "angry": "„Heute gibt's keine Freundschaftspreise.“"
         },
         "Purchase": "{owner} schnürt alles zu einem ordentlichen Bündel und nickt zufrieden."
+      },
+      "tavern": {
+        "Name": "Taverne / Gasthaus",
+        "Greet": {
+          "friendly": "„Setz dich, der Eintopf ist heiß und das Bier kalt!“|„Ein Zimmer, ein Krug oder beides?“|„Willkommen im Warmen. Was darf ich bringen?“",
+          "irritated": "„Ja doch, ich komm gleich. Wir haben volles Haus.“",
+          "angry": "„Bezahlt wird vorher. Bei dir sowieso.“"
+        },
+        "Purchase": "{owner} stellt alles klappernd auf den Tresen und wischt mit dem Tuch nach.|{owner} zwinkert: „Geht aufs Haus – war ein Scherz. Macht genau so viel.“"
+      },
+      "temple": {
+        "Name": "Tempel",
+        "Greet": {
+          "friendly": "„Friede sei mit dir. Wie kann der Tempel dir helfen?“|„Tritt ein, die Götter sehen jeden, der kommt.“",
+          "irritated": "„Die Andacht ist noch nicht vorbei. Fasse dich kurz.“",
+          "angry": "„Der Tempel hilft allen. Aber nicht umsonst.“"
+        },
+        "Purchase": "{owner} segnet die Gaben mit einer leisen Formel und reicht sie dir.|{owner} legt die Hand darauf: „Möge es dich behüten.“"
+      },
+      "jeweler": {
+        "Name": "Juwelier",
+        "Greet": {
+          "friendly": "„Bitte, treten Sie näher. Das Licht ist hier am schönsten.“|„Ein Stein für jeden Anlass – und jeden Geldbeutel.“",
+          "irritated": "„Bitte nicht die Scheiben anfassen.“",
+          "angry": "„Ich habe ein Auge auf Sie. Und auf jeden Ring.“"
+        },
+        "Purchase": "{owner} legt das Stück in ein samtgefüttertes Kästchen und schließt es sorgfältig.|{owner} poliert den Stein ein letztes Mal: „Eine ausgezeichnete Wahl.“"
+      },
+      "bowyer": {
+        "Name": "Bogner / Jäger",
+        "Greet": {
+          "friendly": "„Leise rein, sonst erschreckst du mir das Wild. Was brauchst du?“|„Gute Sehne, gerader Schaft – mehr braucht's nicht.“",
+          "irritated": "„Hm. Ich wollte eigentlich los, jagen.“",
+          "angry": "„Wer schlecht zielt, zahlt doppelt. Du zahlst doppelt.“"
+        },
+        "Purchase": "{owner} prüft die Fiederung mit dem Daumen und bündelt die Ware mit einer Lederschnur.|{owner} spannt den Bogen probehalber: „Der trifft, wenn du triffst.“"
+      },
+      "scribe": {
+        "Name": "Schreiber / Kartograf",
+        "Greet": {
+          "friendly": "„Vorsicht, die Tinte ist noch feucht. Womit kann ich dienen?“|„Karten, Briefe, Abschriften – alles in schöner Hand.“",
+          "irritated": "„Psst. Ich zähle Seiten.“",
+          "angry": "„Für dich schreibe ich nur noch gegen Vorkasse.“"
+        },
+        "Purchase": "{owner} rollt alles sorgfältig ein und versiegelt es mit Wachs.|{owner} streut Sand über die Tinte und bläst ihn fort: „Fertig.“"
+      },
+      "stable": {
+        "Name": "Stallmeister",
+        "Greet": {
+          "friendly": "„Na, suchst du ein Pferd oder einen Platz für deins?“|„Komm ruhig näher, die beißen nicht. Meistens.“",
+          "irritated": "„Ich muss noch ausmisten. Mach schnell.“",
+          "angry": "„Dein letztes Pferd kam nicht zurück. Zahl erst mal.“"
+        },
+        "Purchase": "{owner} klopft dem Tier auf den Hals und drückt dir die Zügel in die Hand.|{owner} zurrt den Sattel fest: „Gut füttern, gut behandeln.“"
+      },
+      "fence": {
+        "Name": "Hehler / Schwarzmarkt",
+        "Greet": {
+          "friendly": "„Du hast mich nie gesehen. Was hast du dabei?“|„Keine Fragen, keine Namen. Nur Ware.“",
+          "irritated": "„Schneller. Hier haben die Wände Ohren.“",
+          "angry": "„Du bringst mir Ärger mit. Das kostet extra.“"
+        },
+        "Purchase": "{owner} schiebt dir die Ware unter dem Tuch zu, ohne aufzusehen.|{owner} flüstert: „Und jetzt verschwinde. Getrennt.“"
+      },
+      "harbor": {
+        "Name": "Hafenmarkt",
+        "Greet": {
+          "friendly": "„Frisch vom Kutter! Was darf's sein, Landratte?“|„Proviant, Seile, eine Überfahrt? Hier gibt's alles.“",
+          "irritated": "„Die Flut wartet nicht. Ich auch nicht.“",
+          "angry": "„Für dich gibt's nur noch den Fisch von gestern.“"
+        },
+        "Purchase": "{owner} schlägt alles in geteertes Tuch ein: „Hält trocken, auch bei Sturm.“|{owner} wirft dir das Bündel zu und lacht rau."
       }
     },
     "Give": {

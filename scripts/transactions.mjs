@@ -316,7 +316,7 @@ const HANDLERS = {
       }];
       body = `<p class="dqm-flavor">${esc(t("Chat.OrderTaken", { service: service.name, target: target ? displayName(target) : (giveSrc?.name ?? "") }))}</p>
               <p>${esc(t("Chat.OrderReady", { days: service.days || 1 }))}</p>`;
-    } else if (service.kind === "spell" && service.identifier === "identify" && target?.system?.identified === false) {
+    } else if (identifies(service) && target?.system?.identified === false) {
       record.identified = { itemId: target.id };
       const oldName = displayName(target);
       await target.update({ "system.identified": true });
@@ -467,7 +467,12 @@ const HANDLERS = {
 /* ================================================================== */
 
 export function needsTarget(service) {
-  return !!service.target || (service.kind === "spell" && service.identifier === "identify");
+  return !!service.target || identifies(service);
+}
+
+/** Bestimmt der Dienst einen unbekannten Gegenstand? (Zauber „Identifizieren“ oder Dienst mit effect "identify") */
+export function identifies(service) {
+  return service.effect === "identify" || (service.kind === "spell" && service.identifier === "identify");
 }
 
 export function serviceTargets(service, buyer, merchant) {

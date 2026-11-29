@@ -183,6 +183,54 @@
         "brewOrder": {
           "Name": "Made to order",
           "Desc": "Cheaper than from stock, but ready later."
+        },
+        "room": {
+          "Name": "Room for the night",
+          "Desc": "A bed, a blanket, a door that locks. Start your long rest yourself afterwards."
+        },
+        "meal": {
+          "Name": "Hot meal",
+          "Desc": "Stew, bread and a tankard – fills the belly."
+        },
+        "rumors": {
+          "Name": "Hear rumors",
+          "Desc": "A few coins across the counter and the innkeeper tells you what people are saying."
+        },
+        "donation": {
+          "Name": "Donation to the temple",
+          "Desc": "A gift for the gods – and for the goodwill of the priests."
+        },
+        "appraise": {
+          "Name": "Appraise and identify",
+          "Desc": "Examines an unknown item from your inventory and tells you what it is."
+        },
+        "restring": {
+          "Name": "Restring bow",
+          "Desc": "New string, tensioned and test-shot – done right away."
+        },
+        "arrowOrder": {
+          "Name": "Arrows to order",
+          "Desc": "Cheaper than from stock, but ready later."
+        },
+        "letter": {
+          "Name": "Write a letter",
+          "Desc": "Writes a letter at your dictation, sealed on request."
+        },
+        "copyMap": {
+          "Name": "Copy a map",
+          "Desc": "Makes a clean copy of a map or document."
+        },
+        "stabling": {
+          "Name": "Stabling (per day)",
+          "Desc": "A stall, feed and grooming for a mount."
+        },
+        "shoeing": {
+          "Name": "Shoe a mount",
+          "Desc": "New horseshoes for a mount."
+        },
+        "passage": {
+          "Name": "Book passage",
+          "Desc": "A place aboard the next ship. The GM decides destination and duration."
         }
       }
     },
@@ -368,6 +416,78 @@
           "angry": "“No friendly prices today.”"
         },
         "Purchase": "{owner} ties everything into a neat bundle and nods, satisfied."
+      },
+      "tavern": {
+        "Name": "Tavern / Inn",
+        "Greet": {
+          "friendly": "“Sit down, the stew is hot and the ale is cold!”|“A room, a tankard, or both?”|“Welcome in from the cold. What can I bring you?”",
+          "irritated": "“Yes, yes, coming. We're full tonight.”",
+          "angry": "“You pay up front. Especially you.”"
+        },
+        "Purchase": "{owner} sets everything on the counter with a clatter and wipes it down.|{owner} winks: “On the house – just kidding. That'll be exactly this much.”"
+      },
+      "temple": {
+        "Name": "Temple",
+        "Greet": {
+          "friendly": "“Peace be with you. How may the temple help you?”|“Enter, the gods see all who come.”",
+          "irritated": "“The service isn't over yet. Be brief.”",
+          "angry": "“The temple helps everyone. But not for free.”"
+        },
+        "Purchase": "{owner} blesses the goods with a quiet prayer and hands them over.|{owner} lays a hand on them: “May it keep you safe.”"
+      },
+      "jeweler": {
+        "Name": "Jeweler",
+        "Greet": {
+          "friendly": "“Please, come closer. The light is best here.”|“A stone for every occasion – and every purse.”",
+          "irritated": "“Please don't touch the glass.”",
+          "angry": "“I'm watching you. And every ring.”"
+        },
+        "Purchase": "{owner} places the piece in a velvet-lined box and closes it carefully.|{owner} polishes the stone one last time: “An excellent choice.”"
+      },
+      "bowyer": {
+        "Name": "Bowyer / Hunter",
+        "Greet": {
+          "friendly": "“Quietly now, or you'll scare the game. What do you need?”|“Good string, straight shaft – that's all it takes.”",
+          "irritated": "“Hm. I was about to go hunting.”",
+          "angry": "“Bad aim pays double. You pay double.”"
+        },
+        "Purchase": "{owner} checks the fletching with a thumb and ties it all with a leather cord.|{owner} draws the bow for a test: “It'll hit when you do.”"
+      },
+      "scribe": {
+        "Name": "Scribe / Cartographer",
+        "Greet": {
+          "friendly": "“Careful, the ink is still wet. How may I serve?”|“Maps, letters, copies – all in a fine hand.”",
+          "irritated": "“Shh. I'm counting pages.”",
+          "angry": "“For you I only write paid in advance.”"
+        },
+        "Purchase": "{owner} rolls everything up carefully and seals it with wax.|{owner} sprinkles sand over the ink and blows it away: “Done.”"
+      },
+      "stable": {
+        "Name": "Stablemaster",
+        "Greet": {
+          "friendly": "“Looking for a horse, or a place for yours?”|“Come closer, they don't bite. Mostly.”",
+          "irritated": "“I still have stalls to muck. Make it quick.”",
+          "angry": "“Your last horse never came back. Pay first.”"
+        },
+        "Purchase": "{owner} pats the animal's neck and hands you the reins.|{owner} cinches the saddle: “Feed it well, treat it well.”"
+      },
+      "fence": {
+        "Name": "Fence / Black market",
+        "Greet": {
+          "friendly": "“You never saw me. What have you got?”|“No questions, no names. Just goods.”",
+          "irritated": "“Faster. The walls have ears here.”",
+          "angry": "“You bring trouble. That costs extra.”"
+        },
+        "Purchase": "{owner} slides the goods to you under the cloth without looking up.|{owner} whispers: “Now leave. Separately.”"
+      },
+      "harbor": {
+        "Name": "Harbor market",
+        "Greet": {
+          "friendly": "“Fresh off the boat! What'll it be, landlubber?”|“Rations, rope, a passage? We've got it all.”",
+          "irritated": "“The tide won't wait. Neither will I.”",
+          "angry": "“For you, only yesterday's fish.”"
+        },
+        "Purchase": "{owner} wraps everything in tarred cloth: “Stays dry, even in a storm.”|{owner} tosses you the bundle with a rough laugh."
       }
     },
     "Give": {
