@@ -1,4 +1,6 @@
-import { MODULE_ID, FLAG, CATEGORIES, THEMES, SERVICE_PRESETS } from "../constants.mjs";
+import { MODULE_ID, FLAG, CATEGORIES } from "../constants.mjs";
+import { listThemes, resolveTheme, listServices, serviceFromPreset, listMerchantTemplates, applyMerchantTemplate,
+  merchantTemplateFrom, getStore, saveStore } from "../registry.mjs";
 import { t, esc, getMerchant, setMerchant, stockItem, fmtCp, itemBaseCp, randomId, spellPrices } from "../data.mjs";
 import { merchantSpells, conditionLabel, CONDITION_SPELLS, spellIdentifier } from "../spells.mjs";
 import { craftSettings, itemPacks, clearCraftCache } from "../craft.mjs";
@@ -44,7 +46,9 @@ export class MerchantConfig extends ApplicationV2 {
       restockNow: MerchantConfig.#onRestockNow,
       addPreset: MerchantConfig.#onAddPreset,
       addCustom: MerchantConfig.#onAddCustom,
-      removeService: MerchantConfig.#onRemoveService
+      removeService: MerchantConfig.#onRemoveService,
+      applyTemplate: MerchantConfig.#onApplyTemplate,
+      saveTemplate: MerchantConfig.#onSaveTemplate
     }
   };
 
@@ -136,9 +140,18 @@ export class MerchantConfig extends ApplicationV2 {
 
   #generalTab() {
     const d = this.data;
-    const themeOpts = Object.keys(THEMES).map(k => `<option value="${k}" ${d.theme === k ? "selected" : ""}>${esc(t(`Theme.${k}.Name`))}</option>`).join("");
-    const banner = d.banner || THEMES[d.theme]?.banner;
+    const themeOpts = listThemes().filter(th => !th.hidden || th.key === d.theme)
+      .map(th => `<option value="${esc(th.key)}" ${d.theme === th.key ? "selected" : ""}>${esc(th.name)}</option>`).join("");
+    const banner = d.banner || resolveTheme(d.theme).banner;
+    const tpls = listMerchantTemplates();
+    const tplOpts = tpls.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");
     return `
+      <div class="dqm-tplbar">
+        <span class="dqm-lab"><i class="fa-solid fa-layer-group"></i> ${esc(t("Config.Template"))}</span>
+        ${tpls.length ? `<select class="dqm-tplselect">${tplOpts}</select>
+          <button type="button" data-action="applyTemplate"><i class="fa-solid fa-file-import"></i> ${esc(t("Config.TemplateApply"))}</button>` : `<span class="dqm-hint">${esc(t("Config.TemplateNone"))}</span>`}
+        <button type="button" data-action="saveTemplate"><i class="fa-solid fa-floppy-disk"></i> ${esc(t("Config.TemplateSave"))}</button>
+      </div>
       <div class="dqm-form">
         <label>${esc(t("Config.Theme"))}<select data-path="theme" data-rerender="1">${themeOpts}</select></label>
         <div class="dqm-row-btns"><button type="button" data-action="themeDefaults"><i class="fa-solid fa-wand-magic-sparkles"></i> ${esc(t("Config.ThemeDefaults"))}</button></div>
@@ -233,8 +246,8 @@ export class MerchantConfig extends ApplicationV2 {
             <option value="order" ${s.kind === "order" ? "selected" : ""}>${esc(t("Service.Kind.order"))}</option></select></label>` : ""}
         ${s.effect === "giveItem" ? `<label class="dqm-kind">${esc(t("Config.GiveItem"))} <select data-path="services.${i}.itemUuid"><option value="">–</option>${stockOpts(s.itemUuid)}</select></label>` : ""}
       </div>`).join("");
-    const presets = Object.keys(SERVICE_PRESETS).map(k =>
-      `<button type="button" data-action="addPreset" data-key="${k}"><i class="${SERVICE_PRESETS[k].icon}"></i> ${esc(t(`Service.Preset.${k}.Name`))}</button>`).join("");
+    const presets = listServices({ includeHidden: false }).map(sv =>
+      `<button type="button" data-action="addPreset" data-key="${esc(sv.key)}"><i class="${esc(sv.icon)}"></i> ${esc(sv.name)}</button>`).join("");
     // Zauber vom Bogen des NSCs
     const offer = d.spellOffer ?? {};
     const prices = spellPrices();
@@ -290,14 +303,18 @@ export class MerchantConfig extends ApplicationV2 {
   }
 
   #applyTheme() {
-    const th = THEMES[this.data.theme];
+    const th = resolveTheme(this.data.theme);
     if (!th) return;
     this.data.buy = Object.fromEntries(CATEGORIES.map(c => [c, th.buy[c] ?? null]));
-    for (const key of th.services) if (!this.data.services.some(s => s.presetKey === key)) this.data.services.push(this.#preset(key));
+    for (const key of th.services) {
+      if (this.data.services.some(s => s.presetKey === key)) continue;
+      const sv = this.#preset(key);
+      if (sv) this.data.services.push(sv);
+    }
   }
 
   #preset(key) {
-    return { id: randomId(), presetKey: key, name: t(`Service.Preset.${key}.Name`), description: t(`Service.Preset.${key}.Desc`), ...foundry.utils.deepClone(SERVICE_PRESETS[key]) };
+    return serviceFromPreset(key);
   }
 
   async #onDrop(ev, kind) {
@@ -361,7 +378,45 @@ export class MerchantConfig extends ApplicationV2 {
   static #onRemoveTable(ev, target) { this.data.tables.splice(Number(target.dataset.index), 1); this.render(); }
   static #onRemoveService(ev, target) { this.data.services.splice(Number(target.dataset.index), 1); this.render(); }
 
-  static #onAddPreset(ev, target) { this.data.services.push(this.#preset(target.dataset.key)); this.render(); }
+  static #onAddPreset(ev, target) {
+    const sv = this.#preset(target.dataset.key);
+    if (sv) this.data.services.push(sv);
+    this.render();
+  }
+
+  /** Händler-Vorlage übernehmen (überschreibt Sortiment, Ankauf, Dienste usw.; Stimmung, Log und Aufträge bleiben). */
+  static async #onApplyTemplate() {
+    const id = this.element.querySelector(".dqm-tplselect")?.value;
+    const tpl = listMerchantTemplates().find(x => x.id === id);
+    if (!tpl) return;
+    const ok = await foundry.applications.api.DialogV2.confirm({
+      window: { title: t("Config.TemplateApply") },
+      content: `<p>${esc(t("Config.TemplateConfirm", { name: tpl.name }))}</p>`,
+      rejectClose: false
+    });
+    if (!ok) return;
+    this.data = applyMerchantTemplate(this.data, tpl);
+    this.render();
+    ui.notifications.info(t("Config.TemplateApplied", { name: tpl.name }));
+  }
+
+  /** Aktuelle Einstellungen dieses Händlers als Vorlage speichern. */
+  static async #onSaveTemplate() {
+    const name = await foundry.applications.api.DialogV2.prompt({
+      window: { title: t("Config.TemplateSave") },
+      content: `<label class="dqm-dlg-field">${esc(t("Config.TemplateName"))}<input type="text" name="name" value="${esc(this.actor.name)}" autofocus></label>`,
+      ok: { label: t("Config.Save"), callback: (ev, button) => button.form.elements.name.value.trim() },
+      rejectClose: false
+    });
+    if (!name) return;
+    const store = getStore();
+    const existing = Object.entries(store.merchants).find(([, m]) => m?.name === name);
+    const id = existing?.[0] ?? randomId();
+    store.merchants[id] = { name, data: merchantTemplateFrom(this.data) };
+    await saveStore(store);
+    ui.notifications.info(t("Config.TemplateSaved", { name }));
+    this.render();
+  }
 
   static #onAddCustom() {
     this.data.services.push({ id: randomId(), kind: "instant", name: t("Config.NewService"), description: "", price: 5, days: 1, target: null, effect: null, icon: "fa-solid fa-handshake" });

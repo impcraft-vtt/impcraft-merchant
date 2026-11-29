@@ -16,6 +16,11 @@
       "TradeInCombat": {
         "Name": "Geben & Tauschen im Kampf erlauben",
         "Hint": "Aus: Während eines laufenden Kampfes, an dem einer der beiden beteiligt ist, ist Geben und Tauschen gesperrt."
+      },
+      "Templates": {
+        "Name": "Vorlagen",
+        "Label": "Vorlagen verwalten",
+        "Hint": "Themes (Banner, Farben, Ankauf), Sprüche und Tabellen, Dienst-Vorlagen und Händler-Vorlagen bearbeiten, exportieren und importieren."
       }
     },
     "UI": {
@@ -256,7 +261,8 @@
       "Open": "Offen",
       "Closed": "Geschlossen",
       "AutoHours": "Öffnungszeiten automatisch ({open}–{close} Uhr)",
-      "Sign": "Schild am Eingang"
+      "Sign": "Schild am Eingang",
+      "SignRandom": "Zufälliges Schild (aus Liste oder Tabelle)"
     },
     "Log": {
       "Day": "Tag",
@@ -378,7 +384,15 @@
       "Spells": "Zauberdienste",
       "DropSpells": "Zauber aus dem Kompendium hierher ziehen.",
       "SpellHint": "Der Preis richtet sich nach dem Zaubergrad (Moduleinstellungen). „Identifizieren“ deckt unbekannte Gegenstände des Käufers auf.",
-      "WrongDrop": "Das passt hier nicht hin."
+      "WrongDrop": "Das passt hier nicht hin.",
+      "Template": "Händler-Vorlage",
+      "TemplateApply": "Übernehmen",
+      "TemplateNone": "Noch keine Vorlagen.",
+      "TemplateSave": "Als Vorlage speichern",
+      "TemplateName": "Name der Vorlage",
+      "TemplateConfirm": "Vorlage „{name}“ übernehmen? Theme, Sortiment, Ankauf, Nachschub, Dienste und Öffnungszeiten werden ersetzt. Stimmung, Protokoll und Aufträge bleiben. Erst „Speichern“ übernimmt es endgültig.",
+      "TemplateApplied": "Vorlage „{name}“ übernommen – bitte noch speichern.",
+      "TemplateSaved": "Vorlage „{name}“ gespeichert."
     },
     "Theme": {
       "smith": {
@@ -638,6 +652,109 @@
     "Migrate": {
       "Done": "Impcraft · Händler: Daten einer älteren Version übernommen ({actors} Händler, {settings} Einstellungen, {items} Items, {tokens} Tokens).",
       "OldActive": "Eine ältere Version dieses Händler-Moduls ist noch aktiv. Bitte unter „Module verwalten“ deaktivieren – sonst laufen beide gleichzeitig."
+    },
+    "Lines": {
+      "Default": {
+        "farewell": "„Beehrt mich bald wieder!“|„Gute Reise – und gebt gut darauf acht.“|„Danke für den Handel.“",
+        "haggleGood": "„Na gut, na gut. Aber erzähl es niemandem.“|„Du handelst hart. Einverstanden.“",
+        "haggleBad": "„Netter Versuch. Der Preis bleibt.“|„Für so ein Gerede gibt es keinen Rabatt.“"
+      }
+    },
+    "Tpl": {
+      "Title": "Impcraft · Vorlagen",
+      "Intro": "Änderungen gelten für die ganze Welt. Eingebaute Inhalte werden nur angepasst, nicht ersetzt – neue Inhalte aus Updates kommen weiterhin an.",
+      "Dirty": "Nicht gespeichert",
+      "Revert": "Verwerfen",
+      "Saved": "Vorlagen gespeichert.",
+      "Unsaved": "Es gibt ungespeicherte Änderungen. Trotzdem schließen?",
+      "Tab": {
+        "themes": "Themes",
+        "lines": "Sprüche",
+        "services": "Dienst-Vorlagen",
+        "merchants": "Händler-Vorlagen",
+        "transfer": "Export / Import"
+      },
+      "Custom": "eigen",
+      "Changed": "angepasst",
+      "Default": "Standard",
+      "Hidden": "ausgeblendet",
+      "HiddenTip": "Ausgeblendet – erscheint nicht in der Theme-Auswahl",
+      "Name": "Name",
+      "Banner": "Banner (2000 × 450)",
+      "BannerHint": "Eigene Banner am besten in {path} ablegen – der Ordner wird beim Auswählen angelegt und bei Modul-Updates nicht überschrieben.",
+      "ResetBanner": "Mitgeliefertes Banner",
+      "BadColor": "Bitte eine Farbe als Hex-Wert angeben, z. B. #6ea8e6.",
+      "Color": {
+        "accent": "Akzent",
+        "accent2": "Akzent dunkel",
+        "bar1": "Balken hell",
+        "bar2": "Balken dunkel"
+      },
+      "ThemeServices": "Dienst-Vorlagen dieses Themes",
+      "ThemeHint": "Ankauf und Dienste werden bei neuen Händlern automatisch übernommen, bei bestehenden über „Ankauf & Dienste des Themes übernehmen“.",
+      "HideTheme": "In der Theme-Auswahl ausblenden",
+      "ResetTheme": "Auf Standard zurücksetzen",
+      "DeleteTheme": "Theme löschen",
+      "DeleteThemeConfirm": "Theme „{name}“ löschen? Händler mit diesem Theme fallen auf Gemischtwaren zurück.",
+      "UsedBy": "Benutzt von: {names}",
+      "NewTheme": "Neues Theme",
+      "NewThemeName": "Neues Theme",
+      "Duplicate": "Duplizieren",
+      "CopyOf": "{name} (Kopie)",
+      "LinesFor": "Sprüche für",
+      "LinesHint": "Eine Zeile pro Spruch. Leer = mitgelieferte Sprüche (grau angezeigt). Platzhalter: {owner} Händler, {name} Käufer, {item} Gegenstand (beim Ankauf). Ist eine Zufallstabelle gesetzt, wird aus ihr gezogen; die Liste dient dann als Ersatz.",
+      "Slot": {
+        "greetFriendly": "Begrüßung – freundlich",
+        "greetIrritated": "Begrüßung – gereizt",
+        "greetAngry": "Begrüßung – verärgert",
+        "purchase": "Verkauf an Spieler (Chat)",
+        "sell": "Ankauf vom Spieler (Chat)",
+        "farewell": "Abschied nach dem Handel",
+        "haggleGood": "Feilschen geglückt",
+        "haggleBad": "Feilschen misslungen"
+      },
+      "TableDrop": "Zufallstabelle hierher ziehen (optional)",
+      "TableDropSigns": "Zufallstabelle für Schilder hierher ziehen (optional)",
+      "TableMissing": "Tabelle nicht gefunden",
+      "ClearTable": "Tabelle entfernen",
+      "OnlyTables": "Hier bitte eine Zufallstabelle ablegen.",
+      "CopyDefaults": "Mitgelieferte bearbeiten",
+      "Signs": "Schild „Geschlossen“",
+      "SignsHint": "Vorschläge für das Schild am Eingang, eine Zeile pro Text. Mit Tabelle zieht der Würfel-Knopf im SL-Reiter einen zufälligen Text.",
+      "NewService": "Neue Dienst-Vorlage",
+      "PriceGp": "Preis (GM)",
+      "Target": "Ziel aus dem Inventar",
+      "TargetNone": "kein Ziel",
+      "TargetUnidentified": "unbekannter Gegenstand",
+      "Effect": "Wirkung",
+      "EffectNone": "keine (erzählerisch)",
+      "EffectSilver": "Waffe versilbern",
+      "EffectIdentify": "Gegenstand bestimmen",
+      "EffectGive": "Gegenstand übergeben (auf Bestellung)",
+      "Discount": "Preisfaktor ggü. Lager",
+      "Icon": "Symbol (Font Awesome)",
+      "IconHint": "Klassen wie „fa-solid fa-bed“ – Übersicht auf fontawesome.com (kostenlose Symbole).",
+      "ServiceHint": "Händler bekommen eine Kopie der Vorlage. Änderungen hier wirken auf neu hinzugefügte Dienste, nicht auf bereits eingetragene.",
+      "HideService": "Bei den Vorlagen-Knöpfen ausblenden",
+      "ResetService": "Auf Standard zurücksetzen",
+      "DeleteService": "Dienst-Vorlage löschen",
+      "DeleteServiceConfirm": "Dienst-Vorlage „{name}“ löschen? Bereits eingetragene Dienste bei Händlern bleiben erhalten.",
+      "MerchantsHint": "Eine Händler-Vorlage speichert Theme, Banner, Sortiment, Ankauf, Nachschub-Tabellen, Dienste, Anfertigung und Öffnungszeiten. Anlegen: in der Händler-Konfiguration „Als Vorlage speichern“. Anwenden: dort Vorlage wählen und „Übernehmen“.",
+      "MerchantsNone": "Noch keine Händler-Vorlagen.",
+      "MerchantCounts": "{stock} Waren · {services} Dienste · {tables} Tabellen",
+      "Delete": "Löschen",
+      "DeleteMerchantConfirm": "Händler-Vorlage „{name}“ löschen?",
+      "Export": "Exportieren",
+      "ExportHint": "Speichert alle Vorlagen als JSON-Datei ({themes} Themes, {services} Dienst-Vorlagen, {merchants} Händler-Vorlagen). Bilddateien sind nicht enthalten – eigene Banner bitte mitkopieren.",
+      "ExportBtn": "JSON herunterladen",
+      "Import": "Importieren",
+      "ImportHint": "Lädt eine exportierte Datei in die Arbeitskopie. Danach prüfen und speichern.",
+      "ImportMerge": "Zusammenführen (gleiche Einträge werden ersetzt)",
+      "ImportReplace": "Alles ersetzen",
+      "ImportBtn": "Datei laden",
+      "ImportNoFile": "Bitte zuerst eine Datei wählen.",
+      "Imported": "Import geladen – bitte prüfen und speichern.",
+      "ImportFailed": "Die Datei ist keine gültige Vorlagen-Datei."
     }
   }
 }

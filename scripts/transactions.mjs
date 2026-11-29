@@ -1,8 +1,9 @@
 import { MODULE_ID, SOCKET, THEMES } from "./constants.mjs";
+import { pickLine } from "./registry.mjs";
 import { spellAvailability, spellEffectKind, spellPriceCp, removableConditions, conditionLabel, consumeSpell, refundSpell, restoreSpells, castHeal, endCondition, restoreCondition, postSpellCard } from "./spells.mjs";
 import { craftSettings, isCraftable, uuidAllowed, craftQuote, craftedItemData } from "./craft.mjs";
 import {
-  t, tPick, esc, getMerchant, setMerchant, isMerchant, themeOf, stockItem, loadItem, itemCategory, itemBaseCp,
+  t, esc, getMerchant, setMerchant, isMerchant, themeOf, stockItem, loadItem, itemCategory, itemBaseCp,
   unitPriceCp, servicePriceCp, payFrom, addTo, fmtCp, walletCp, dayIndex, isOpen, inRange, haggleFor, haggleList,
   displayName, randomId, activeGM, isSellable, bundleSize
 } from "./data.mjs";
@@ -196,7 +197,7 @@ const HANDLERS = {
     pushLog(merchant, `${t("Log.Buy")}: ${record.label} – ${fmtCp(total)}`);
     await setMerchant(mActor, merchant);
 
-    const flavor = tPick(`Theme.${merchant.theme}.Purchase`, { owner: ownerName(mActor) });
+    const flavor = await pickLine(merchant.theme, "purchase", { owner: ownerName(mActor), name: buyer.name });
     await postCard(mActor, merchant, mActor.name,
       `<p class="dqm-flavor">${esc(flavor)}</p><ul>${lines.map(l => `<li>${l.count}× ${esc(l.item.name)}</li>`).join("")}</ul>
        <div class="dqm-sum"><span>${esc(t("Chat.Pays", { name: buyer.name }))}</span><b>${esc(fmtCp(total))}</b></div>`);
@@ -251,8 +252,9 @@ const HANDLERS = {
     pushLog(merchant, `${t("Log.Sell")}: ${record.label} – ${fmtCp(payout)}`);
     await setMerchant(mActor, merchant);
 
+    const sellFlavor = await pickLine(merchant.theme, "sell", { owner: ownerName(mActor), name: buyer.name, item: displayName(item) });
     await postCard(mActor, merchant, mActor.name,
-      `<p class="dqm-flavor">${esc(t("Chat.SellFlavor", { owner: ownerName(mActor), item: displayName(item) }))}</p>
+      `<p class="dqm-flavor">${esc(sellFlavor)}</p>
        <div class="dqm-sum"><span>${esc(t("Chat.Receives", { name: buyer.name }))}</span><b>${esc(fmtCp(payout))}</b></div>`);
     return t("Notify.SoldN", { qty, name: displayName(item) });
   },
@@ -280,8 +282,10 @@ const HANDLERS = {
     pushLog(merchant, `${t("Log.Haggle")}: ${buyer.name} – ${total} vs ${dc} → ${Math.round(mod * 100)} %`);
     await setMerchant(mActor, merchant);
     const skill = game.i18n.localize(CONFIG.DND5E.skills[payload.skill]?.label ?? payload.skill);
+    const quote = await pickLine(merchant.theme, mod < 0 ? "haggleGood" : "haggleBad", { owner: ownerName(mActor), name: buyer.name });
     await postCard(mActor, merchant, t("Chat.HaggleTitle", { skill }),
       `<p class="dqm-flavor">${esc(t("Chat.HaggleFlavor", { name: buyer.name, owner: ownerName(mActor) }))}</p>
+       ${quote ? `<p class="dqm-quote">${esc(quote)}</p>` : ""}
        <div class="dqm-sum"><span>${esc(t("Chat.HaggleRoll", { total }))}</span><b>${esc(t(`Haggle.Result.${key}`))}</b></div>`);
     return t(`Haggle.Result.${key}`);
   },

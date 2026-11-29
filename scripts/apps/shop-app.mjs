@@ -1,12 +1,13 @@
 import { MODULE_ID, CATEGORIES, HAGGLE_SKILLS } from "../constants.mjs";
 import {
-  t, tPick, esc, getMerchant, themeOf, stockItem, itemCategory, itemBaseCp, itemRarity, displayName,
+  t, esc, getMerchant, themeOf, stockItem, itemCategory, itemBaseCp, itemRarity, displayName,
   unitPriceCp, servicePriceCp, fmtCp, fmtCpHtml, walletCp, currencyIcon, buyerActor, isOpen, inRange, haggleFor, dayIndex,
   isSellable, loadItem, bundleSize, setMerchant, openSettings, closedSign
 } from "../data.mjs";
 import { request, sellOffer, sellTotalCp, serviceTargets, undoLast, resetHaggle, restock, showToAll } from "../transactions.mjs";
 import { merchantSpells, spellPriceCp, removableConditions, conditionLabel } from "../spells.mjs";
 import { craftSettings, craftableList, craftQuote } from "../craft.mjs";
+import { pickLine, pickSign, MOOD_SLOT, signList } from "../registry.mjs";
 
 const { ApplicationV2 } = foundry.applications.api;
 const WIDTH = 1000;
@@ -67,6 +68,7 @@ export class ShopApp extends ApplicationV2 {
       gmOpenMode: ShopApp.#onGmOpenMode,
       gmAutoHours: ShopApp.#onGmAutoHours,
       gmSign: ShopApp.#onGmSign,
+      gmSignRandom: ShopApp.#onGmSignRandom,
       typeFilter: ShopApp.#onTypeFilter,
       castSpell: ShopApp.#onCastSpell,
       craft: ShopApp.#onCraft,
@@ -108,7 +110,7 @@ export class ShopApp extends ApplicationV2 {
     const canTrade = !!buyer && (isGM || (open && reach));
     const haggle = buyer ? haggleFor(merchant, buyer.id) : null;
     if (!this.greeting || this.greetingMood !== merchant.mood) {
-      this.greeting = tPick(`Theme.${merchant.theme}.Greet.${merchant.mood}`);
+      this.greeting = await pickLine(merchant.theme, MOOD_SLOT[merchant.mood] ?? "greetFriendly", { owner: this.actor.name, name: buyer?.name ?? "" });
       this.greetingMood = merchant.mood;
     }
     const ctx = { merchant, theme, buyer, isGM, open, reach, canTrade, haggle };
@@ -542,14 +544,14 @@ export class ShopApp extends ApplicationV2 {
   #gmOpenBox(m, ctx) {
     const os = openSettings(m);
     const respect = game.settings.get(MODULE_ID, "respectHours");
-    const presets = ["Sick", "Mourning", "Inventory", "Travel", "Back"].map(k => t(`Closed.Preset.${k}`));
+    const presets = signList();
     return `<div class="dqm-seg" role="group">
         ${["open", "closed"].map(k => `<button type="button" data-action="gmOpenMode" data-mode="${k}" class="${os.mode === k ? "active" : ""}">${esc(t(k === "open" ? "GM.Open" : "GM.Closed"))}</button>`).join("")}
       </div>
       ${respect ? `<label class="dqm-check"><input type="checkbox" data-action="gmAutoHours" ${os.auto ? "checked" : ""}> ${esc(t("GM.AutoHours", { open: m.hours.open, close: m.hours.close }))}</label>` : ""}
       ${os.mode === "closed" ? `<div class="dqm-signedit">
         <label>${esc(t("GM.Sign"))}<input type="text" class="dqm-signinput" value="${esc(m.closedSign ?? "")}" placeholder="${esc(t("Closed.DefaultSign"))}"></label>
-        <div class="dqm-signpresets">${presets.map(p => `<button type="button" data-action="gmSign" data-text="${esc(p)}">${esc(p)}</button>`).join("")}</div>
+        <div class="dqm-signpresets">${presets.map(p => `<button type="button" data-action="gmSign" data-text="${esc(p)}">${esc(p)}</button>`).join("")}<button type="button" data-action="gmSignRandom" data-tooltip="${esc(t("GM.SignRandom"))}"><i class="fa-solid fa-dice"></i></button></div>
       </div>` : ""}
       <p class="dqm-hint">${esc(ctx.open ? t("GM.NowOpen") : t("GM.NowClosed"))}</p>`;
   }
@@ -620,7 +622,7 @@ export class ShopApp extends ApplicationV2 {
     target.disabled = true;
     const cart = [...this.cart].map(([entryId, qty]) => ({ entryId, qty }));
     const res = await request("buy", { ...this.baseRequest(), cart });
-    if (res.ok) this.cart.clear();
+    if (res.ok) { this.cart.clear(); await this.#farewell(); }
     this.render();
   }
 
@@ -655,7 +657,15 @@ export class ShopApp extends ApplicationV2 {
       if (!qty) return;
     }
     target.disabled = true;
-    await request("sell", { ...this.baseRequest(), itemId: item.id, qty });
+    const res = await request("sell", { ...this.baseRequest(), itemId: item.id, qty });
+    if (res?.ok) { await this.#farewell(); this.render(); }
+  }
+
+  /** Nach einem Handel: Abschiedsspruch in der Begrüßungszeile. */
+  async #farewell() {
+    const merchant = getMerchant(this.actor);
+    const line = await pickLine(merchant.theme, "farewell", { owner: this.actor.name, name: buyerActor()?.name ?? "" });
+    if (line) { this.greeting = line; this.greetingMood = merchant.mood; }
   }
 
   static async #onHaggle() {
@@ -728,6 +738,11 @@ export class ShopApp extends ApplicationV2 {
     const m = getMerchant(this.actor);
     m.openMode = openSettings(m).mode;
     m.autoHours = target.checked;
+    await setMerchant(this.actor, m);
+  }
+  static async #onGmSignRandom() {
+    const m = getMerchant(this.actor);
+    m.closedSign = await pickSign();
     await setMerchant(this.actor, m);
   }
   static async #onGmSign(event, target) {

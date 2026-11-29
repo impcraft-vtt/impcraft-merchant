@@ -82,11 +82,21 @@ Das Zimmer in der Taverne löst keine Rast aus – die Spieler starten ihre lang
 
 **Bildnachweis:** Die Theme-Banner sind KI-generiert (Magnific) und für die Verwendung mit diesem Modul bestimmt. Sie dürfen nicht einzeln weiterverbreitet oder verkauft werden.
 
+## Vorlagen-Verwaltung (v0.9)
+*Einstellungen → Impcraft · Händler → **Vorlagen verwalten*** (nur SL). Änderungen gelten für die ganze Welt; eingebaute Inhalte werden nur angepasst, neue Inhalte aus Updates kommen weiter an.
+
+- **Themes:** Name, Banner, vier Farben mit Live-Vorschau, Ankauf-Prozente und Dienst-Vorlagen je Theme. Eingebaute Themes anpassen, zurücksetzen oder ausblenden; eigene Themes neu anlegen oder duplizieren. Eigene Banner gehören nach `worlds/<welt>/impcraft-merchant/` (wird angelegt, Updates überschreiben ihn nicht).
+- **Sprüche:** pro Theme Begrüßungen (freundlich, gereizt, verärgert), Verkauf, Ankauf, Abschied nach dem Handel, Feilschen geglückt/misslungen. Eine Zeile pro Spruch, Platzhalter `{owner}`, `{name}`, `{item}`. Optional eine **Zufallstabelle** je Anlass. Dazu die Texte für das Schild „Geschlossen“ (mit Würfel-Knopf im SL-Reiter).
+- **Dienst-Vorlagen:** eingebaute ändern oder ausblenden, eigene anlegen (Art, Preis, Dauer, Ziel, Wirkung, Symbol).
+- **Händler-Vorlagen:** in der Händler-Konfiguration „Als Vorlage speichern“ und bei einem anderen Händler „Übernehmen“ – Theme, Banner, Sortiment, Ankauf, Nachschub, Dienste, Anfertigung und Öffnungszeiten auf einen Klick. Stimmung, Protokoll und Aufträge bleiben.
+- **Export / Import:** alles als JSON-Datei, zum Zusammenführen oder Ersetzen in einer anderen Welt. Bilddateien bitte mitkopieren.
+
 ## Bekannte Grenzen
 - Bündel (z. B. 20 Pfeile) werden zum Bündelpreis angekauft. Angebrochene Bündel zahlen anteilig, landen aber nicht im Händlerlager.
 - Rückgängig betrifft nur die letzte Transaktion eines Händlers (bis zu 10 nacheinander).
 
 ## Änderungen
+- **0.9.0** – Vorlagen-Verwaltung in den Moduleinstellungen: Themes (Banner, Farben, Ankauf, Dienste) anpassen und eigene anlegen · Sprüche je Theme und Anlass, wahlweise aus Zufallstabellen · neue Anlässe Abschied und Feilschen · Schildtexte · Dienst-Vorlagen bearbeiten und eigene anlegen · Händler-Vorlagen speichern und übernehmen · Export/Import als JSON.
 - **0.8.0** – Acht neue Themes: Taverne, Tempel, Juwelier, Bogner, Schreiber, Stallmeister, Hehler, Hafenmarkt – mit Farben, Begrüßungen, Ankaufsregeln und zwölf neuen Dienst-Vorlagen · gemalte Banner (WebP) für alle zwölf Themes · Dienste können jetzt unbekannte Items bestimmen (Juwelier).
 - **0.7.1** – Erste öffentliche Version auf GitHub, Installation und Updates über die Manifest-URL.
 - **0.6.0** – Anfertigung beim Händler (nichtmagische Waffen/Rüstungen aus gewählten Kompendien; Regeln 2024: Preis ÷ 10 Tage, geteilt durch 1 + Gehilfen; halbe Anzahlung, Rest bei Abholung; eigener Name, optional versilbert) · Zauberdienste aus dem Bogen des NSCs (Freigabe pro Zauber, Verbrauch von Plätzen/Anwendungen, Heilung mit echtem Wurf direkt auf die TP, Zustände beenden, sonst echte Zauberkarte; Auffüllen am neuen Tag).

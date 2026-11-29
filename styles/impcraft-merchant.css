@@ -316,3 +316,71 @@
 .dqm-cfg .dqm-crow-item.spell .dim { opacity: .7; }
 .dqm-cfg .dqm-packlist { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; max-height: 180px; overflow-y: auto; padding: 4px; border: 1px solid rgba(195,201,212,.2); border-radius: 4px; }
 .dqm-cfg .dqm-lab { display: block; font-size: 12px; color: var(--dqm-muted, #aab0bc); margin: 6px 0 2px; }
+
+/* ---------- Vorlagen-Verwaltung ---------- */
+.dqm-templates .dqm-cfg-head h2 { font-size: 24px; }
+.dqm-templates .dqm-cfg-head .dqm-hint { margin: 2px 0 0; }
+.dqm-templates .dqm-cfg-head button { width: auto; flex: none; }
+.dqm-tm-split { display: grid; grid-template-columns: 230px 1fr; gap: 14px; align-items: start; }
+.dqm-tm-side { display: flex; flex-direction: column; gap: 3px; position: sticky; top: 0; max-height: calc(100vh - 260px); overflow-y: auto; padding-right: 2px; }
+.dqm-tm-item { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 7px; padding: 6px 8px; border-radius: 5px; cursor: pointer; border: 1px solid transparent; background: var(--dqm-row); color: var(--dqm-txt); font-size: 13px; }
+.dqm-tm-item:hover { background: var(--dqm-row-hover); }
+.dqm-tm-item.active { border-color: var(--dqm-acc, #6ea8e6); background: #262a36; }
+.dqm-tm-item.dim { opacity: .55; }
+.dqm-tm-item .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dqm-tm-item > i { width: 16px; text-align: center; color: var(--dqm-muted); }
+.dqm-templates .sw { width: 22px; height: 12px; border-radius: 3px; flex: none; border: 1px solid rgba(255,255,255,.15); }
+.dqm-tm-side .dqm-row-btns { margin-top: 8px; }
+.dqm-tm-main { min-width: 0; }
+.dqm-tm-prev { position: relative; aspect-ratio: 2000 / 450; border-radius: 6px; overflow: hidden; background: #000; border: 1px solid var(--dqm-acc2); margin-bottom: 10px; }
+.dqm-tm-prev img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.dqm-tm-prev-fade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,11,14,.85) 0%, rgba(10,11,14,0) 55%); }
+.dqm-tm-prev-name { position: absolute; left: 14px; bottom: 34px; font-family: var(--dqm-head); font-size: 26px; color: #fff; text-shadow: 0 2px 6px #000; }
+.dqm-tm-prev-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 14px; align-items: center; padding: 4px 14px; background: linear-gradient(90deg, var(--dqm-bar1), var(--dqm-bar2)); border-top: 1px solid var(--dqm-acc2); font-size: 12px; color: #bbb; }
+.dqm-tm-prev-bar .act { color: #fff; border-bottom: 2px solid var(--dqm-acc); }
+.dqm-tm-prev-bar .btn { margin-left: auto; border: 1px solid var(--dqm-acc); background: var(--dqm-acc2); color: #fff; border-radius: 4px; padding: 1px 8px; }
+.dqm-colorrow { display: flex; gap: 6px; align-items: center; }
+.dqm-colorrow input[type=text] { flex: 1; }
+.dqm-colorrow input[type=color] { width: 38px; height: 28px; padding: 0 2px; border: 1px solid var(--dqm-line2); background: none; flex: none; }
+.dqm-colorrow button { width: auto; flex: none; }
+.dqm-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 10px; }
+.dqm-buygrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 12px; }
+.dqm-buycell { margin: 0 !important; font-size: 12.5px; }
+.dqm-buycell span { flex: 1; }
+.dqm-buycell input[type=number] { width: 56px; }
+.dqm-svcgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px 12px; }
+.dqm-svcgrid label { margin: 0 !important; font-size: 12.5px; }
+.dqm-svcgrid i { width: 16px; text-align: center; color: var(--dqm-muted); }
+.dqm-templates button.danger { border-color: #8a2b2b; color: var(--dqm-bad); }
+.dqm-linesbar label { display: flex; flex-direction: row; align-items: center; gap: 8px; font-size: 13px; }
+.dqm-linesbar select { width: 260px; }
+.dqm-linegrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.dqm-lineslot { background: var(--dqm-row); border: 1px solid var(--dqm-line); border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.dqm-lineslot-head { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.dqm-lineslot-head i { color: var(--dqm-muted); width: 16px; text-align: center; }
+.dqm-lineslot-head .dqm-pill { margin-left: auto; }
+.dqm-pill.dim { opacity: .6; }
+.dqm-lineslot textarea { resize: vertical; min-height: 64px; font-size: 12.5px; background: #15161b; color: var(--dqm-txt); border: 1px solid var(--dqm-line2); }
+.dqm-lineslot textarea::placeholder { color: #6d707b; font-style: italic; }
+.dqm-lineslot-foot { display: flex; gap: 6px; align-items: center; }
+.dqm-lineslot-foot > button { width: auto; flex: none; font-size: 12px; padding: 2px 8px; }
+.dqm-tabledrop { flex: 1; border: 1px dashed var(--dqm-line2); border-radius: 5px; padding: 4px 8px; font-size: 12px; color: var(--dqm-muted); display: flex; align-items: center; gap: 6px; min-height: 28px; }
+.dqm-tabledrop.over { border-color: var(--dqm-acc, #6ea8e6); color: #fff; }
+.dqm-tabledrop.set { border-style: solid; color: var(--dqm-txt); }
+.dqm-tabledrop button { all: unset; cursor: pointer; margin-left: auto; color: var(--dqm-muted); padding: 0 4px; }
+.dqm-tabledrop button:hover { color: var(--dqm-bad); }
+.dqm-iconprev { width: 24px; text-align: center; font-size: 16px; color: var(--dqm-acc, #6ea8e6); }
+.dqm-templates .dqm-crow-item input.grow { flex: 1; }
+.dqm-templates .dqm-crow-item .dim { color: var(--dqm-muted); }
+.dqm-templates .dqm-mini { all: unset; cursor: pointer; padding: 2px 6px; color: var(--dqm-muted); }
+.dqm-templates .dqm-mini:hover { color: var(--dqm-bad); }
+.dqm-templates input[type=file] { margin-bottom: 8px; }
+/* Händler-Konfiguration: Vorlagenleiste */
+.dqm-tplbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; margin-bottom: 10px; background: var(--dqm-row); border: 1px solid var(--dqm-line); border-radius: 6px; }
+.dqm-tplbar .dqm-lab { font-size: 12.5px; color: var(--dqm-muted); }
+.dqm-tplbar select { width: 220px; }
+.dqm-tplbar button { width: auto; flex: none; }
+.dqm-tplbar .dqm-hint { margin: 0; }
+.dqm-dlg-field { display: flex; flex-direction: column; gap: 4px; }
+/* Chat: Spruch beim Feilschen */
+.dqm-card .dqm-quote { margin: 2px 0 4px; padding-left: 8px; border-left: 2px solid var(--dqm-acc, #6ea8e6); color: #dcdde4; font-style: italic; }

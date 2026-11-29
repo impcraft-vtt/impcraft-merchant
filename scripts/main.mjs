@@ -6,6 +6,8 @@ import { ShopApp } from "./apps/shop-app.mjs";
 import { MerchantConfig } from "./apps/config-app.mjs";
 import { canHandOver, openGiveItem, openTradeMenu, setTradeApp, userFor, isPlayerCharacter } from "./trade.mjs";
 import { TradeApp } from "./apps/trade-app.mjs";
+import { TemplatesApp } from "./apps/templates-app.mjs";
+import { SETTING as TEMPLATES } from "./registry.mjs";
 
 /* ------------------------------------------------------------------ */
 /*  Öffentliche Funktionen                                              */
@@ -32,6 +34,21 @@ export function openConfig(actor) {
 /* ------------------------------------------------------------------ */
 
 Hooks.once("init", () => {
+  game.settings.registerMenu(MODULE_ID, "templatesMenu", {
+    name: "DQM.Settings.Templates.Name",
+    label: "DQM.Settings.Templates.Label",
+    hint: "DQM.Settings.Templates.Hint",
+    icon: "fa-solid fa-layer-group",
+    type: TemplatesApp,
+    restricted: true
+  });
+  game.settings.register(MODULE_ID, TEMPLATES, {
+    scope: "world", config: false, type: Object, default: {},
+    onChange: () => {
+      ShopApp.renderAll();
+      for (const app of MerchantConfig.instances.values()) if (app.rendered) app.render();
+    }
+  });
   game.settings.register(MODULE_ID, "respectHours", {
     name: "DQM.Settings.RespectHours.Name",
     hint: "DQM.Settings.RespectHours.Hint",
@@ -65,7 +82,7 @@ Hooks.once("ready", async () => {
   }
   registerSocket(openShop);
   setTradeApp(TradeApp);
-  game.modules.get(MODULE_ID).api = { openShop, openConfig, restock, openTradeMenu, openGiveItem };
+  game.modules.get(MODULE_ID).api = { openShop, openConfig, restock, openTradeMenu, openGiveItem, openTemplates: () => new TemplatesApp().render({ force: true }) };
   if (game.modules.get(LEGACY_ID)?.active) ui.notifications.warn(game.i18n.localize("DQM.Migrate.OldActive"), { permanent: true });
   await migrateLegacy();
   onNewDay();

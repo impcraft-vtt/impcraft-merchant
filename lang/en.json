@@ -16,6 +16,11 @@
       "TradeInCombat": {
         "Name": "Allow giving & trading in combat",
         "Hint": "Off: giving and trading are locked during an active combat involving either character."
+      },
+      "Templates": {
+        "Name": "Templates",
+        "Label": "Manage templates",
+        "Hint": "Edit, export and import themes (banner, colors, buying), lines and tables, service templates and merchant templates."
       }
     },
     "UI": {
@@ -256,7 +261,8 @@
       "Open": "Open",
       "Closed": "Closed",
       "AutoHours": "Opening hours automatically ({open}–{close})",
-      "Sign": "Sign at the door"
+      "Sign": "Sign at the door",
+      "SignRandom": "Random sign (from list or table)"
     },
     "Log": {
       "Day": "Day",
@@ -378,7 +384,15 @@
       "Spells": "Spellcasting services",
       "DropSpells": "Drag spells from a compendium here.",
       "SpellHint": "The price depends on the spell level (module settings). “Identify” reveals the buyer's unidentified items.",
-      "WrongDrop": "That doesn't belong here."
+      "WrongDrop": "That doesn't belong here.",
+      "Template": "Merchant template",
+      "TemplateApply": "Apply",
+      "TemplateNone": "No templates yet.",
+      "TemplateSave": "Save as template",
+      "TemplateName": "Template name",
+      "TemplateConfirm": "Apply template “{name}”? Theme, stock, buying, restock, services and opening hours will be replaced. Mood, log and orders stay. Click “Save” to make it final.",
+      "TemplateApplied": "Template “{name}” applied – please save.",
+      "TemplateSaved": "Template “{name}” saved."
     },
     "Theme": {
       "smith": {
@@ -638,6 +652,109 @@
     "Migrate": {
       "Done": "Impcraft · Merchant: data from an older version taken over ({actors} merchants, {settings} settings, {items} items, {tokens} tokens).",
       "OldActive": "An older version of this merchant module is still active. Please disable it under “Manage Modules” – otherwise both run at the same time."
+    },
+    "Lines": {
+      "Default": {
+        "farewell": "“Come back soon!”|“Safe travels – take good care of it.”|“Thanks for the trade.”",
+        "haggleGood": "“Fine, fine. But don't tell anyone.”|“You drive a hard bargain. Deal.”",
+        "haggleBad": "“Nice try. The price stands.”|“No discount for that kind of talk.”"
+      }
+    },
+    "Tpl": {
+      "Title": "Impcraft · Templates",
+      "Intro": "Changes apply to the whole world. Built-in content is only adjusted, not replaced – new content from updates still arrives.",
+      "Dirty": "Unsaved",
+      "Revert": "Discard",
+      "Saved": "Templates saved.",
+      "Unsaved": "There are unsaved changes. Close anyway?",
+      "Tab": {
+        "themes": "Themes",
+        "lines": "Lines",
+        "services": "Service templates",
+        "merchants": "Merchant templates",
+        "transfer": "Export / Import"
+      },
+      "Custom": "custom",
+      "Changed": "changed",
+      "Default": "default",
+      "Hidden": "hidden",
+      "HiddenTip": "Hidden – not shown in the theme selection",
+      "Name": "Name",
+      "Banner": "Banner (2000 × 450)",
+      "BannerHint": "Best store your own banners in {path} – the folder is created when you browse and is not overwritten by module updates.",
+      "ResetBanner": "Built-in banner",
+      "BadColor": "Please enter a color as hex value, e.g. #6ea8e6.",
+      "Color": {
+        "accent": "Accent",
+        "accent2": "Accent dark",
+        "bar1": "Bar light",
+        "bar2": "Bar dark"
+      },
+      "ThemeServices": "Service templates of this theme",
+      "ThemeHint": "Buying and services are applied automatically to new merchants, and to existing ones via “Apply theme buying & services”.",
+      "HideTheme": "Hide in theme selection",
+      "ResetTheme": "Reset to default",
+      "DeleteTheme": "Delete theme",
+      "DeleteThemeConfirm": "Delete theme “{name}”? Merchants using it fall back to General store.",
+      "UsedBy": "Used by: {names}",
+      "NewTheme": "New theme",
+      "NewThemeName": "New theme",
+      "Duplicate": "Duplicate",
+      "CopyOf": "{name} (copy)",
+      "LinesFor": "Lines for",
+      "LinesHint": "One line per entry. Empty = built-in lines (shown in grey). Placeholders: {owner} merchant, {name} buyer, {item} item (when buying from players). If a roll table is set, it is drawn from; the list is the fallback.",
+      "Slot": {
+        "greetFriendly": "Greeting – friendly",
+        "greetIrritated": "Greeting – irritated",
+        "greetAngry": "Greeting – angry",
+        "purchase": "Sale to player (chat)",
+        "sell": "Purchase from player (chat)",
+        "farewell": "Farewell after a trade",
+        "haggleGood": "Haggling succeeded",
+        "haggleBad": "Haggling failed"
+      },
+      "TableDrop": "Drop a roll table here (optional)",
+      "TableDropSigns": "Drop a roll table for signs here (optional)",
+      "TableMissing": "Table not found",
+      "ClearTable": "Remove table",
+      "OnlyTables": "Please drop a roll table here.",
+      "CopyDefaults": "Edit built-in lines",
+      "Signs": "“Closed” sign",
+      "SignsHint": "Suggestions for the sign at the door, one text per line. With a table, the dice button in the GM tab draws a random text.",
+      "NewService": "New service template",
+      "PriceGp": "Price (gp)",
+      "Target": "Target from inventory",
+      "TargetNone": "no target",
+      "TargetUnidentified": "unidentified item",
+      "Effect": "Effect",
+      "EffectNone": "none (narrative)",
+      "EffectSilver": "Silver a weapon",
+      "EffectIdentify": "Identify item",
+      "EffectGive": "Hand over item (to order)",
+      "Discount": "Price factor vs. stock",
+      "Icon": "Icon (Font Awesome)",
+      "IconHint": "Classes like “fa-solid fa-bed” – see fontawesome.com (free icons).",
+      "ServiceHint": "Merchants get a copy of the template. Changes here affect newly added services, not existing ones.",
+      "HideService": "Hide from the template buttons",
+      "ResetService": "Reset to default",
+      "DeleteService": "Delete service template",
+      "DeleteServiceConfirm": "Delete service template “{name}”? Services already added to merchants are kept.",
+      "MerchantsHint": "A merchant template stores theme, banner, stock, buying, restock tables, services, crafting and opening hours. Create: “Save as template” in the merchant configuration. Use: pick a template there and click “Apply”.",
+      "MerchantsNone": "No merchant templates yet.",
+      "MerchantCounts": "{stock} wares · {services} services · {tables} tables",
+      "Delete": "Delete",
+      "DeleteMerchantConfirm": "Delete merchant template “{name}”?",
+      "Export": "Export",
+      "ExportHint": "Saves all templates as a JSON file ({themes} themes, {services} service templates, {merchants} merchant templates). Image files are not included – copy your own banners along.",
+      "ExportBtn": "Download JSON",
+      "Import": "Import",
+      "ImportHint": "Loads an exported file into the working copy. Check and save afterwards.",
+      "ImportMerge": "Merge (same entries are replaced)",
+      "ImportReplace": "Replace everything",
+      "ImportBtn": "Load file",
+      "ImportNoFile": "Please choose a file first.",
+      "Imported": "Import loaded – please check and save.",
+      "ImportFailed": "The file is not a valid template file."
     }
   }
 }

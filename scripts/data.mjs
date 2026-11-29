@@ -1,4 +1,5 @@
-import { MODULE_ID, FLAG, THEMES, defaultMerchant } from "./constants.mjs";
+import { MODULE_ID, FLAG, defaultMerchant } from "./constants.mjs";
+import { resolveTheme } from "./registry.mjs";
 
 /* ------------------------------------------------------------------ */
 /*  Lokalisierung                                                       */
@@ -37,8 +38,9 @@ export async function setMerchant(actor, data) {
   return actor.update({ [`flags.${MODULE_ID}.${FLAG}`]: data });
 }
 
+/** Theme eines Händlers inklusive eigener Anpassungen aus der Vorlagen-Verwaltung. */
 export function themeOf(merchant) {
-  return THEMES[merchant.theme] ?? THEMES.general;
+  return resolveTheme(merchant?.theme ?? "general");
 }
 
 /* ------------------------------------------------------------------ */
