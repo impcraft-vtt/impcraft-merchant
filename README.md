@@ -84,12 +84,14 @@ Jedes Theme bringt eigenes Banner, Farben, Begrüßungen, Ankaufsregeln und pass
 
 Das Zimmer in der Taverne löst keine Rast aus – die Spieler starten ihre lange Rast danach selbst. Alle Vorgaben lassen sich pro Händler ändern; ein eigenes Ladenbild ersetzt das Theme-Banner.
 
+**Schrift:** Spectral (SIL Open Font License, siehe `assets/fonts/Spectral-OFL.txt`).
+
 **Bildnachweis:** Die Theme-Banner sind KI-generiert (Magnific) und für die Verwendung mit diesem Modul bestimmt. Sie dürfen nicht einzeln weiterverbreitet oder verkauft werden.
 
 ## Vorlagen-Verwaltung (v0.9)
 *Einstellungen → Impcraft · Händler → **Vorlagen verwalten*** (nur SL). Änderungen gelten für die ganze Welt; eingebaute Inhalte werden nur angepasst, neue Inhalte aus Updates kommen weiter an.
 
-- **Themes:** Name, Banner, vier Farben mit Live-Vorschau, Ankauf-Prozente und Dienst-Vorlagen je Theme. Eingebaute Themes anpassen, zurücksetzen oder ausblenden; eigene Themes neu anlegen oder duplizieren. Eigene Banner gehören nach `worlds/<welt>/impcraft-merchant/` (wird angelegt, Updates überschreiben ihn nicht).
+- **Themes:** Name, Banner, Grundfarbe und Akzent mit Live-Vorschau, Ankauf-Prozente und Dienst-Vorlagen je Theme. Eingebaute Themes anpassen, zurücksetzen oder ausblenden; eigene Themes neu anlegen oder duplizieren. Eigene Banner gehören nach `worlds/<welt>/impcraft-merchant/` (wird angelegt, Updates überschreiben ihn nicht).
 - **Sprüche:** pro Theme Begrüßungen (freundlich, gereizt, verärgert), Verkauf, Ankauf, Abschied nach dem Handel, Feilschen geglückt/misslungen. Eine Zeile pro Spruch, Platzhalter `{owner}`, `{name}`, `{item}`. Optional eine **Zufallstabelle** je Anlass. Dazu die Texte für das Schild „Geschlossen“ (mit Würfel-Knopf im SL-Reiter).
 - **Dienst-Vorlagen:** eingebaute ändern oder ausblenden, eigene anlegen (Art, Preis, Dauer, Ziel, Wirkung, Symbol).
 - **Händler-Vorlagen:** in der Händler-Konfiguration „Als Vorlage speichern“ und bei einem anderen Händler „Übernehmen“ – Theme, Banner, Sortiment, Ankauf, Nachschub, Dienste, Anfertigung und Öffnungszeiten auf einen Klick. Stimmung, Protokoll und Aufträge bleiben.
@@ -100,6 +102,7 @@ Das Zimmer in der Taverne löst keine Rast aus – die Spieler starten ihre lang
 - Rückgängig betrifft nur die letzte Transaktion eines Händlers (bis zu 10 nacheinander).
 
 ## Änderungen
+- **0.10.0** – Neuer Look im Stil der Impcraft-Landingpage: Schrift Spectral, Gold als Akzent, Zier-Rahmen und Kit-Knöpfe · jedes Theme hat eine eigene dunkle **Grundfarbe** (Nachtblau, Waldgrün, Violett, Tiefseeblau …), Rahmen und Flächen werden daraus berechnet · in der Vorlagen-Verwaltung Grundfarbe und Akzent statt vier Einzelfarben · Chat-Karten im selben Stil.
 - **0.9.0** – Vorlagen-Verwaltung in den Moduleinstellungen: Themes (Banner, Farben, Ankauf, Dienste) anpassen und eigene anlegen · Sprüche je Theme und Anlass, wahlweise aus Zufallstabellen · neue Anlässe Abschied und Feilschen · Schildtexte · Dienst-Vorlagen bearbeiten und eigene anlegen · Händler-Vorlagen speichern und übernehmen · Export/Import als JSON.
 - **0.8.0** – Acht neue Themes: Taverne, Tempel, Juwelier, Bogner, Schreiber, Stallmeister, Hehler, Hafenmarkt – mit Farben, Begrüßungen, Ankaufsregeln und zwölf neuen Dienst-Vorlagen · gemalte Banner (WebP) für alle zwölf Themes · Dienste können jetzt unbekannte Items bestimmen (Juwelier).
 - **0.7.1** – Erste öffentliche Version auf GitHub, Installation und Updates über die Manifest-URL.

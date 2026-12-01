@@ -12,7 +12,7 @@ Eingebaute Inhalte werden dabei nur **angepasst, nicht ersetzt**. Bringt ein Upd
 
 - **Links** die Liste aller Themes. „angepasst“ markiert geänderte eingebaute Themes, „eigen“ deine eigenen.
 - **Vorschau** des Ladenkopfs mit Banner und Farben – ändert sich live.
-- **Name**, **Banner** (Dateiauswahl), **vier Farben** (Akzent, Akzent dunkel, Balken hell, Balken dunkel).
+- **Name**, **Banner** (Dateiauswahl), **Grundfarbe** (die dunkle Fläche des Ladens, z. B. Waldgrün beim Alchemisten) und **Akzent** (Gold). Rahmen, Zeilen und Knöpfe werden aus diesen beiden Farben berechnet. Die Grundfarbe sollte sehr dunkel bleiben, sonst leidet der Kontrast.
 - **Ankauf** pro Warengruppe und **Dienst-Vorlagen** dieses Themes. Sie werden bei neuen Händlern automatisch übernommen, bei bestehenden über „Ankauf & Dienste des Themes übernehmen“.
 - **Ausblenden:** Das Theme erscheint nicht mehr in der Auswahl. Händler, die es schon nutzen, behalten es.
 - **Neues Theme** oder **Duplizieren** legt ein eigenes Theme an. Eigene Themes übernehmen die Sprüche des Themes, aus dem sie entstanden sind.

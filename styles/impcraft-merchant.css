@@ -1,26 +1,27 @@
 /* =====================================================================
    Impcraft · Händler – Ladenfenster & Konfiguration
-   Kühle Anthrazit-Töne, Akzente kommen aus dem Händler-Theme.
+   Im Stil der Impcraft-Landingpage: dunkle Grundfarbe je Theme, Gold als Akzent, Spectral als Schrift.
    ===================================================================== */
 
+@font-face { font-family: "IMC Spectral"; src: url("../assets/fonts/spectral-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "IMC Spectral"; src: url("../assets/fonts/spectral-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; }
+@font-face { font-family: "IMC Spectral"; src: url("../assets/fonts/spectral-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "IMC Spectral"; src: url("../assets/fonts/spectral-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "IMC Spectral"; src: url("../assets/fonts/spectral-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+
+/* Grundwerte = Nachtblau der Landingpage. Jedes Fenster setzt sie per JS aus Grundfarbe und Akzent des Themes neu (palette.mjs). */
 .impcraft-merchant {
-  --dqm-bg: #16171c;
-  --dqm-panel: #1d1e25;
-  --dqm-row: #23242c;
-  --dqm-row-hover: #2a2b35;
-  --dqm-line: #2e2f38;
-  --dqm-line2: #45464f;
-  --dqm-txt: #eceef3;
-  --dqm-muted: #9a9ca6;
-  --dqm-gold: #f2d478;
-  --dqm-ok: #7fdc8c;
-  --dqm-bad: #ff8a85;
-  --dqm-warn: #f1c77a;
-  --dqm-frame: #6c7684;
-  --dqm-head: var(--dnd5e-font-modesto, "Modesto Condensed", "Palatino Linotype", serif);
-  --dqm-slab: var(--dnd5e-font-roboto-slab, "Roboto Slab", serif);
-  --dqm-cond: var(--dnd5e-font-roboto-condensed, "Roboto Condensed", sans-serif);
-  --dqm-acc: #6ea8e6; --dqm-acc2: #16304f; --dqm-bar1: #244a75; --dqm-bar2: #132a44;
+  --dqm-ground: #0D1729; --dqm-bg: #0D1729; --dqm-headbg: #09101d; --dqm-row: #121e33; --dqm-row-hover: #182740;
+  --dqm-ph: #1f2d45; --dqm-field: rgba(9,16,29,.8); --dqm-dim: #9aa8c0; --dqm-frameline: #3d4f6f;
+  --dqm-acc: #E2BE76; --dqm-acc2: #09101d; --dqm-bar1: #1f2d45; --dqm-bar2: #0D1729; --dqm-gold1: #cbab6a; --dqm-gold2: #836e44;
+  --dqm-line: rgba(226,190,118,.22); --dqm-line2: rgba(226,190,118,.45);
+  --dqm-panel: rgba(0,0,0,.18);
+  --dqm-txt: #EDE3CC; --dqm-muted: #B8B3A6; --dqm-gold: #E2BE76; --dqm-hi: #F3E2B8;
+  --dqm-ok: #7FC08E; --dqm-bad: #E07A80; --dqm-warn: #E2BE76;
+  --dqm-frame: var(--dqm-frameline);
+  --lp-frame: url("../assets/ui/frame.svg"); --lp-btn: url("../assets/ui/button.svg"); --lp-btn-on: url("../assets/ui/button-on.svg"); --lp-divider: url("../assets/ui/divider.svg");
+  --dqm-font: "IMC Spectral", "Palatino Linotype", serif;
+  --dqm-head: var(--dqm-font); --dqm-slab: var(--dqm-font); --dqm-cond: var(--dqm-font);
 }
 .impcraft-merchant .window-content { padding: 0; overflow: hidden; background: var(--dqm-bg); color: var(--dqm-txt); display: flex; flex-direction: column; }
 .impcraft-merchant button { color: var(--dqm-txt); }
@@ -384,3 +385,128 @@
 .dqm-dlg-field { display: flex; flex-direction: column; gap: 4px; }
 /* Chat: Spruch beim Feilschen */
 .dqm-card .dqm-quote { margin: 2px 0 4px; padding-left: 8px; border-left: 2px solid var(--dqm-acc, #6ea8e6); color: #dcdde4; font-style: italic; }
+
+
+/* =====================================================================
+   v0.10 – Landingpage-Look
+   ===================================================================== */
+.application.impcraft-merchant { background: var(--dqm-bg); border: 1px solid var(--dqm-line2); box-shadow: 0 10px 30px rgba(0,0,0,.6); font-family: var(--dqm-font); }
+.application.impcraft-merchant .window-header { background: var(--dqm-headbg); border-bottom: 1px solid var(--dqm-line2); color: var(--dqm-hi); font-family: var(--dqm-font); }
+.application.impcraft-merchant .window-header .window-title { font-family: var(--dqm-font); font-weight: 500; }
+.impcraft-merchant .window-content { font-family: var(--dqm-font); }
+.impcraft-merchant .dqm-root, .impcraft-merchant .dqm-cfg { font-size: 14.5px; }
+.application.impcraft-merchant :where(input[type=text], input[type=search], input[type=number], input:not([type]), select, textarea) {
+  background: var(--dqm-field); border: 1px solid var(--dqm-line2); color: var(--dqm-txt); border-radius: 0; font-family: var(--dqm-font); }
+.impcraft-merchant select option { background: var(--dqm-bg); }
+.impcraft-merchant input[type=checkbox] { accent-color: var(--dqm-acc); }
+.application.impcraft-merchant :where(button, a.button) { font-family: var(--dqm-font); border-radius: 0; background: var(--dqm-field); border: 1px solid var(--dqm-line2); color: var(--dqm-hi); }
+.application.impcraft-merchant :where(button, a.button):hover:not(:disabled) { background: rgba(150,112,58,.4); box-shadow: none; }
+
+/* Kit-Knöpfe der Landingpage (Rahmen als SVG, in der Grundfarbe eingefärbt) */
+.impcraft-merchant .dqm-kit, .impcraft-merchant .dqm-tabs > button, .impcraft-merchant .dqm-pay, .impcraft-merchant .dqm-cfg-head .dqm-save {
+  box-sizing: content-box; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 16px; min-height: 0; line-height: normal; width: auto; margin: 0;
+  border-style: solid; border-color: transparent; border-width: 12px 18px; border-image: var(--lp-btn) 22 34 fill / 12px 18px stretch;
+  border-radius: 0; background: none; padding: 0 6px; font-size: 15px; font-weight: 500; color: var(--dqm-hi); box-shadow: none; cursor: pointer; }
+.impcraft-merchant .dqm-tabs > button.active, .impcraft-merchant .dqm-pay, .impcraft-merchant .dqm-cfg-head .dqm-save { border-image-source: var(--lp-btn-on); color: #fff; }
+.impcraft-merchant .dqm-kit:hover, .impcraft-merchant .dqm-tabs > button:hover, .impcraft-merchant .dqm-pay:hover:not(:disabled), .impcraft-merchant .dqm-cfg-head .dqm-save:hover { background: none; filter: brightness(1.12); }
+.impcraft-merchant .dqm-pay:disabled { filter: grayscale(.7) brightness(.8); }
+
+/* Banner und Kopf */
+.impcraft-merchant .dqm-banner { border-bottom: 1px solid var(--dqm-line2); background: var(--dqm-headbg); }
+.impcraft-merchant .dqm-banner-fade { background: linear-gradient(180deg, transparent 35%, color-mix(in srgb, var(--dqm-ground) 94%, transparent) 100%) !important; }
+.impcraft-merchant .dqm-portrait { border-radius: 0; border: 1px solid var(--dqm-acc); box-shadow: 0 8px 18px rgba(0,0,0,.6); }
+.impcraft-merchant .dqm-names h2 { font-family: var(--dqm-font); font-weight: 500; font-size: 36px; line-height: 1.05; color: var(--dqm-hi); text-shadow: 0 2px 8px rgba(0,0,0,.9); }
+.impcraft-merchant .dqm-chip { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 1px 7px; border-radius: 0; background: rgba(0,0,0,.45); border: 1px solid currentColor; color: var(--dqm-acc); }
+.impcraft-merchant .dqm-chip.mood-friendly { color: var(--dqm-ok); } .impcraft-merchant .dqm-chip.mood-irritated { color: #E2BE76; }
+.impcraft-merchant .dqm-chip.mood-angry, .impcraft-merchant .dqm-chip.closed { color: var(--dqm-bad); }
+.impcraft-merchant .dqm-subbar { background: var(--dqm-bg); border-bottom: 0; padding: 12px 16px 4px; }
+.impcraft-merchant .dqm-greeting { background: var(--dqm-row); border: 0; border-left: 2px solid var(--dqm-line2); border-radius: 0; font-size: 16px; color: var(--dqm-txt); }
+.impcraft-merchant .dqm-wallet { background: var(--dqm-field); border: 1px solid var(--dqm-line); border-radius: 0; }
+.impcraft-merchant .dqm-wallet-lab { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dqm-acc); }
+.impcraft-merchant .dqm-status { background: color-mix(in srgb, var(--dqm-acc) 12%, var(--dqm-bg)); color: var(--dqm-hi); border-bottom: 1px solid var(--dqm-line); }
+
+/* Reiter als Kit-Knöpfe */
+.impcraft-merchant .dqm-tabs { background: var(--dqm-bg); border-bottom: 1px solid var(--dqm-line); gap: 12px; padding: 10px 16px 12px; }
+.impcraft-merchant .dqm-tabs .dqm-haggle { margin: 0; }
+
+/* Tabellen: Zeilen wie die Listen der Landingpage */
+.impcraft-merchant { --dqm-sheet-head1: color-mix(in srgb, var(--dqm-acc) 32%, var(--dqm-bg)); --dqm-sheet-head2: var(--dqm-bg); --dqm-sheet-row: var(--dqm-row); --dqm-sheet-line: var(--dqm-line); }
+.impcraft-merchant .dqm-tsec { border-radius: 0; background: var(--dqm-row); box-shadow: 0 6px 14px -2px rgba(0,0,0,.55); border: 1px solid var(--dqm-line2); }
+.impcraft-merchant .dqm-thead { background: linear-gradient(90deg, var(--dqm-sheet-head1), var(--dqm-sheet-head2) 75%); border-bottom: 1px solid var(--dqm-line2); }
+.impcraft-merchant .dqm-thead span { font-size: 11px; letter-spacing: .12em; font-weight: 600; color: var(--dqm-acc); }
+.impcraft-merchant .dqm-thead span.dqm-h1 { font-size: 16px; font-weight: 500; letter-spacing: 0; color: var(--dqm-hi); }
+.impcraft-merchant .dqm-trow:hover, .impcraft-merchant .dqm-trow.open { background: var(--dqm-row-hover); }
+.impcraft-merchant .dqm-ic { border-radius: 0; border: 1px solid var(--dqm-line2); box-shadow: none; background: var(--dqm-ph); }
+.impcraft-merchant .dqm-nm { font-weight: 500; font-size: 15px; color: #fff; }
+.impcraft-merchant .dqm-sub { font-size: 12px; color: var(--dqm-dim); }
+.impcraft-merchant .dqm-pill { font-size: 11px; line-height: 15px; border-radius: 0; background: rgba(0,0,0,.3); border-color: var(--dqm-line2); color: var(--dqm-txt); }
+.impcraft-merchant .dqm-pill.magic { border-color: #8f7be0; color: #c9b8ff; }
+.impcraft-merchant .dqm-price { color: var(--dqm-acc); font-size: 14px; }
+.impcraft-merchant .dqm-trow.poor .dqm-price { color: var(--dqm-bad); }
+.impcraft-merchant .dqm-num { color: var(--dqm-txt); }
+.impcraft-merchant .dqm-add { width: 28px; height: 28px; border-radius: 0; font-size: 12px; background: var(--dqm-field); border: 1px solid var(--dqm-line2); color: var(--dqm-acc); }
+.impcraft-merchant .dqm-add:hover:not(:disabled) { background: rgba(150,112,58,.4); }
+.impcraft-merchant .dqm-det { background: var(--dqm-bg); border-top: 1px solid var(--dqm-line); color: var(--dqm-txt); font-size: 14px; }
+
+/* Warenkorb im Zier-Rahmen */
+.impcraft-merchant .dqm-cart { width: 270px; border-left: 0; background: none; padding: 8px 12px 12px 0; }
+.impcraft-merchant .dqm-cart-frame { flex: 1; min-height: 0; display: flex; flex-direction: column; border: 20px solid transparent; border-image: var(--lp-frame) 60 fill / 34px / 0 stretch; }
+.impcraft-merchant .dqm-cart h3 { padding: 0 4px 2px; font-family: var(--dqm-font); font-size: 13px; letter-spacing: .16em; font-weight: 600; text-transform: uppercase; color: var(--dqm-acc); }
+.impcraft-merchant .dqm-cart h3::after { content: ""; display: block; height: 16px; margin-top: 6px; background: var(--lp-divider) left center / contain no-repeat; }
+.impcraft-merchant .dqm-clines { padding: 0 4px; }
+.impcraft-merchant .dqm-cline { border-bottom: 1px solid var(--dqm-line); }
+.impcraft-merchant .dqm-cart footer { border-top: 1px solid var(--dqm-line); padding: 8px 4px 2px; }
+.impcraft-merchant .dqm-crow.big { font-size: 17px; color: var(--dqm-hi); }
+.impcraft-merchant .dqm-pay { display: flex; width: calc(100% - 48px); margin: 10px auto 0; padding: 0 6px; }
+
+/* Typ-Filter als Chips */
+.impcraft-merchant.dqm-shop .dqm-typebar button { height: 30px; line-height: 28px; border-radius: 0; padding: 0 12px; font-size: 13px; color: var(--dqm-acc); background: var(--dqm-field); border: 1px solid var(--dqm-line2); }
+.impcraft-merchant.dqm-shop .dqm-typebar button.active { background: var(--dqm-acc); color: var(--dqm-ground); border-color: var(--dqm-acc); }
+
+/* SL-Reiter, Kästen */
+.impcraft-merchant .dqm-box { border-radius: 0; border: 1px solid var(--dqm-line2); background: var(--dqm-row); }
+.impcraft-merchant .dqm-box h4 { color: var(--dqm-acc); letter-spacing: .14em; font-weight: 600; }
+.impcraft-merchant.dqm-shop .dqm-seg { border-radius: 0; border-color: var(--dqm-line2); }
+.impcraft-merchant.dqm-shop .dqm-seg button.active { background: var(--dqm-acc); color: var(--dqm-ground); }
+.impcraft-merchant.dqm-shop .dqm-signpresets button { border-radius: 0; background: var(--dqm-field); border-color: var(--dqm-line2); color: var(--dqm-txt); }
+.impcraft-merchant .dqm-order { background: var(--dqm-row); }
+
+/* Schild am Eingang */
+.impcraft-merchant.dqm-shop .dqm-sign { background: var(--dqm-row); border: 1px solid var(--dqm-acc); border-radius: 0; }
+.impcraft-merchant.dqm-shop .dqm-sign::before { border-color: var(--dqm-line2); }
+.impcraft-merchant.dqm-shop .dqm-sign-title { font-family: var(--dqm-font) !important; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--dqm-acc); }
+
+/* Konfiguration und Vorlagen */
+.impcraft-merchant .dqm-cfg-head { background: var(--dqm-headbg); border-bottom: 1px solid var(--dqm-line2); }
+.impcraft-merchant .dqm-cfg-head img { border-radius: 0; border: 1px solid var(--dqm-acc); }
+.impcraft-merchant .dqm-cfg-head h2 { font-family: var(--dqm-font); font-weight: 500; color: var(--dqm-hi); }
+.impcraft-merchant .dqm-cfg > .dqm-tabs > button { font-size: 14px; }
+.impcraft-merchant .dqm-cfg-body h3 { font-family: var(--dqm-font); font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--dqm-acc); }
+.impcraft-merchant .dqm-form label, .impcraft-merchant .dqm-grid2 label { color: var(--dqm-dim); }
+.impcraft-merchant .dqm-crow-item, .impcraft-merchant .dqm-svc-edit, .impcraft-merchant .dqm-lineslot, .impcraft-merchant .dqm-tplbar { border-radius: 0; background: var(--dqm-row); border-color: var(--dqm-line); }
+.impcraft-merchant .dqm-crow-item img, .impcraft-merchant .dqm-banner-prev { border-radius: 0; }
+.impcraft-merchant .dqm-drop, .impcraft-merchant .dqm-tabledrop { border-radius: 0; border-color: var(--dqm-line2); }
+.impcraft-merchant .dqm-tm-item { border-radius: 0; background: var(--dqm-row); }
+.impcraft-merchant .dqm-tm-item.active { border-color: var(--dqm-acc); background: color-mix(in srgb, var(--dqm-acc) 22%, var(--dqm-bg)); }
+.impcraft-merchant .dqm-tm-prev { border-radius: 0; border-color: var(--dqm-line2); }
+.impcraft-merchant .dqm-tm-prev-fade { background: linear-gradient(0deg, color-mix(in srgb, var(--dqm-ground) 92%, transparent) 0%, transparent 60%); }
+.impcraft-merchant .dqm-tm-prev-name { font-family: var(--dqm-font); font-weight: 500; color: var(--dqm-hi); }
+.impcraft-merchant .dqm-tm-prev-bar { background: var(--dqm-bg); border-top: 1px solid var(--dqm-line2); }
+.impcraft-merchant .dqm-tm-prev-bar .btn { border-radius: 0; background: color-mix(in srgb, var(--dqm-acc) 45%, var(--dqm-bg)); }
+.impcraft-merchant .dqm-lineslot textarea { background: var(--dqm-field); border-color: var(--dqm-line2); }
+.impcraft-merchant .dqm-pill.warn { border-color: var(--dqm-acc); color: var(--dqm-acc); }
+
+/* Tauschfenster */
+.impcraft-merchant .dqm-tside { border-radius: 0; box-shadow: 0 0 0 1px var(--dqm-line2); }
+.impcraft-merchant .dqm-tside header { background: linear-gradient(90deg, var(--dqm-sheet-head1), var(--dqm-sheet-head2) 75%); }
+.impcraft-merchant .dqm-tside header h3 { font-family: var(--dqm-font); font-weight: 500; }
+.impcraft-merchant .dqm-tpool, .impcraft-merchant .dqm-tcontrols { border-radius: 0; background: var(--dqm-row); border-color: var(--dqm-line2); }
+.impcraft-merchant .dqm-tpool h4, .impcraft-merchant .dqm-tcontrols h4 { color: var(--dqm-acc); letter-spacing: .14em; }
+
+/* Chat-Karte */
+.dqm-card { border-radius: 0; border: 1px solid rgba(226,190,118,.45); background: var(--dqm-ground, #0D1729); color: #EDE3CC; font-family: "IMC Spectral", serif; }
+.dqm-card header { background: linear-gradient(90deg, color-mix(in srgb, var(--dqm-acc, #E2BE76) 30%, var(--dqm-ground, #0D1729)), var(--dqm-ground, #0D1729) 80%); border-bottom: 1px solid rgba(226,190,118,.3); }
+.dqm-card header img { border-radius: 0; border-color: var(--dqm-acc, #E2BE76); }
+.dqm-card header h3 { font-family: "IMC Spectral", serif; font-weight: 500; color: #F3E2B8; }
+.dqm-card .dqm-sum { border-top-color: rgba(226,190,118,.25); }

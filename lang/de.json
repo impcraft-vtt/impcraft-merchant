@@ -685,10 +685,8 @@
       "ResetBanner": "Mitgeliefertes Banner",
       "BadColor": "Bitte eine Farbe als Hex-Wert angeben, z. B. #6ea8e6.",
       "Color": {
-        "accent": "Akzent",
-        "accent2": "Akzent dunkel",
-        "bar1": "Balken hell",
-        "bar2": "Balken dunkel"
+        "accent": "Akzent (Gold)",
+        "ground": "Grundfarbe"
       },
       "ThemeServices": "Dienst-Vorlagen dieses Themes",
       "ThemeHint": "Ankauf und Dienste werden bei neuen Händlern automatisch übernommen, bei bestehenden über „Ankauf & Dienste des Themes übernehmen“.",

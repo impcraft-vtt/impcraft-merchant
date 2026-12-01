@@ -22,73 +22,73 @@ const B = key => `modules/${MODULE_ID}/assets/banners/${key}.webp`;
 export const THEMES = {
   smith: {
     banner: B("smith"),
-    accent: "#d8b95a", accent2: "#2b2f38", bar1: "#7a1820", bar2: "#3a0e14",
+    accent: "#E2BE76", ground: "#0D1729",
     buy: { weapon: 50, armor: 50, tool: 40, gear: 20 },
     services: ["repair", "fitArmor", "silver"]
   },
   arcane: {
     banner: B("arcane"),
-    accent: "#9a86ff", accent2: "#271d5c", bar1: "#3b2b7a", bar2: "#1f1846",
+    accent: "#E2BE76", ground: "#171330",
     buy: { scroll: 60, treasure: 80, gear: 30 },
     services: []
   },
   alchemy: {
     banner: B("alchemy"),
-    accent: "#5fcf8a", accent2: "#123d2a", bar1: "#1f5a3b", bar2: "#11331f",
+    accent: "#E2BE76", ground: "#0E1F19",
     buy: { potion: 50, consumable: 40, loot: 40, tool: 30 },
     services: ["identifyPoison", "brewOrder"]
   },
   general: {
     banner: B("general"),
-    accent: "#c3c9d4", accent2: "#2b2f38", bar1: "#3a3f4a", bar2: "#23262d",
+    accent: "#E2BE76", ground: "#161B24",
     buy: { gear: 50, tool: 50, consumable: 40, loot: 30, weapon: 30, armor: 30 },
     services: []
   },
   tavern: {
     banner: B("tavern"),
-    accent: "#e8c46a", accent2: "#16343a", bar1: "#1d4a52", bar2: "#10282d",
+    accent: "#E2BE76", ground: "#0F1E24",
     buy: { consumable: 40, gear: 20 },
     services: ["room", "meal", "rumors"]
   },
   temple: {
     banner: B("temple"),
-    accent: "#e6d38a", accent2: "#2a3a52", bar1: "#3d5a80", bar2: "#22344d",
+    accent: "#E2BE76", ground: "#1A2130",
     buy: { treasure: 60, scroll: 40, potion: 40 },
     services: ["donation"]
   },
   jeweler: {
     banner: B("jeweler"),
-    accent: "#9fb8e8", accent2: "#1a2346", bar1: "#26356b", bar2: "#141c3a",
+    accent: "#E2BE76", ground: "#0F1534",
     buy: { treasure: 90 },
     services: ["appraise"]
   },
   bowyer: {
     banner: B("bowyer"),
-    accent: "#8fc49a", accent2: "#1f3328", bar1: "#2f4f3c", bar2: "#1a2e22",
+    accent: "#E2BE76", ground: "#11201A",
     buy: { weapon: 50, consumable: 40, loot: 40 },
     services: ["restring", "arrowOrder"]
   },
   scribe: {
     banner: B("scribe"),
-    accent: "#b9c7e0", accent2: "#1c2433", bar1: "#2c3a55", bar2: "#181f2e",
+    accent: "#E2BE76", ground: "#121829",
     buy: { scroll: 60, gear: 20, treasure: 30 },
     services: ["letter", "copyMap"]
   },
   stable: {
     banner: B("stable"),
-    accent: "#a9c4a0", accent2: "#283039", bar1: "#3d4a56", bar2: "#232a32",
+    accent: "#E2BE76", ground: "#161D23",
     buy: { gear: 40, tool: 30 },
     services: ["stabling", "shoeing"]
   },
   fence: {
     banner: B("fence"),
-    accent: "#7fd18a", accent2: "#1b1f1d", bar1: "#2a302c", bar2: "#141715",
+    accent: "#E2BE76", ground: "#121615",
     buy: { weapon: 30, armor: 30, potion: 30, scroll: 30, consumable: 30, tool: 30, gear: 30, treasure: 40, loot: 40 },
     services: []
   },
   harbor: {
     banner: B("harbor"),
-    accent: "#7cc6c9", accent2: "#16303a", bar1: "#1f4a5a", bar2: "#122b35",
+    accent: "#E2BE76", ground: "#0C1E24",
     buy: { consumable: 40, gear: 40, loot: 40, treasure: 50 },
     services: ["passage"]
   }

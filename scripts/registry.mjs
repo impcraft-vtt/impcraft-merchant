@@ -8,7 +8,8 @@
  * Aufbau der Einstellung:
  * {
  *   version: 1,
- *   themes:   { [key]: { custom?, base?, name?, banner?, accent?, accent2?, bar1?, bar2?, buy?, services?, hidden?, lines? } },
+ *   themes:   { [key]: { custom?, base?, name?, banner?, accent?, ground?, buy?, services?, hidden?, lines? } },
+ *   (base = Basis-Theme eines eigenen Themes, ground = Grundfarbe, accent = Akzent/Gold)
  *   services: { [key]: { custom?, hidden?, name?, description?, kind?, price?, days?, target?, effect?, icon?, discount? } },
  *   signs:    { mode: "list"|"table", list: [], table: "" },
  *   merchants:{ [id]: { name, data } }
@@ -23,7 +24,7 @@ export const MOOD_SLOT = { friendly: "greetFriendly", irritated: "greetIrritated
 /** Felder, die eine Händler-Vorlage übernimmt (kein Zustand wie Stimmung, Log, Aufträge). */
 export const MERCHANT_TEMPLATE_FIELDS = ["theme", "banner", "hours", "openMode", "autoHours", "range", "ignoreRange", "priceFactor",
   "cash", "unlimitedCash", "buy", "buyMagic", "tables", "restock", "stock", "services", "spellRestore", "craft"];
-const THEME_COLORS = ["accent", "accent2", "bar1", "bar2"];
+const THEME_COLORS = ["accent", "ground"];
 
 const loc = (key, fallback = "") => {
   const k = `DQM.${key}`;
@@ -89,7 +90,7 @@ export function resolveTheme(key, store = getStore()) {
     base: baseKey,
     name: o.name || (builtin ? loc(`Theme.${key}.Name`, key) : key),
     banner: o.banner || base.banner,
-    accent: o.accent || base.accent, accent2: o.accent2 || base.accent2, bar1: o.bar1 || base.bar1, bar2: o.bar2 || base.bar2,
+    accent: o.accent || base.accent, ground: o.ground || base.ground,
     buy: o.buy ? clone(o.buy) : clone(base.buy),
     services: Array.isArray(o.services) ? [...o.services] : [...base.services],
     hidden: !!o.hidden,

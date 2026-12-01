@@ -1,4 +1,5 @@
 import { MODULE_ID, FLAG, CATEGORIES } from "../constants.mjs";
+import { applyPalette } from "../palette.mjs";
 import { listThemes, resolveTheme, listServices, serviceFromPreset, listMerchantTemplates, applyMerchantTemplate,
   merchantTemplateFrom, getStore, saveStore } from "../registry.mjs";
 import { t, esc, getMerchant, setMerchant, stockItem, fmtCp, itemBaseCp, randomId, spellPrices } from "../data.mjs";
@@ -102,6 +103,7 @@ export class MerchantConfig extends ApplicationV2 {
   }
 
   _onRender() {
+    { const th = resolveTheme(this.data?.theme ?? "general"); applyPalette(this.element, th.ground, th.accent); }
     for (const input of this.element.querySelectorAll("[data-path]")) {
       input.addEventListener("change", ev => this.#onInput(ev));
     }

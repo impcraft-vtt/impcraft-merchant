@@ -4,6 +4,7 @@
  */
 import { MODULE_ID, CATEGORIES } from "../constants.mjs";
 import { t, esc } from "../data.mjs";
+import { paletteVars, applyPalette, validColor } from "../palette.mjs";
 import {
   getStore, saveStore, listThemes, resolveTheme, themeOverride, newThemeKey, LINE_SLOTS, defaultLines, lineSetting,
   defaultSigns, listServices, resolveService, serviceOverride, listMerchantTemplates, exportStore, importStore, bannerFolder
@@ -116,6 +117,7 @@ export class TemplatesApp extends ApplicationV2 {
   }
 
   _onRender() {
+    applyPalette(this.element);
     const on = (sel, type, fn) => this.element.querySelectorAll(sel).forEach(el => el.addEventListener(type, ev => fn(ev, el)));
     on("[data-theme-field]", "change", (ev, el) => this.#onThemeField(el));
     on("[data-buy-cat]", "change", () => this.#onBuyChange());
@@ -137,7 +139,8 @@ export class TemplatesApp extends ApplicationV2 {
     on("[data-color-pick]", "input", (ev, el) => {
       const txt = this.element.querySelector(`[data-theme-field="${el.dataset.colorPick}"]`);
       if (txt) txt.value = el.value;
-      this.element.querySelector(".dqm-tm-prev")?.style.setProperty(`--dqm-${el.dataset.colorPick}`, el.value);
+      const val = f => this.element.querySelector(`[data-theme-field="${f}"]`)?.value;
+      applyPalette(this.element.querySelector(".dqm-tm-prev"), val("ground"), val("accent"));
     });
     on("[data-color-pick]", "change", (ev, el) => {
       const txt = this.element.querySelector(`[data-theme-field="${el.dataset.colorPick}"]`);
@@ -158,7 +161,7 @@ export class TemplatesApp extends ApplicationV2 {
     if (!themes.some(th => th.key === this.themeKey)) this.themeKey = themes[0]?.key;
     const th = resolveTheme(this.themeKey, this.store);
     const side = themes.map(x => `<button type="button" class="dqm-tm-item ${x.key === th.key ? "active" : ""} ${x.hidden ? "dim" : ""}" data-action="selectTheme" data-key="${esc(x.key)}">
-        <span class="sw" style="background:linear-gradient(90deg, ${esc(x.bar1)}, ${esc(x.accent)})"></span>
+        <span class="sw" style="background:linear-gradient(90deg, ${esc(x.ground)} 55%, ${esc(x.accent)})"></span>
         <span class="n">${esc(x.name)}</span>
         ${x.custom ? `<span class="dqm-pill good">${esc(t("Tpl.Custom"))}</span>` : x.changed ? `<span class="dqm-pill">${esc(t("Tpl.Changed"))}</span>` : ""}
         ${x.hidden ? `<i class="fa-solid fa-eye-slash" data-tooltip="${esc(t("Tpl.HiddenTip"))}"></i>` : ""}
@@ -184,7 +187,7 @@ export class TemplatesApp extends ApplicationV2 {
         </div>
       </aside>
       <div class="dqm-tm-main">
-        <div class="dqm-tm-prev" style="--dqm-acc:${esc(th.accent)};--dqm-acc2:${esc(th.accent2)};--dqm-bar1:${esc(th.bar1)};--dqm-bar2:${esc(th.bar2)}">
+        <div class="dqm-tm-prev" style="${esc(paletteVars(th.ground, th.accent))}">
           <img src="${esc(th.banner)}" alt="">
           <div class="dqm-tm-prev-fade"></div>
           <div class="dqm-tm-prev-name">${esc(th.name)}</div>
@@ -198,9 +201,8 @@ export class TemplatesApp extends ApplicationV2 {
             ${!th.custom ? `<button type="button" data-action="resetBanner" data-tooltip="${esc(t("Tpl.ResetBanner"))}"><i class="fa-solid fa-rotate-left"></i></button>` : ""}
           </span></label>
           <p class="dqm-hint">${esc(t("Tpl.BannerHint", { path: `worlds/${game.world?.id ?? "…"}/${MODULE_ID}` }))}</p>
-          <div class="dqm-grid4">
-            ${color("accent", t("Tpl.Color.accent"))}${color("accent2", t("Tpl.Color.accent2"))}
-            ${color("bar1", t("Tpl.Color.bar1"))}${color("bar2", t("Tpl.Color.bar2"))}
+          <div class="dqm-grid2">
+            ${color("ground", t("Tpl.Color.ground"))}${color("accent", t("Tpl.Color.accent"))}
           </div>
           <h3>${esc(t("Config.Tab.buy"))}</h3>
           <div class="dqm-buygrid">${buy}</div>
@@ -225,7 +227,7 @@ export class TemplatesApp extends ApplicationV2 {
   #onThemeField(el) {
     const f = el.dataset.themeField;
     let v = el.type === "checkbox" ? el.checked : el.value.trim();
-    if (["accent", "accent2", "bar1", "bar2"].includes(f) && v && !/^#[0-9a-f]{3,8}$/i.test(v)) {
+    if (["accent", "ground"].includes(f) && v && !validColor(v)) {
       ui.notifications.warn(t("Tpl.BadColor"));
       return this.render();
     }
@@ -255,7 +257,7 @@ export class TemplatesApp extends ApplicationV2 {
     const key = newThemeKey();
     const base = resolveTheme("general", this.store);
     this.store.themes[key] = { custom: true, base: "general", name: t("Tpl.NewThemeName"), banner: base.banner,
-      accent: base.accent, accent2: base.accent2, bar1: base.bar1, bar2: base.bar2, buy: { ...base.buy }, services: [] };
+      accent: base.accent, ground: base.ground, buy: { ...base.buy }, services: [] };
     this.themeKey = key;
     this.#touch();
   }
@@ -265,7 +267,7 @@ export class TemplatesApp extends ApplicationV2 {
     const key = newThemeKey();
     const lines = foundry.utils.deepClone(this.store.themes[src.key]?.lines ?? {});
     this.store.themes[key] = { custom: true, base: src.base, name: t("Tpl.CopyOf", { name: src.name }), banner: src.banner,
-      accent: src.accent, accent2: src.accent2, bar1: src.bar1, bar2: src.bar2, buy: { ...src.buy }, services: [...src.services], lines };
+      accent: src.accent, ground: src.ground, buy: { ...src.buy }, services: [...src.services], lines };
     this.themeKey = key;
     this.#touch();
   }
@@ -472,7 +474,7 @@ export class TemplatesApp extends ApplicationV2 {
     const rows = list.map(m => {
       const th = resolveTheme(m.data.theme ?? "general", this.store);
       return `<div class="dqm-crow-item">
-        <span class="sw" style="background:linear-gradient(90deg, ${esc(th.bar1)}, ${esc(th.accent)})"></span>
+        <span class="sw" style="background:linear-gradient(90deg, ${esc(th.ground)} 55%, ${esc(th.accent)})"></span>
         <input type="text" class="grow" data-mtpl-name="${esc(m.id)}" value="${esc(m.name)}">
         <span class="p dim">${esc(th.name)} · ${esc(t("Tpl.MerchantCounts", { stock: m.data.stock?.length ?? 0, services: m.data.services?.length ?? 0, tables: m.data.tables?.length ?? 0 }))}</span>
         <button type="button" class="dqm-mini" data-action="deleteMerchantTpl" data-id="${esc(m.id)}" data-tooltip="${esc(t("Tpl.Delete"))}"><i class="fa-solid fa-trash"></i></button>

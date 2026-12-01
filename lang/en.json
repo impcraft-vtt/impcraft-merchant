@@ -685,10 +685,8 @@
       "ResetBanner": "Built-in banner",
       "BadColor": "Please enter a color as hex value, e.g. #6ea8e6.",
       "Color": {
-        "accent": "Accent",
-        "accent2": "Accent dark",
-        "bar1": "Bar light",
-        "bar2": "Bar dark"
+        "accent": "Accent (gold)",
+        "ground": "Ground colour"
       },
       "ThemeServices": "Service templates of this theme",
       "ThemeHint": "Buying and services are applied automatically to new merchants, and to existing ones via “Apply theme buying & services”.",

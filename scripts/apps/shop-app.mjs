@@ -1,4 +1,5 @@
 import { MODULE_ID, CATEGORIES, HAGGLE_SKILLS } from "../constants.mjs";
+import { applyPalette } from "../palette.mjs";
 import {
   t, esc, getMerchant, themeOf, stockItem, itemCategory, itemBaseCp, itemRarity, displayName,
   unitPriceCp, servicePriceCp, fmtCp, fmtCpHtml, walletCp, currencyIcon, buyerActor, isOpen, inRange, haggleFor, dayIndex,
@@ -218,7 +219,7 @@ export class ShopApp extends ApplicationV2 {
     const showServices = ctx.services.any;
 
     return `
-    <section class="dqm-root" style="--dqm-acc:${theme.accent};--dqm-acc2:${theme.accent2};--dqm-bar1:${theme.bar1};--dqm-bar2:${theme.bar2}">
+    <section class="dqm-root">
       <div class="dqm-banner">
         <img class="dqm-banner-img" src="${esc(banner)}" alt="">
         <div class="dqm-banner-fade"></div>
@@ -262,6 +263,7 @@ export class ShopApp extends ApplicationV2 {
   }
 
   _onRender() {
+    { const th = themeOf(getMerchant(this.actor)); applyPalette(this.element, th.ground, th.accent); }
     for (const sel of this.element.querySelectorAll(".dqm-spell-level")) {
       sel.addEventListener("change", ev => { (this.spellLevel ??= {})[sel.dataset.id] = Number(ev.target.value); this.render(); });
     }
@@ -342,7 +344,7 @@ export class ShopApp extends ApplicationV2 {
         ${typeBar}
         ${list}
       </div>
-      <aside class="dqm-cart">
+      <aside class="dqm-cart"><div class="dqm-cart-frame">
         <h3>${esc(t("Cart.Title"))}</h3>
         <div class="dqm-clines">${lines || `<p class="dqm-empty small">${esc(t("Cart.Empty"))}</p>`}</div>
         <footer>
@@ -351,7 +353,7 @@ export class ShopApp extends ApplicationV2 {
           <div class="dqm-crow"><span>${esc(t("Cart.After"))}</span><span>${fmtCpHtml(Math.max(0, after))}</span></div>
           <button type="button" class="dqm-pay" data-action="pay" ${cartTotal > 0 && after >= 0 && ctx.canTrade ? "" : "disabled"}>${esc(t("Cart.Pay"))}</button>
         </footer>
-      </aside>
+      </div></aside>
     </div>`;
   }
 

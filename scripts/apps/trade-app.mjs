@@ -1,4 +1,5 @@
 import { t, esc, fmtCp, fmtCpHtml, walletCp, displayName } from "../data.mjs";
+import { applyPalette } from "../palette.mjs";
 import { request, canHandOver } from "../trade.mjs";
 
 const { ApplicationV2 } = foundry.applications.api;
@@ -99,6 +100,7 @@ export class TradeApp extends ApplicationV2 {
   _replaceHTML(result, content) { content.innerHTML = result; }
 
   _onRender() {
+    applyPalette(this.element);
     // Drag & Drop: Items aus dem eigenen Charakterbogen ins Tauschfenster ziehen
     const zone = this.element.querySelector(".dqm-tradewrap");
     if (zone && !zone.dataset.dnd) {

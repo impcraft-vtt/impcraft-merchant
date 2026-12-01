@@ -139,7 +139,7 @@ async function giveItem(buyer, entryOrUuid, count, record) {
 
 function card(mActor, merchant, title, body) {
   const th = themeOf(merchant);
-  return `<div class="dqm-card" style="--dqm-acc:${th.accent};--dqm-acc2:${th.accent2}">
+  return `<div class="dqm-card" style="--dqm-acc:${th.accent};--dqm-ground:${th.ground}">
     <header><img src="${esc(mActor.img)}" alt=""><h3>${esc(title)}</h3></header>
     <div class="dqm-card-body">${body}</div></div>`;
 }
