@@ -113,6 +113,7 @@ Außerdem: `openShop(actor)`, `openConfig(actor)`, `restock(actor)`, `openTradeM
 - Rückgängig betrifft nur die letzte Transaktion eines Händlers (bis zu 10 nacheinander).
 
 ## Änderungen
+- **0.11.1** – Schließen- und Menü-Knopf oben rechts in den Fenstern wieder im Foundry-Standard (das Knopf-Styling des Landingpage-Looks gilt nur noch im Fensterinhalt).
 - **0.11.0** – Neues Feld **Ladenname**: steht im Laden groß als Titel, darunter klein der Name des Händlers · Modul-API für andere Module (`apiVersion: 1`): `listThemes()`, `listMerchantTemplates()`, `createMerchant(actor, { theme, template, shopName, restock })` – damit richtet z. B. der NSC-Generator Händler direkt ein.
 - **0.10.0** – Neuer Look im Stil der Impcraft-Landingpage: Schrift Spectral, Gold als Akzent, Zier-Rahmen und Kit-Knöpfe · jedes Theme hat eine eigene dunkle **Grundfarbe** (Nachtblau, Waldgrün, Violett, Tiefseeblau …), Rahmen und Flächen werden daraus berechnet · in der Vorlagen-Verwaltung Grundfarbe und Akzent statt vier Einzelfarben · Chat-Karten im selben Stil.
 - **0.9.0** – Vorlagen-Verwaltung in den Moduleinstellungen: Themes (Banner, Farben, Ankauf, Dienste) anpassen und eigene anlegen · Sprüche je Theme und Anlass, wahlweise aus Zufallstabellen · neue Anlässe Abschied und Feilschen · Schildtexte · Dienst-Vorlagen bearbeiten und eigene anlegen · Händler-Vorlagen speichern und übernehmen · Export/Import als JSON.

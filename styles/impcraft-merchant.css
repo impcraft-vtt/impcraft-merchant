@@ -395,12 +395,12 @@
 .application.impcraft-merchant .window-header .window-title { font-family: var(--dqm-font); font-weight: 500; }
 .impcraft-merchant .window-content { font-family: var(--dqm-font); }
 .impcraft-merchant .dqm-root, .impcraft-merchant .dqm-cfg { font-size: 14.5px; }
-.application.impcraft-merchant :where(input[type=text], input[type=search], input[type=number], input:not([type]), select, textarea) {
+.application.impcraft-merchant :where(.window-content) :where(input[type=text], input[type=search], input[type=number], input:not([type]), select, textarea) {
   background: var(--dqm-field); border: 1px solid var(--dqm-line2); color: var(--dqm-txt); border-radius: 0; font-family: var(--dqm-font); }
 .impcraft-merchant select option { background: var(--dqm-bg); }
 .impcraft-merchant input[type=checkbox] { accent-color: var(--dqm-acc); }
-.application.impcraft-merchant :where(button, a.button) { font-family: var(--dqm-font); border-radius: 0; background: var(--dqm-field); border: 1px solid var(--dqm-line2); color: var(--dqm-hi); }
-.application.impcraft-merchant :where(button, a.button):hover:not(:disabled) { background: rgba(150,112,58,.4); box-shadow: none; }
+.application.impcraft-merchant :where(.window-content) :where(button, a.button) { font-family: var(--dqm-font); border-radius: 0; background: var(--dqm-field); border: 1px solid var(--dqm-line2); color: var(--dqm-hi); }
+.application.impcraft-merchant :where(.window-content) :where(button, a.button):hover:not(:disabled) { background: rgba(150,112,58,.4); box-shadow: none; }
 
 /* Kit-Knöpfe der Landingpage (Rahmen als SVG, in der Grundfarbe eingefärbt) */
 .impcraft-merchant .dqm-kit, .impcraft-merchant .dqm-tabs > button, .impcraft-merchant .dqm-pay, .impcraft-merchant .dqm-cfg-head .dqm-save {
