@@ -392,7 +392,10 @@
       "TemplateName": "Name der Vorlage",
       "TemplateConfirm": "Vorlage „{name}“ übernehmen? Theme, Sortiment, Ankauf, Nachschub, Dienste und Öffnungszeiten werden ersetzt. Stimmung, Protokoll und Aufträge bleiben. Erst „Speichern“ übernimmt es endgültig.",
       "TemplateApplied": "Vorlage „{name}“ übernommen – bitte noch speichern.",
-      "TemplateSaved": "Vorlage „{name}“ gespeichert."
+      "TemplateSaved": "Vorlage „{name}“ gespeichert.",
+      "ShopName": "Ladenname",
+      "ShopNamePlaceholder": "leer = {name}",
+      "ShopNameHint": "Steht im Laden groß als Titel, darunter klein der Name des Händlers. Leer: nur der Name des Akteurs."
     },
     "Theme": {
       "smith": {

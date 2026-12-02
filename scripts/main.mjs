@@ -7,6 +7,7 @@ import { MerchantConfig } from "./apps/config-app.mjs";
 import { canHandOver, openGiveItem, openTradeMenu, setTradeApp, userFor, isPlayerCharacter } from "./trade.mjs";
 import { TradeApp } from "./apps/trade-app.mjs";
 import { TemplatesApp } from "./apps/templates-app.mjs";
+import { API_VERSION, listThemes, listMerchantTemplates, createMerchant } from "./api.mjs";
 import { SETTING as TEMPLATES } from "./registry.mjs";
 
 /* ------------------------------------------------------------------ */
@@ -34,6 +35,13 @@ export function openConfig(actor) {
 /* ------------------------------------------------------------------ */
 
 Hooks.once("init", () => {
+  // Öffentliche API schon in init, damit andere Module sie in ihrem ready sicher vorfinden.
+  game.modules.get(MODULE_ID).api = {
+    apiVersion: API_VERSION,
+    openShop, openConfig, restock, openTradeMenu, openGiveItem,
+    openTemplates: () => new TemplatesApp().render({ force: true }),
+    listThemes, listMerchantTemplates, createMerchant
+  };
   game.settings.registerMenu(MODULE_ID, "templatesMenu", {
     name: "DQM.Settings.Templates.Name",
     label: "DQM.Settings.Templates.Label",
@@ -82,7 +90,6 @@ Hooks.once("ready", async () => {
   }
   registerSocket(openShop);
   setTradeApp(TradeApp);
-  game.modules.get(MODULE_ID).api = { openShop, openConfig, restock, openTradeMenu, openGiveItem, openTemplates: () => new TemplatesApp().render({ force: true }) };
   if (game.modules.get(LEGACY_ID)?.active) ui.notifications.warn(game.i18n.localize("DQM.Migrate.OldActive"), { permanent: true });
   await migrateLegacy();
   onNewDay();

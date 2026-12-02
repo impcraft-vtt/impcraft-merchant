@@ -7,6 +7,7 @@ Jeder NSC-Akteur kann ein Händler werden. Öffne den Akteur und klicke oben in 
 ![Reiter Allgemein](images/config-general.webp)
 
 - **Händler-Vorlage:** Oben in der Leiste kannst du eine gespeicherte Vorlage **übernehmen** oder die aktuellen Einstellungen **als Vorlage speichern** – siehe [unten](#händler-vorlagen).
+- **Ladenname:** optional, zum Beispiel „Zur rostigen Axt“. Er steht im Laden groß als Titel, darunter klein der Name des Händlers. Leer: nur der Name des Akteurs.
 - **Händlertyp (Theme):** bestimmt Banner, Farben, Begrüßungen und Vorschläge für Ankauf und Dienste. Bei einem neuen Händler werden Ankauf und Dienste des Themes automatisch übernommen, bei einem bestehenden über **Ankauf & Dienste des Themes übernehmen**. Alle zwölf Themes stehen auf der Seite [Themes](07-themes.md).
 - **Ladenbild:** Optional ein eigenes Bild mit 2000 × 450 Pixeln. Porträt und Name liegen links unten, das Motiv gehört eher nach rechts. Ohne eigenes Bild wird das Banner des Themes gezeigt.
 - **Porträt:** Das Händlerporträt ist das Bild des Akteurs. Auf der Karte zeigt jeder Token sein eigenes Token-Bild – zum Beispiel ein Haus auf der Stadtkarte und das Porträt in der Innenszene.

@@ -125,6 +125,7 @@ export function defaultMerchant() {
   return {
     enabled: true,
     theme: "general",
+    shopName: "",       // Ladenname; leer = nur der Akteursname
     banner: "",
     hours: { open: 8, close: 18 },
     openMode: "open",   // open / closed – vom SL festgelegt

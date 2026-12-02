@@ -155,6 +155,8 @@ export class MerchantConfig extends ApplicationV2 {
         <button type="button" data-action="saveTemplate"><i class="fa-solid fa-floppy-disk"></i> ${esc(t("Config.TemplateSave"))}</button>
       </div>
       <div class="dqm-form">
+        <label>${esc(t("Config.ShopName"))}<input type="text" data-path="shopName" value="${esc(d.shopName ?? "")}" placeholder="${esc(t("Config.ShopNamePlaceholder", { name: this.actor.name }))}"></label>
+        <p class="dqm-hint">${esc(t("Config.ShopNameHint"))}</p>
         <label>${esc(t("Config.Theme"))}<select data-path="theme" data-rerender="1">${themeOpts}</select></label>
         <div class="dqm-row-btns"><button type="button" data-action="themeDefaults"><i class="fa-solid fa-wand-magic-sparkles"></i> ${esc(t("Config.ThemeDefaults"))}</button></div>
         <div class="dqm-banner-prev"><img src="${esc(banner)}" alt=""><span>${esc(d.banner ? t("Config.OwnBanner") : t("Config.ThemeBanner"))}</span></div>

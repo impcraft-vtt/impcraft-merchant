@@ -510,3 +510,6 @@
 .dqm-card header img { border-radius: 0; border-color: var(--dqm-acc, #E2BE76); }
 .dqm-card header h3 { font-family: "IMC Spectral", serif; font-weight: 500; color: #F3E2B8; }
 .dqm-card .dqm-sum { border-top-color: rgba(226,190,118,.25); }
+
+/* v0.11 – Ladenname mit Händlername darunter */
+.impcraft-merchant .dqm-names .dqm-owner { margin-top: -2px; font-size: 13px; letter-spacing: .14em; font-weight: 600; text-transform: uppercase; color: var(--dqm-acc); text-shadow: 0 1px 4px rgba(0,0,0,.9); }

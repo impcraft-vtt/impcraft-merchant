@@ -226,7 +226,7 @@ export class ShopApp extends ApplicationV2 {
         <div class="dqm-who">
           <img class="dqm-portrait" src="${esc(this.actor.img)}" alt="">
           <div class="dqm-names">
-            <h2>${esc(this.actor.name)}</h2>
+            ${merchant.shopName ? `<h2>${esc(merchant.shopName)}</h2><div class="dqm-owner">${esc(this.actor.name)}</div>` : `<h2>${esc(this.actor.name)}</h2>`}
             <div class="dqm-chips">${moodChip}${hours}${dc}</div>
           </div>
         </div>

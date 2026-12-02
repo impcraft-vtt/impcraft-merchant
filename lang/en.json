@@ -392,7 +392,10 @@
       "TemplateName": "Template name",
       "TemplateConfirm": "Apply template “{name}”? Theme, stock, buying, restock, services and opening hours will be replaced. Mood, log and orders stay. Click “Save” to make it final.",
       "TemplateApplied": "Template “{name}” applied – please save.",
-      "TemplateSaved": "Template “{name}” saved."
+      "TemplateSaved": "Template “{name}” saved.",
+      "ShopName": "Shop name",
+      "ShopNamePlaceholder": "empty = {name}",
+      "ShopNameHint": "Shown as the large title in the shop, with the merchant's name in small letters below. Empty: only the actor's name."
     },
     "Theme": {
       "smith": {
