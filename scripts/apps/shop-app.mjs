@@ -566,7 +566,7 @@ export class ShopApp extends ApplicationV2 {
       <div class="dqm-gmgrid">
         <div class="dqm-box"><h4>${esc(t("GM.Actions"))}</h4>
           <button type="button" data-action="gmConfig"><i class="fa-solid fa-gear"></i> ${esc(t("GM.Configure"))}</button>
-          <button type="button" data-action="gmRestock" ${m.tables.length ? "" : "disabled"}><i class="fa-solid fa-dice"></i> ${esc(t("GM.Restock"))}</button>
+          <button type="button" data-action="gmRestock" ${m.tables.length || m.settlement ? "" : "disabled"}><i class="fa-solid fa-dice"></i> ${esc(t("GM.Restock"))}</button>
           <button type="button" data-action="gmShowAll"><i class="fa-solid fa-eye"></i> ${esc(t("GM.ShowAll"))}</button>
           <button type="button" data-action="gmResetHaggle"><i class="fa-solid fa-rotate-left"></i> ${esc(t("GM.ResetHaggle"))}</button>
           <button type="button" data-action="gmUndo" ${m.undo?.length ? "" : "disabled"}><i class="fa-solid fa-arrow-rotate-left"></i> ${esc(t("GM.Undo"))}${m.undo?.[0] ? `<small>${esc(m.undo[0].label)}</small>` : ""}</button>
@@ -639,7 +639,7 @@ export class ShopApp extends ApplicationV2 {
     let qty = 1;
     if (max > 1) {
       const fmt = n => fmtCp(sellTotalCp(offer, n));
-      qty = await foundry.applications.api.DialogV2.prompt({
+      qty = await foundry.applications.api.DialogV2.prompt(this.#themed({
         window: { title: t("Sell.QtyTitle", { name: displayName(item) }) },
         content: `<div class="dqm-qty">
             <label>${esc(t("Sell.QtyLabel", { max }))}<input type="number" name="qty" min="1" max="${max}" value="${max}" autofocus></label>
@@ -655,7 +655,7 @@ export class ShopApp extends ApplicationV2 {
           rng?.addEventListener("input", () => sync(rng.value));
         },
         rejectClose: false
-      });
+      }));
       if (!qty) return;
     }
     target.disabled = true;
@@ -670,6 +670,14 @@ export class ShopApp extends ApplicationV2 {
     if (line) { this.greeting = line; this.greetingMood = merchant.mood; }
   }
 
+  /** Dialog-Optionen im Look des Ladens (Farben des Themes). */
+  #themed(opts) {
+    const th = themeOf(getMerchant(this.actor));
+    const inner = opts.render;
+    return { ...opts, classes: [...(opts.classes ?? []), "impcraft-merchant", "dqm-dialog"],
+      render: (ev, dialog) => { applyPalette(dialog.element, th.ground, th.accent); inner?.(ev, dialog); } };
+  }
+
   static async #onHaggle() {
     const buyer = buyerActor();
     if (!buyer) return;
@@ -677,13 +685,13 @@ export class ShopApp extends ApplicationV2 {
       const mod = buyer.system.skills?.[k]?.total ?? buyer.system.skills?.[k]?.mod ?? 0;
       return { action: k, label: `${game.i18n.localize(CONFIG.DND5E.skills[k].label)} (${mod >= 0 ? "+" : ""}${mod})` };
     });
-    const skill = await foundry.applications.api.DialogV2.wait({
+    const skill = await foundry.applications.api.DialogV2.wait(this.#themed({
       window: { title: t("Haggle.Title", { name: this.actor.name }) },
       position: { width: 560 },
-      content: `<p>${esc(t("Haggle.Intro", { owner: this.actor.name.split(" ")[0] }))}</p><p class="hint">${esc(t("Haggle.Rules"))}</p>`,
+      content: `<p>${esc(t("Haggle.Intro", { owner: this.actor.name }))}</p><p class="hint">${esc(t("Haggle.Rules"))}</p>`,
       buttons,
       rejectClose: false
-    });
+    }));
     if (!skill) return;
     const rolls = await buyer.rollSkill({ skill });
     const roll = rolls?.[0];
@@ -774,9 +782,9 @@ export class ShopApp extends ApplicationV2 {
     const e = m.stock.find(x => x.id === target.dataset.id);
     if (!e) return;
     const name = target.closest(".dqm-trow")?.querySelector(".dqm-nm")?.textContent ?? "";
-    const ok = await foundry.applications.api.DialogV2.confirm({
+    const ok = await foundry.applications.api.DialogV2.confirm(this.#themed({
       window: { title: t("GM.RemoveTitle") }, content: `<p>${esc(t("GM.RemoveText", { name }))}</p>`, rejectClose: false
-    });
+    }));
     if (!ok) return;
     m.stock = m.stock.filter(x => x.id !== e.id);
     await setMerchant(this.actor, m);

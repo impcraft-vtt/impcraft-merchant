@@ -369,7 +369,7 @@
         "weekly": "jede Woche",
         "manual": "nur per Knopf"
       },
-      "RestockHint": "Automatischer Nachschub läuft beim Tageswechsel der Weltzeit. Unbegrenzte und gesperrte Waren bleiben beim Neu-Würfeln erhalten.",
+      "RestockHint": "Automatischer Nachschub läuft beim Tageswechsel der Weltzeit. Ohne Tabellen, aber mit Ortsgröße (Reiter Sortiment) wird das Sortiment des Themes gewürfelt. Unbegrenzte und gesperrte Waren bleiben beim Neu-Würfeln erhalten.",
       "RestockNow": "Speichern & Nachschub jetzt würfeln",
       "Services": "Dienstleistungen",
       "NoServices": "Noch keine Dienstleistungen.",
@@ -395,7 +395,12 @@
       "TemplateSaved": "Vorlage „{name}“ gespeichert.",
       "ShopName": "Ladenname",
       "ShopNamePlaceholder": "leer = {name}",
-      "ShopNameHint": "Steht im Laden groß als Titel, darunter klein der Name des Händlers. Leer: nur der Name des Akteurs."
+      "ShopNameHint": "Steht im Laden groß als Titel, darunter klein der Name des Händlers. Leer: nur der Name des Akteurs.",
+      "Settlement": "Ortsgröße",
+      "RollStock": "Sortiment auswürfeln",
+      "RollStockHint": "Würfelt Waren aus den Kompendien passend zum Theme „{theme}“ und zur Ortsgröße – in der Großstadt mehr und Teureres als im Dorf. Ersetzt das Lager bis auf unbegrenzte und gesperrte Waren. Erst „Speichern“ übernimmt es. Welche Waren ein Theme führt, legst du in der Vorlagen-Verwaltung fest.",
+      "RollStockEmpty": "Keine passenden Waren gefunden – Warengruppen des Themes und Kompendien prüfen.",
+      "RollStockDone": "{n} Waren ausgewürfelt. Mit „Speichern“ übernehmen."
     },
     "Theme": {
       "smith": {
@@ -675,7 +680,8 @@
         "lines": "Sprüche",
         "services": "Dienst-Vorlagen",
         "merchants": "Händler-Vorlagen",
-        "transfer": "Export / Import"
+        "transfer": "Export / Import",
+        "stock": "Sortiment"
       },
       "Custom": "eigen",
       "Changed": "angepasst",
@@ -755,7 +761,58 @@
       "ImportBtn": "Datei laden",
       "ImportNoFile": "Bitte zuerst eine Datei wählen.",
       "Imported": "Import geladen – bitte prüfen und speichern.",
-      "ImportFailed": "Die Datei ist keine gültige Vorlagen-Datei."
+      "ImportFailed": "Die Datei ist keine gültige Vorlagen-Datei.",
+      "StockTitle": "Sortiment beim Auswürfeln",
+      "StockGroupsHint": "Aus diesen Warengruppen würfelt der Händler sein Lager. Preis- und Seltenheitsgrenze kommen von der Ortsgröße.",
+      "StockInclude": "Feste Waren",
+      "StockIncludeDrop": "Items hierher ziehen – sie kommen immer ins Lager, sofern Preis und Seltenheit zur Ortsgröße passen.",
+      "StockExclude": "Nie anbieten",
+      "StockExcludeDrop": "Items hierher ziehen, die dieser Händler nie führt.",
+      "StockPreview": "Probewurf",
+      "StockPreviewTitle": "Probewurf: {theme} · {settlement}",
+      "StockPreviewHint": "Nur eine Vorschau – an keinem Händler wird etwas geändert. Ungespeicherte Änderungen hier fließen schon mit ein.",
+      "Close": "Schließen",
+      "Remove": "Entfernen",
+      "OnlyItems": "Hier bitte ein Item ablegen.",
+      "OnlyWorldItems": "Bitte ein Item aus einem Kompendium oder der Item-Liste ziehen, nicht aus einem Charakter.",
+      "SettleTitle": "Ortsgrößen",
+      "SettleHint": "Gilt für alle Händler: wie viele verschiedene Waren es gibt, wie selten Magisches höchstens sein darf und was die teuerste Ware kosten darf. Die Mengen ergeben sich aus dem Preis – Billiges gibt es reichlich, Magisches meist einzeln.",
+      "SettleMin": "Waren min.",
+      "SettleMax": "Waren max.",
+      "SettleRarity": "Höchste Seltenheit",
+      "SettlePrice": "Höchstpreis (GM)",
+      "PacksTitle": "Kompendien",
+      "PacksHint": "Aus diesen Kompendien wird gewürfelt. Nichts angehakt = alle Item-Kompendien. Gibt es eine Ware mehrfach, gewinnt die neuere Fassung vor dem alten SRD."
+    },
+    "Settlement": {
+      "none": "– keine –",
+      "village": "Dorf",
+      "town": "Stadt",
+      "city": "Großstadt"
+    },
+    "StockGroup": {
+      "potion": "Tränke",
+      "poison": "Gifte",
+      "scroll": "Schriftrollen",
+      "ammo": "Munition",
+      "food": "Essen & Trinken",
+      "gear": "Abenteuerausrüstung",
+      "container": "Behälter",
+      "clothing": "Kleidung",
+      "simpleWeapon": "Einfache Nahkampfwaffen",
+      "martialWeapon": "Kriegs-Nahkampfwaffen",
+      "rangedWeapon": "Fernkampfwaffen",
+      "armor": "Rüstungen",
+      "shield": "Schilde",
+      "artisanTool": "Handwerkszeug",
+      "kit": "Ausrüstungssets (Kräuter, Gift, Diebeswerkzeug …)",
+      "instrument": "Musikinstrumente",
+      "gaming": "Spiele",
+      "gem": "Edelsteine",
+      "art": "Kunstgegenstände",
+      "tradeGood": "Handelswaren",
+      "wand": "Zauberstäbe & Stäbe",
+      "wondrous": "Wundersame Gegenstände & Ringe"
     }
   }
 }

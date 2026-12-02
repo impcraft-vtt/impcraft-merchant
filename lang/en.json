@@ -369,7 +369,7 @@
         "weekly": "every week",
         "manual": "button only"
       },
-      "RestockHint": "Automatic restock runs when the world time crosses into a new day. Unlimited and locked wares are kept when rerolling.",
+      "RestockHint": "Automatic restock runs when the world time passes into a new day. Without tables but with a settlement size (Stock tab), the theme's stock is rolled. Unlimited and locked wares are kept when rerolling.",
       "RestockNow": "Save & roll restock now",
       "Services": "Services",
       "NoServices": "No services yet.",
@@ -395,7 +395,12 @@
       "TemplateSaved": "Template “{name}” saved.",
       "ShopName": "Shop name",
       "ShopNamePlaceholder": "empty = {name}",
-      "ShopNameHint": "Shown as the large title in the shop, with the merchant's name in small letters below. Empty: only the actor's name."
+      "ShopNameHint": "Shown as the large title in the shop, with the merchant's name in small letters below. Empty: only the actor's name.",
+      "Settlement": "Settlement size",
+      "RollStock": "Roll stock",
+      "RollStockHint": "Rolls wares from the compendiums to fit the theme “{theme}” and the settlement size – a city has more and pricier goods than a village. Replaces the stock except unlimited and locked wares. Click “Save” to keep it. Which wares a theme carries is set in the template manager.",
+      "RollStockEmpty": "No matching wares found – check the theme's ware groups and the compendiums.",
+      "RollStockDone": "{n} wares rolled. Click “Save” to keep them."
     },
     "Theme": {
       "smith": {
@@ -675,7 +680,8 @@
         "lines": "Lines",
         "services": "Service templates",
         "merchants": "Merchant templates",
-        "transfer": "Export / Import"
+        "transfer": "Export / Import",
+        "stock": "Stock"
       },
       "Custom": "custom",
       "Changed": "changed",
@@ -755,7 +761,58 @@
       "ImportBtn": "Load file",
       "ImportNoFile": "Please choose a file first.",
       "Imported": "Import loaded – please check and save.",
-      "ImportFailed": "The file is not a valid template file."
+      "ImportFailed": "The file is not a valid template file.",
+      "StockTitle": "Stock when rolling",
+      "StockGroupsHint": "The merchant rolls their stock from these ware groups. Price and rarity limits come from the settlement size.",
+      "StockInclude": "Fixed wares",
+      "StockIncludeDrop": "Drop items here – they always go into stock if price and rarity fit the settlement size.",
+      "StockExclude": "Never offer",
+      "StockExcludeDrop": "Drop items here that this merchant never carries.",
+      "StockPreview": "Test roll",
+      "StockPreviewTitle": "Test roll: {theme} · {settlement}",
+      "StockPreviewHint": "Preview only – no merchant is changed. Unsaved changes here are already included.",
+      "Close": "Close",
+      "Remove": "Remove",
+      "OnlyItems": "Please drop an item here.",
+      "OnlyWorldItems": "Please drag an item from a compendium or the item directory, not from a character.",
+      "SettleTitle": "Settlement sizes",
+      "SettleHint": "Applies to all merchants: how many different wares there are, the highest rarity for magic items and the most expensive ware. Quantities follow the price – cheap goods are plentiful, magic items usually single.",
+      "SettleMin": "Wares min.",
+      "SettleMax": "Wares max.",
+      "SettleRarity": "Highest rarity",
+      "SettlePrice": "Max. price (gp)",
+      "PacksTitle": "Compendiums",
+      "PacksHint": "Stock is rolled from these compendiums. Nothing checked = all item compendiums. If a ware exists more than once, the newer version wins over the old SRD."
+    },
+    "Settlement": {
+      "none": "– none –",
+      "village": "Village",
+      "town": "Town",
+      "city": "City"
+    },
+    "StockGroup": {
+      "potion": "Potions",
+      "poison": "Poisons",
+      "scroll": "Scrolls",
+      "ammo": "Ammunition",
+      "food": "Food & drink",
+      "gear": "Adventuring gear",
+      "container": "Containers",
+      "clothing": "Clothing",
+      "simpleWeapon": "Simple melee weapons",
+      "martialWeapon": "Martial melee weapons",
+      "rangedWeapon": "Ranged weapons",
+      "armor": "Armor",
+      "shield": "Shields",
+      "artisanTool": "Artisan's tools",
+      "kit": "Kits (herbalism, poisoner's, thieves' tools …)",
+      "instrument": "Musical instruments",
+      "gaming": "Gaming sets",
+      "gem": "Gemstones",
+      "art": "Art objects",
+      "tradeGood": "Trade goods",
+      "wand": "Wands & rods",
+      "wondrous": "Wondrous items & rings"
     }
   }
 }

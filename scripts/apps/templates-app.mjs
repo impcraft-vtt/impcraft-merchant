@@ -9,10 +9,11 @@ import {
   getStore, saveStore, listThemes, resolveTheme, themeOverride, newThemeKey, LINE_SLOTS, defaultLines, lineSetting,
   defaultSigns, listServices, resolveService, serviceOverride, listMerchantTemplates, exportStore, importStore, bannerFolder
 } from "../registry.mjs";
+import { STOCK_GROUPS, SETTLEMENTS, RARITIES, settlementProfile, rollAssortment, clearStockCache, stockPackChoices } from "../stock.mjs";
 
 const { ApplicationV2 } = foundry.applications.api;
 const confirm = opts => foundry.applications.api.DialogV2.confirm(opts);
-const TABS = ["themes", "lines", "services", "merchants", "transfer"];
+const TABS = ["themes", "lines", "services", "stock", "merchants", "transfer"];
 const SLOT_ICON = {
   greetFriendly: "fa-face-smile", greetIrritated: "fa-face-meh", greetAngry: "fa-face-angry", purchase: "fa-coins",
   sell: "fa-hand-holding-dollar", farewell: "fa-door-open", haggleGood: "fa-thumbs-up", haggleBad: "fa-thumbs-down"
@@ -52,6 +53,8 @@ export class TemplatesApp extends ApplicationV2 {
       resetService: TemplatesApp.#onResetService,
       deleteService: TemplatesApp.#onDeleteService,
       deleteMerchantTpl: TemplatesApp.#onDeleteMerchantTpl,
+      removeStockItem: TemplatesApp.#onRemoveStockItem,
+      previewStock: TemplatesApp.#onPreviewStock,
       exportJson: TemplatesApp.#onExport,
       importJson: TemplatesApp.#onImport
     }
@@ -75,6 +78,14 @@ export class TemplatesApp extends ApplicationV2 {
 
   async _prepareContext() {
     const ctx = {};
+    if (this.tab === "themes" && this.themeKey) {
+      ctx.stockItems = {};
+      const st = resolveTheme(this.themeKey, this.store)?.stock;
+      for (const uuid of [...(st?.include ?? []), ...(st?.exclude ?? [])]) {
+        const doc = await fromUuid(uuid).catch(() => null);
+        ctx.stockItems[uuid] = doc ? { name: doc.name, img: doc.img } : null;
+      }
+    }
     if (this.tab === "lines") {
       ctx.tables = {};
       const th = this.store.themes[this.linesTheme]?.lines ?? {};
@@ -90,9 +101,10 @@ export class TemplatesApp extends ApplicationV2 {
     switch (this.tab) {
       case "lines": body = this.#linesTab(ctx); break;
       case "services": body = this.#servicesTab(); break;
+      case "stock": body = this.#stockTab(); break;
       case "merchants": body = this.#merchantsTab(); break;
       case "transfer": body = this.#transferTab(); break;
-      default: body = this.#themesTab();
+      default: body = this.#themesTab(ctx);
     }
     return `<section class="dqm-cfg">
       <header class="dqm-cfg-head">
@@ -122,6 +134,14 @@ export class TemplatesApp extends ApplicationV2 {
     on("[data-theme-field]", "change", (ev, el) => this.#onThemeField(el));
     on("[data-buy-cat]", "change", () => this.#onBuyChange());
     on("[data-theme-service]", "change", () => this.#onThemeServices());
+    on("[data-stock-group]", "change", () => this.#onStockGroups());
+    on("[data-stock-pack]", "change", () => this.#onStockPacks());
+    on("[data-settle]", "change", (ev, el) => this.#onSettlementField(el));
+    for (const zone of this.element.querySelectorAll("[data-stock-drop]")) {
+      zone.addEventListener("dragover", ev => { ev.preventDefault(); zone.classList.add("over"); });
+      zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+      zone.addEventListener("drop", ev => this.#onStockDrop(ev, zone.dataset.stockDrop));
+    }
     on("[data-line-slot]", "change", (ev, el) => this.#onLineText(el));
     on("[data-sign-list]", "change", (ev, el) => this.#onSignText(el));
     on("[data-service-field]", "change", (ev, el) => this.#onServiceField(el));
@@ -156,7 +176,7 @@ export class TemplatesApp extends ApplicationV2 {
 
   /* ---------------- Themes ---------------- */
 
-  #themesTab() {
+  #themesTab(ctx = {}) {
     const themes = listThemes({ store: this.store });
     if (!themes.some(th => th.key === this.themeKey)) this.themeKey = themes[0]?.key;
     const th = resolveTheme(this.themeKey, this.store);
@@ -209,6 +229,7 @@ export class TemplatesApp extends ApplicationV2 {
           <h3>${esc(t("Tpl.ThemeServices"))}</h3>
           <div class="dqm-svcgrid">${services}</div>
           <p class="dqm-hint">${esc(t("Tpl.ThemeHint"))}</p>
+          ${this.#themeStockSection(th, ctx)}
           <label class="dqm-check"><input type="checkbox" data-theme-field="hidden" ${th.hidden ? "checked" : ""}> ${esc(t("Tpl.HideTheme"))}</label>
           <div class="dqm-row-btns">
             ${th.custom ? `<button type="button" class="danger" data-action="deleteTheme"><i class="fa-solid fa-trash"></i> ${esc(t("Tpl.DeleteTheme"))}</button>`
@@ -217,6 +238,118 @@ export class TemplatesApp extends ApplicationV2 {
         </div>
       </div>
     </div>`;
+  }
+
+  #themeStockSection(th, ctx) {
+    const st = th.stock;
+    const groups = STOCK_GROUPS.map(g => `<label class="dqm-check"><input type="checkbox" data-stock-group="${g}" ${st.groups.includes(g) ? "checked" : ""}> ${esc(t(`StockGroup.${g}`))}</label>`).join("");
+    const chips = list => st[list].map(uuid => {
+      const it = ctx.stockItems?.[uuid];
+      return `<span class="dqm-chip-item ${it ? "" : "missing"}"><img src="${esc(it?.img ?? "icons/svg/hazard.svg")}" alt="">${esc(it?.name ?? t("Config.Missing"))}
+        <button type="button" class="icon" data-action="removeStockItem" data-list="${list}" data-uuid="${esc(uuid)}" data-tooltip="${esc(t("Tpl.Remove"))}"><i class="fa-solid fa-xmark"></i></button></span>`;
+    }).join("");
+    const opts = SETTLEMENTS.map(k => `<option value="${k}" ${k === "town" ? "selected" : ""}>${esc(t(`Settlement.${k}`))}</option>`).join("");
+    return `<h3>${esc(t("Tpl.StockTitle"))}</h3>
+      <p class="dqm-hint">${esc(t("Tpl.StockGroupsHint"))}</p>
+      <div class="dqm-svcgrid">${groups}</div>
+      <h4 class="dqm-sub">${esc(t("Tpl.StockInclude"))}</h4>
+      <div class="dqm-drop small" data-stock-drop="include"><i class="fa-solid fa-thumbtack"></i> ${esc(t("Tpl.StockIncludeDrop"))}</div>
+      <div class="dqm-chips">${chips("include")}</div>
+      <h4 class="dqm-sub">${esc(t("Tpl.StockExclude"))}</h4>
+      <div class="dqm-drop small" data-stock-drop="exclude"><i class="fa-solid fa-ban"></i> ${esc(t("Tpl.StockExcludeDrop"))}</div>
+      <div class="dqm-chips">${chips("exclude")}</div>
+      <div class="dqm-stockroll">
+        <label>${esc(t("Config.Settlement"))} <select class="dqm-preview-settlement">${opts}</select></label>
+        <button type="button" data-action="previewStock"><i class="fa-solid fa-dice"></i> ${esc(t("Tpl.StockPreview"))}</button>
+      </div>`;
+  }
+
+  #themeStock() { return foundry.utils.deepClone(resolveTheme(this.themeKey, this.store).stock); }
+
+  #onStockGroups() {
+    const st = this.#themeStock();
+    st.groups = [...this.element.querySelectorAll("[data-stock-group]")].filter(cb => cb.checked).map(cb => cb.dataset.stockGroup);
+    this.#applyTheme({ stock: st });
+  }
+
+  async #onStockDrop(ev, list) {
+    ev.preventDefault();
+    const TE = foundry.applications.ux.TextEditor.implementation;
+    const data = TE.getDragEventData(ev);
+    const doc = data?.uuid ? await fromUuid(data.uuid) : null;
+    if (doc?.documentName !== "Item") return ui.notifications.warn(t("Tpl.OnlyItems"));
+    if (doc.parent) return ui.notifications.warn(t("Tpl.OnlyWorldItems"));
+    const st = this.#themeStock();
+    const other = list === "include" ? "exclude" : "include";
+    st[other] = st[other].filter(u => u !== doc.uuid);
+    if (!st[list].includes(doc.uuid)) st[list].push(doc.uuid);
+    this.#applyTheme({ stock: st });
+  }
+
+  static #onRemoveStockItem(ev, target) {
+    const st = this.#themeStock();
+    const list = target.dataset.list;
+    st[list] = st[list].filter(u => u !== target.dataset.uuid);
+    this.#applyTheme({ stock: st });
+  }
+
+  static async #onPreviewStock(ev, target) {
+    const settlement = this.element.querySelector(".dqm-preview-settlement")?.value ?? "town";
+    target.disabled = true;
+    try {
+      const fake = { theme: this.themeKey, stock: [] };
+      const res = await rollAssortment(fake, { settlement, mode: "replace", store: this.store });
+      const rows = (res?.picked ?? []).map(p => `<li><img src="${esc(p.img ?? "")}" alt=""> ${esc(p.name)} <span class="dim">× ${p.qty} · ${esc(String(p.price))} gp</span></li>`).join("");
+      await foundry.applications.api.DialogV2.prompt({
+        window: { title: t("Tpl.StockPreviewTitle", { theme: resolveTheme(this.themeKey, this.store).name, settlement: t(`Settlement.${settlement}`) }) },
+        classes: ["impcraft-merchant", "dqm-dialog"],
+        position: { width: 460 },
+        content: rows ? `<ul class="dqm-preview-list">${rows}</ul><p class="hint">${esc(t("Tpl.StockPreviewHint"))}</p>` : `<p>${esc(t("Config.RollStockEmpty"))}</p>`,
+        ok: { label: t("Tpl.Close") },
+        render: (e, dlg) => { const th = resolveTheme(this.themeKey, this.store); applyPalette(dlg.element, th.ground, th.accent); },
+        rejectClose: false
+      });
+    } finally { target.disabled = false; }
+  }
+
+  /* ---------------- Sortiment (Kompendien, Ortsgrößen) ---------------- */
+
+  #stockTab() {
+    const sel = this.store.stock?.packs ?? [];
+    const packs = stockPackChoices().map(p => `<label class="dqm-check"><input type="checkbox" data-stock-pack="${esc(p.id)}" ${sel.includes(p.id) ? "checked" : ""}> ${esc(p.label)}</label>`).join("");
+    const rarity = (k, v) => `<select data-settle="${k}" data-field="rarity">${RARITIES.map(r => `<option value="${r}" ${v === r ? "selected" : ""}>${esc(game.i18n.localize(CONFIG.DND5E.itemRarity?.[r] ?? r))}</option>`).join("")}</select>`;
+    const rows = SETTLEMENTS.map(k => {
+      const p = settlementProfile(k, this.store.stock?.settlements);
+      return `<tr><th>${esc(t(`Settlement.${k}`))}</th>
+        <td><input type="number" min="1" max="60" data-settle="${k}" data-field="min" value="${p.min}"></td>
+        <td><input type="number" min="1" max="60" data-settle="${k}" data-field="max" value="${p.max}"></td>
+        <td>${rarity(k, p.rarity)}</td>
+        <td><input type="number" min="0" step="any" data-settle="${k}" data-field="price" value="${p.price}"></td></tr>`;
+    }).join("");
+    return `<h3><i class="fa-solid fa-city"></i> ${esc(t("Tpl.SettleTitle"))}</h3>
+      <p class="dqm-hint">${esc(t("Tpl.SettleHint"))}</p>
+      <table class="dqm-settle"><thead><tr><th></th><th>${esc(t("Tpl.SettleMin"))}</th><th>${esc(t("Tpl.SettleMax"))}</th><th>${esc(t("Tpl.SettleRarity"))}</th><th>${esc(t("Tpl.SettlePrice"))}</th></tr></thead><tbody>${rows}</tbody></table>
+      <h3><i class="fa-solid fa-book"></i> ${esc(t("Tpl.PacksTitle"))}</h3>
+      <p class="dqm-hint">${esc(t("Tpl.PacksHint"))}</p>
+      <div class="dqm-packlist">${packs}</div>`;
+  }
+
+  #onStockPacks() {
+    this.store.stock ??= { packs: [], settlements: {} };
+    this.store.stock.packs = [...this.element.querySelectorAll("[data-stock-pack]")].filter(cb => cb.checked).map(cb => cb.dataset.stockPack);
+    clearStockCache();
+    this.#touch(false);
+  }
+
+  #onSettlementField(el) {
+    this.store.stock ??= { packs: [], settlements: {} };
+    const k = el.dataset.settle;
+    const f = el.dataset.field;
+    const o = (this.store.stock.settlements[k] ??= {});
+    o[f] = f === "rarity" ? el.value : Number(el.value);
+    const p = settlementProfile(k, this.store.stock.settlements);
+    this.store.stock.settlements[k] = { min: p.min, max: p.max, rarity: p.rarity, price: p.price };
+    this.#touch();
   }
 
   #applyTheme(edited) {
@@ -267,7 +400,7 @@ export class TemplatesApp extends ApplicationV2 {
     const key = newThemeKey();
     const lines = foundry.utils.deepClone(this.store.themes[src.key]?.lines ?? {});
     this.store.themes[key] = { custom: true, base: src.base, name: t("Tpl.CopyOf", { name: src.name }), banner: src.banner,
-      accent: src.accent, ground: src.ground, buy: { ...src.buy }, services: [...src.services], lines };
+      accent: src.accent, ground: src.ground, buy: { ...src.buy }, services: [...src.services], stock: foundry.utils.deepClone(src.stock), lines };
     this.themeKey = key;
     this.#touch();
   }

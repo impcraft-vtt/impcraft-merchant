@@ -9,6 +9,9 @@ import {
   listMerchantTemplates as registryTemplates, applyMerchantTemplate
 } from "./registry.mjs";
 import { restock } from "./transactions.mjs";
+import { rollAssortment, SETTLEMENTS } from "./stock.mjs";
+
+const loc = k => game.i18n?.localize?.(`DQM.${k}`) ?? k;
 
 export const API_VERSION = 1;
 
@@ -21,6 +24,11 @@ export function listThemes() {
     accent: th.accent,
     serviceNames: th.services.map(k => resolveService(k)?.name).filter(Boolean)
   }));
+}
+
+/** Ortsgrößen fürs Auswürfeln des Sortiments: [{ key, name }] (village, town, city). */
+export function listSettlements() {
+  return SETTLEMENTS.map(key => ({ key, name: loc(`Settlement.${key}`) }));
 }
 
 /** Gespeicherte Händler-Vorlagen. */
@@ -48,14 +56,16 @@ export function applyThemeDefaults(merchant, themeKey) {
 /**
  * Akteur als Händler einrichten (nur SL).
  * @param {Actor} actor
- * @param {{theme?: string, template?: string|null, shopName?: string|null, restock?: boolean}} options
+ * Mit settlement (village | town | city) wird das Sortiment des Themes passend zur Ortsgröße ausgewürfelt.
+ * @param {{theme?: string, template?: string|null, shopName?: string|null, settlement?: string|null, restock?: boolean}} options
  * @returns {Promise<object>} die gespeicherten Händlerdaten
  */
-export async function createMerchant(actor, { theme, template = null, shopName = null, restock: doRestock = true } = {}) {
+export async function createMerchant(actor, { theme, template = null, shopName = null, settlement = null, restock: doRestock = true } = {}) {
   if (!game.user?.isGM) throw new Error("impcraft-merchant | createMerchant: nur der SL darf Händler einrichten.");
   if (!actor || typeof actor.update !== "function" || actor.documentName !== "Actor") throw new Error("impcraft-merchant | createMerchant: kein gültiger Akteur.");
 
   let merchant = getMerchant(actor);
+  if (settlement && !SETTLEMENTS.includes(settlement)) throw new Error(`impcraft-merchant | createMerchant: unbekannte Ortsgröße „${settlement}“ (village, town, city).`);
   if (template) {
     const tpl = registryTemplates().find(x => x.id === template);
     if (!tpl) throw new Error(`impcraft-merchant | createMerchant: Händler-Vorlage „${template}“ nicht gefunden.`);
@@ -65,8 +75,25 @@ export async function createMerchant(actor, { theme, template = null, shopName =
   }
   if (shopName !== null && shopName !== undefined) merchant.shopName = String(shopName).trim();
   merchant.enabled = true;
+  if (settlement) await rollAssortment(merchant, { settlement, mode: "replace" });
   await setMerchant(actor, merchant);
 
   if (doRestock && merchant.tables?.length) await restock(actor);
   return getMerchant(actor);
+}
+
+/**
+ * Sortiment eines bestehenden Händlers neu auswürfeln (nur SL).
+ * mode "replace" ersetzt alles außer unbegrenzten und gesperrten Waren, "fill" füllt auf.
+ * @returns {Promise<Array<[string, number]>>} hinzugekommene Waren mit Menge
+ */
+export async function rollStock(actor, { settlement = null, mode = "replace" } = {}) {
+  if (!game.user?.isGM) throw new Error("impcraft-merchant | rollStock: nur der SL darf das Sortiment würfeln.");
+  if (!actor || actor.documentName !== "Actor") throw new Error("impcraft-merchant | rollStock: kein gültiger Akteur.");
+  const merchant = getMerchant(actor);
+  const key = settlement ?? merchant.settlement;
+  if (!SETTLEMENTS.includes(key)) throw new Error(`impcraft-merchant | rollStock: unbekannte Ortsgröße „${key}“ (village, town, city).`);
+  const res = await rollAssortment(merchant, { settlement: key, mode: mode === "fill" ? "fill" : "replace" });
+  await setMerchant(actor, merchant);
+  return res?.added ?? [];
 }

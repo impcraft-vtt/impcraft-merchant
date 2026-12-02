@@ -16,6 +16,7 @@ export const HAGGLE_SKILLS = ["per", "dec", "itm"];
 /**
  * Händler-Themes. Farben steuern Balken, Akzente und Rahmen; das Banner ist der Fallback,
  * wenn am Händler kein eigenes Ladenbild hinterlegt ist.
+ * stock: Warengruppen fürs Auswürfeln (stock.mjs) und feste Waren als dnd5e-Werkzeug-Schlüssel (CONFIG.DND5E.toolIds).
  */
 const B = key => `modules/${MODULE_ID}/assets/banners/${key}.webp`;
 
@@ -24,73 +25,85 @@ export const THEMES = {
     banner: B("smith"),
     accent: "#E2BE76", ground: "#0D1729",
     buy: { weapon: 50, armor: 50, tool: 40, gear: 20 },
-    services: ["repair", "fitArmor", "silver"]
+    services: ["repair", "fitArmor", "silver"],
+    stock: { groups: ["simpleWeapon", "martialWeapon", "armor", "shield"], base: ["smith"] }
   },
   arcane: {
     banner: B("arcane"),
     accent: "#E2BE76", ground: "#171330",
     buy: { scroll: 60, treasure: 80, gear: 30 },
-    services: []
+    services: [],
+    stock: { groups: ["scroll", "wand", "wondrous"], base: ["calligrapher"] }
   },
   alchemy: {
     banner: B("alchemy"),
     accent: "#E2BE76", ground: "#0E1F19",
     buy: { potion: 50, consumable: 40, loot: 40, tool: 30 },
-    services: ["identifyPoison", "brewOrder"]
+    services: ["identifyPoison", "brewOrder"],
+    stock: { groups: ["potion", "poison"], base: ["alchemist", "herb", "pois"] }
   },
   general: {
     banner: B("general"),
     accent: "#E2BE76", ground: "#161B24",
     buy: { gear: 50, tool: 50, consumable: 40, loot: 30, weapon: 30, armor: 30 },
-    services: []
+    services: [],
+    stock: { groups: ["gear", "container", "food", "clothing", "ammo"], base: [] }
   },
   tavern: {
     banner: B("tavern"),
     accent: "#E2BE76", ground: "#0F1E24",
     buy: { consumable: 40, gear: 20 },
-    services: ["room", "meal", "rumors"]
+    services: ["room", "meal", "rumors"],
+    stock: { groups: ["food", "gaming"], base: ["brewer", "cook"] }
   },
   temple: {
     banner: B("temple"),
     accent: "#E2BE76", ground: "#1A2130",
     buy: { treasure: 60, scroll: 40, potion: 40 },
-    services: ["donation"]
+    services: ["donation"],
+    stock: { groups: ["potion", "scroll"], base: [] }
   },
   jeweler: {
     banner: B("jeweler"),
     accent: "#E2BE76", ground: "#0F1534",
     buy: { treasure: 90 },
-    services: ["appraise"]
+    services: ["appraise"],
+    stock: { groups: ["gem", "art"], base: ["jeweler"] }
   },
   bowyer: {
     banner: B("bowyer"),
     accent: "#E2BE76", ground: "#11201A",
     buy: { weapon: 50, consumable: 40, loot: 40 },
-    services: ["restring", "arrowOrder"]
+    services: ["restring", "arrowOrder"],
+    stock: { groups: ["rangedWeapon", "ammo"], base: ["woodcarver"] }
   },
   scribe: {
     banner: B("scribe"),
     accent: "#E2BE76", ground: "#121829",
     buy: { scroll: 60, gear: 20, treasure: 30 },
-    services: ["letter", "copyMap"]
+    services: ["letter", "copyMap"],
+    stock: { groups: ["scroll"], base: ["calligrapher", "cartographer", "forg"] }
   },
   stable: {
     banner: B("stable"),
     accent: "#E2BE76", ground: "#161D23",
     buy: { gear: 40, tool: 30 },
-    services: ["stabling", "shoeing"]
+    services: ["stabling", "shoeing"],
+    stock: { groups: ["food", "container"], base: ["leatherworker"] }
   },
   fence: {
     banner: B("fence"),
     accent: "#E2BE76", ground: "#121615",
     buy: { weapon: 30, armor: 30, potion: 30, scroll: 30, consumable: 30, tool: 30, gear: 30, treasure: 40, loot: 40 },
-    services: []
+    services: [],
+    stock: { groups: ["potion", "poison", "scroll", "gear", "simpleWeapon", "martialWeapon", "rangedWeapon", "armor", "gem", "art", "kit", "wondrous"], base: ["thief", "disg", "forg"] }
   },
   harbor: {
     banner: B("harbor"),
     accent: "#E2BE76", ground: "#0C1E24",
     buy: { consumable: 40, gear: 40, loot: 40, treasure: 50 },
-    services: ["passage"]
+    services: ["passage"],
+    stock: { groups: ["food", "gear", "container", "tradeGood"], base: ["navg"] }
   }
 };
 
@@ -141,6 +154,7 @@ export function defaultMerchant() {
     tables: [],
     restock: { mode: "fill", auto: "daily" },
     stock: [],
+    settlement: "",      // Ortsgröße fürs Auswürfeln: "" | village | town | city
     services: [],
     spells: [],          // alt (v0.5): Zauber nur im Modul – ersetzt durch spellOffer
     spellOffer: {},      // Item-ID eines Zaubers auf dem NSC-Bogen → angeboten ja/nein

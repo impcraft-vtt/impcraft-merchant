@@ -8,11 +8,13 @@
  * Aufbau der Einstellung:
  * {
  *   version: 1,
- *   themes:   { [key]: { custom?, base?, name?, banner?, accent?, ground?, buy?, services?, hidden?, lines? } },
+ *   themes:   { [key]: { custom?, base?, name?, banner?, accent?, ground?, buy?, services?, stock?, hidden?, lines? } },
+ *   (stock = { groups: [], include: [uuid], exclude: [uuid] } fürs Auswürfeln des Sortiments)
  *   (base = Basis-Theme eines eigenen Themes, ground = Grundfarbe, accent = Akzent/Gold)
  *   services: { [key]: { custom?, hidden?, name?, description?, kind?, price?, days?, target?, effect?, icon?, discount? } },
  *   signs:    { mode: "list"|"table", list: [], table: "" },
- *   merchants:{ [id]: { name, data } }
+ *   merchants:{ [id]: { name, data } },
+ *   stock:    { packs: [], settlements: { village|town|city: { min?, max?, rarity?, price? } } }
  * }
  * lines: { [slot]: { mode: "list"|"table", list: [], table: "" } }
  */
@@ -23,7 +25,7 @@ export const LINE_SLOTS = ["greetFriendly", "greetIrritated", "greetAngry", "pur
 export const MOOD_SLOT = { friendly: "greetFriendly", irritated: "greetIrritated", angry: "greetAngry" };
 /** Felder, die eine Händler-Vorlage übernimmt (kein Zustand wie Stimmung, Log, Aufträge). */
 export const MERCHANT_TEMPLATE_FIELDS = ["theme", "banner", "hours", "openMode", "autoHours", "range", "ignoreRange", "priceFactor",
-  "cash", "unlimitedCash", "buy", "buyMagic", "tables", "restock", "stock", "services", "spellRestore", "craft"];
+  "cash", "unlimitedCash", "buy", "buyMagic", "tables", "restock", "stock", "settlement", "services", "spellRestore", "craft"];
 const THEME_COLORS = ["accent", "ground"];
 
 const loc = (key, fallback = "") => {
@@ -39,7 +41,7 @@ const clone = o => (typeof structuredClone === "function" ? structuredClone(o) :
 /* ------------------------------------------------------------------ */
 
 export function emptyStore() {
-  return { version: 1, themes: {}, services: {}, signs: null, merchants: {} };
+  return { version: 1, themes: {}, services: {}, signs: null, merchants: {}, stock: { packs: [], settlements: {} } };
 }
 
 /** Aktuelle Vorlagen (immer ein vollständiges Objekt, auch ohne Einstellung). */
@@ -50,6 +52,7 @@ export function getStore() {
   if (raw && typeof raw === "object") {
     for (const k of ["themes", "services", "merchants"]) if (raw[k] && typeof raw[k] === "object") s[k] = clone(raw[k]);
     if (raw.signs && typeof raw.signs === "object") s.signs = clone(raw.signs);
+    if (raw.stock && typeof raw.stock === "object") s.stock = { packs: Array.isArray(raw.stock.packs) ? [...raw.stock.packs] : [], settlements: clone(raw.stock.settlements ?? {}) };
   }
   return s;
 }
@@ -68,6 +71,8 @@ export function cleanStore(store) {
   }
   for (const [k, sv] of Object.entries(s.services ?? {})) if (!sv.custom && !Object.keys(sv).length) delete s.services[k];
   if (s.signs && !s.signs.list?.length && !s.signs.table) s.signs = null;
+  if (s.stock?.settlements) for (const [k, v] of Object.entries(s.stock.settlements)) if (!v || !Object.keys(v).length) delete s.stock.settlements[k];
+  s.stock ??= { packs: [], settlements: {} };
   s.version = 1;
   return s;
 }
@@ -93,6 +98,7 @@ export function resolveTheme(key, store = getStore()) {
     accent: o.accent || base.accent, ground: o.ground || base.ground,
     buy: o.buy ? clone(o.buy) : clone(base.buy),
     services: Array.isArray(o.services) ? [...o.services] : [...base.services],
+    stock: o.stock ? normStock(o.stock) : builtinStock(base),
     hidden: !!o.hidden,
     changed: !!ov && !!builtin && Object.keys(ov).some(k => k !== "lines")
   };
@@ -125,8 +131,23 @@ export function themeOverride(key, edited, store) {
   if ("services" in edited) {
     if (JSON.stringify(edited.services) === JSON.stringify(builtin.services)) delete ov.services; else ov.services = edited.services;
   }
+  if ("stock" in edited) {
+    const st = normStock(edited.stock);
+    if (JSON.stringify(st) === JSON.stringify(builtinStock(builtin))) delete ov.stock; else ov.stock = st;
+  }
   if ("hidden" in edited) { if (edited.hidden) ov.hidden = true; else delete ov.hidden; }
   return ov;
+}
+
+/** Sortiment-Regeln eines eingebauten Themes; feste Waren über die Werkzeug-UUIDs von dnd5e. */
+export function builtinStock(theme) {
+  const ids = globalThis.CONFIG?.DND5E?.toolIds ?? {};
+  return { groups: [...(theme?.stock?.groups ?? [])], include: (theme?.stock?.base ?? []).map(k => ids[k]).filter(Boolean), exclude: [] };
+}
+
+export function normStock(st) {
+  const arr = a => (Array.isArray(a) ? [...new Set(a.filter(x => typeof x === "string" && x))] : []);
+  return { groups: arr(st?.groups), include: arr(st?.include), exclude: arr(st?.exclude) };
 }
 
 function sameBuy(a, b) {
@@ -300,10 +321,13 @@ export function importStore(json, mode = "merge", store = getStore()) {
   const incoming = emptyStore();
   for (const k of ["themes", "services", "merchants"]) if (data[k] && typeof data[k] === "object") incoming[k] = data[k];
   if (data.signs && typeof data.signs === "object") incoming.signs = data.signs;
+  const hasStock = data.stock && typeof data.stock === "object";
+  if (hasStock) incoming.stock = { packs: Array.isArray(data.stock.packs) ? data.stock.packs : [], settlements: data.stock.settlements ?? {} };
   if (mode === "replace") return cleanStore(incoming);
   const out = clone(store);
   for (const k of ["themes", "services", "merchants"]) out[k] = { ...out[k], ...incoming[k] };
   if (incoming.signs) out.signs = incoming.signs;
+  if (hasStock) out.stock = incoming.stock;
   return cleanStore(out);
 }
 

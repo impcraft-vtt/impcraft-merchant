@@ -20,7 +20,7 @@ Danach in der Welt unter *Module verwalten* „Impcraft · Händler“ aktiviere
 ## Händler einrichten (SL)
 1. NSC-Akteur öffnen → oben in der Kopfzeile **Händler** (Laden-Symbol).
 2. **Allgemein:** Theme wählen (Schmied, Zauberladen, Alchemist, Gemischtwaren, Taverne, Tempel, Juwelier, Bogner, Schreiber, Stallmeister, Hehler, Hafenmarkt). Bei einem neuen Händler werden dabei Ankaufsregeln und passende Dienste übernommen. Optional ein **Ladenbild 2000 × 450 px** wählen. Das Händlerporträt ist das Bild des Akteurs.
-3. **Sortiment:** Items aus Kompendien (oder ganze Ordner) in die Ablage ziehen, Menge setzen, optional ∞ / verborgen / gesperrt.
+3. **Sortiment:** Ortsgröße (Dorf, Stadt, Großstadt) wählen und **Sortiment auswürfeln** – oder Items aus Kompendien (auch ganze Ordner) in die Ablage ziehen. Menge setzen, optional ∞ / verborgen / gesperrt.
 4. **Ankauf:** Kategorien an- oder abhaken und den Prozentsatz vom Listenpreis setzen.
 5. **Nachschub:** Zufallstabellen hineinziehen (Ergebnisse müssen auf Items verweisen), Anzahl der Ziehungen (z. B. `1d4`), Modus und Automatik wählen.
 6. **Dienste:** Vorlagen hinzufügen oder eigene anlegen. Zauberdienste: Zauber aus dem Kompendium hineinziehen, der Preis richtet sich nach dem Grad (Moduleinstellung).
@@ -94,6 +94,7 @@ Das Zimmer in der Taverne löst keine Rast aus – die Spieler starten ihre lang
 - **Themes:** Name, Banner, Grundfarbe und Akzent mit Live-Vorschau, Ankauf-Prozente und Dienst-Vorlagen je Theme. Eingebaute Themes anpassen, zurücksetzen oder ausblenden; eigene Themes neu anlegen oder duplizieren. Eigene Banner gehören nach `worlds/<welt>/impcraft-merchant/` (wird angelegt, Updates überschreiben ihn nicht).
 - **Sprüche:** pro Theme Begrüßungen (freundlich, gereizt, verärgert), Verkauf, Ankauf, Abschied nach dem Handel, Feilschen geglückt/misslungen. Eine Zeile pro Spruch, Platzhalter `{owner}`, `{name}`, `{item}`. Optional eine **Zufallstabelle** je Anlass. Dazu die Texte für das Schild „Geschlossen“ (mit Würfel-Knopf im SL-Reiter).
 - **Dienst-Vorlagen:** eingebaute ändern oder ausblenden, eigene anlegen (Art, Preis, Dauer, Ziel, Wirkung, Symbol).
+- **Sortiment (v0.12):** je Theme Warengruppen, feste Waren und „nie anbieten“, mit Probewurf · je Ortsgröße Anzahl der Waren, höchste Seltenheit und Höchstpreis · Auswahl der Kompendien.
 - **Händler-Vorlagen:** in der Händler-Konfiguration „Als Vorlage speichern“ und bei einem anderen Händler „Übernehmen“ – Theme, Banner, Sortiment, Ankauf, Nachschub, Dienste, Anfertigung und Öffnungszeiten auf einen Klick. Stimmung, Protokoll und Aufträge bleiben.
 - **Export / Import:** alles als JSON-Datei, zum Zusammenführen oder Ersetzen in einer anderen Welt. Bilddateien bitte mitkopieren.
 
@@ -104,7 +105,9 @@ Das Zimmer in der Taverne löst keine Rast aus – die Spieler starten ihre lang
 |---|---|
 | `listThemes()` | `[{ key, name, ground, accent, serviceNames }]` – sichtbare Themes inkl. eigener, ohne ausgeblendete |
 | `listMerchantTemplates()` | `[{ id, name, theme }]` |
-| `await createMerchant(actor, { theme, template = null, shopName = null, restock = true })` | gespeicherte Händlerdaten. Nur SL; wirft bei Fehlern. Mit `template` wird die Händler-Vorlage angewendet, sonst das Theme (Ankauf und Dienste wie beim Theme-Wechsel in der Konfiguration; unbekannt → Gemischtwaren). Mit `restock` und hinterlegten Tabellen wird einmal aufgefüllt. |
+| `listSettlements()` | `[{ key, name }]` – `village`, `town`, `city` (ab 0.12.0) |
+| `await createMerchant(actor, { theme, template = null, shopName = null, settlement = null, restock = true })` | gespeicherte Händlerdaten. Nur SL; wirft bei Fehlern. Mit `template` wird die Händler-Vorlage angewendet, sonst das Theme (Ankauf und Dienste wie beim Theme-Wechsel in der Konfiguration; unbekannt → Gemischtwaren). Mit `settlement` wird das Sortiment des Themes passend zur Ortsgröße ausgewürfelt. Mit `restock` und hinterlegten Tabellen wird einmal aufgefüllt. |
+| `await rollStock(actor, { settlement, mode = "replace" })` | `[[Name, Menge]]`. Sortiment eines Händlers neu würfeln (`"fill"` füllt auf). Nur SL (ab 0.12.0). |
 
 Außerdem: `openShop(actor)`, `openConfig(actor)`, `restock(actor)`, `openTradeMenu(actor)`, `openGiveItem(item, recipient)`, `openTemplates()`.
 
@@ -114,8 +117,10 @@ Inoffizielles Fan-Modul, nicht mit Wizards of the Coast verbunden. Es liefert ke
 ## Bekannte Grenzen
 - Bündel (z. B. 20 Pfeile) werden zum Bündelpreis angekauft. Angebrochene Bündel zahlen anteilig, landen aber nicht im Händlerlager.
 - Rückgängig betrifft nur die letzte Transaktion eines Händlers (bis zu 10 nacheinander).
+- Beim Auswürfeln kommen auch allgemeine Schriftrollen wie „Spell Scroll, Level 1“ ins Lager, die keinen bestimmten Zauber enthalten. Wer das nicht will, legt sie beim Theme unter „Nie anbieten“ ab.
 
 ## Änderungen
+- **0.12.0** – **Sortiment auswürfeln:** Ortsgröße Dorf, Stadt oder Großstadt wählen, und der Händler bekommt Waren aus den Kompendien passend zu seinem Theme – in der Großstadt mehr, teurer und auch Selteneres · je Theme Warengruppen, feste Waren und „nie anbieten“ in der Vorlagen-Verwaltung, dazu ein Probewurf · neuer Reiter „Sortiment“ für Ortsgrößen und Kompendien · Nachschub ohne Tabellen würfelt das Sortiment neu · API: `createMerchant(…, { settlement })`, `rollStock()`, `listSettlements()` · Feilschen, Menge beim Verkauf und Entfernen-Abfrage im Look des Ladens, Feilschen nennt den vollen Händlernamen.
 - **0.11.2** – Fehler behoben: Wurde ein gekauftes Item wieder verkauft und danach beides rückgängig gemacht, blieb ein Exemplar übrig (der Verkauf legte es beim Rückgängigmachen doppelt an) · Kit-Knöpfe ohne roten Foundry-Fokusrahmen.
 - **0.11.1** – Schließen- und Menü-Knopf oben rechts in den Fenstern wieder im Foundry-Standard (das Knopf-Styling des Landingpage-Looks gilt nur noch im Fensterinhalt).
 - **0.11.0** – Neues Feld **Ladenname**: steht im Laden groß als Titel, darunter klein der Name des Händlers · Modul-API für andere Module (`apiVersion: 1`): `listThemes()`, `listMerchantTemplates()`, `createMerchant(actor, { theme, template, shopName, restock })` – damit richtet z. B. der NSC-Generator Händler direkt ein.

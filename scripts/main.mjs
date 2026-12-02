@@ -7,7 +7,7 @@ import { MerchantConfig } from "./apps/config-app.mjs";
 import { canHandOver, openGiveItem, openTradeMenu, setTradeApp, userFor, isPlayerCharacter } from "./trade.mjs";
 import { TradeApp } from "./apps/trade-app.mjs";
 import { TemplatesApp } from "./apps/templates-app.mjs";
-import { API_VERSION, listThemes, listMerchantTemplates, createMerchant } from "./api.mjs";
+import { API_VERSION, listThemes, listMerchantTemplates, listSettlements, createMerchant, rollStock } from "./api.mjs";
 import { SETTING as TEMPLATES } from "./registry.mjs";
 
 /* ------------------------------------------------------------------ */
@@ -40,7 +40,7 @@ Hooks.once("init", () => {
     apiVersion: API_VERSION,
     openShop, openConfig, restock, openTradeMenu, openGiveItem,
     openTemplates: () => new TemplatesApp().render({ force: true }),
-    listThemes, listMerchantTemplates, createMerchant
+    listThemes, listMerchantTemplates, listSettlements, createMerchant, rollStock
   };
   game.settings.registerMenu(MODULE_ID, "templatesMenu", {
     name: "DQM.Settings.Templates.Name",

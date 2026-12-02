@@ -517,3 +517,29 @@
 /* v0.11.2 – Fokus der Kit-Knöpfe: kein roter Foundry-Rahmen, beim Tastatur-Fokus ein dezenter Goldrahmen */
 .impcraft-merchant :is(.dqm-tabs > button, .dqm-pay, .dqm-kit, .dqm-cfg-head .dqm-save):focus { box-shadow: none; outline: none; }
 .impcraft-merchant :is(.dqm-tabs > button, .dqm-pay, .dqm-kit, .dqm-cfg-head .dqm-save):focus-visible { outline: 1px solid var(--dqm-acc); outline-offset: 3px; }
+
+/* ---------- v0.12 – Sortiment auswürfeln, Dialoge im Laden-Look ---------- */
+.dqm-stockroll { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 4px; }
+.dqm-stockroll label, .dqm-form .dqm-stockroll label { display: flex; flex-direction: row; align-items: center; gap: 8px; margin: 0; }
+.dqm-stockroll select { width: auto; min-width: 150px; }
+.dqm-drop.small { padding: 8px; font-size: 12.5px; margin: 4px 0 6px; }
+.dqm-cfg h4.dqm-sub { margin: 10px 0 2px; font-size: 13px; color: var(--dqm-hi); border: 0; font-family: var(--dqm-font); }
+.dqm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.dqm-chip-item { display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px 2px 2px; border: 1px solid var(--dqm-line2); background: var(--dqm-field); font-size: 12.5px; color: var(--dqm-txt); }
+.dqm-chip-item img { width: 22px; height: 22px; border: 0; object-fit: cover; }
+.dqm-chip-item.missing { opacity: .6; }
+.dqm-chip-item button.icon { width: 20px; height: 20px; min-height: 0; line-height: 18px; padding: 0; font-size: 11px; }
+.dqm-settle { width: 100%; border-collapse: collapse; margin: 4px 0 10px; }
+.dqm-settle th, .dqm-settle td { padding: 4px 6px; border-bottom: 1px solid var(--dqm-line); text-align: left; font-weight: 500; }
+.dqm-settle thead th { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dqm-acc); }
+.dqm-settle input, .dqm-settle select { width: 100%; }
+.dqm-preview-list { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow-y: auto; }
+.dqm-preview-list li { display: flex; align-items: center; gap: 8px; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--dqm-line); }
+.dqm-preview-list img { width: 26px; height: 26px; border: 0; }
+.dqm-preview-list .dim { margin-left: auto; color: var(--dqm-muted); font-size: 12px; white-space: nowrap; }
+.application.dqm-dialog .window-content { background: var(--dqm-bg); color: var(--dqm-txt); padding: 12px 14px; }
+.application.dqm-dialog .dialog-content p { color: var(--dqm-txt); }
+.application.dqm-dialog .dialog-content p.hint { color: var(--dqm-muted); font-size: 12.5px; }
+.application.dqm-dialog .form-footer button { background: var(--dqm-field); border: 1px solid var(--dqm-line2); color: var(--dqm-hi); border-radius: 0; font-family: var(--dqm-font); }
+.application.dqm-dialog .form-footer button:hover:not(:disabled) { border-color: var(--dqm-acc); color: #fff; }
+.application.dqm-dialog .form-footer button.default, .application.dqm-dialog .form-footer button[autofocus] { border-color: var(--dqm-acc); }

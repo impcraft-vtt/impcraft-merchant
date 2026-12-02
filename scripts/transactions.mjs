@@ -1,6 +1,7 @@
 import { MODULE_ID, SOCKET, THEMES } from "./constants.mjs";
 import { pickLine } from "./registry.mjs";
 import { spellAvailability, spellEffectKind, spellPriceCp, removableConditions, conditionLabel, consumeSpell, refundSpell, restoreSpells, castHeal, endCondition, restoreCondition, postSpellCard } from "./spells.mjs";
+import { rollAssortment } from "./stock.mjs";
 import { craftSettings, isCraftable, uuidAllowed, craftQuote, craftedItemData } from "./craft.mjs";
 import {
   t, esc, getMerchant, setMerchant, isMerchant, themeOf, stockItem, loadItem, itemCategory, itemBaseCp,
@@ -585,9 +586,14 @@ export async function resetHaggle(mActor) {
   await setMerchant(mActor, merchant);
 }
 
-/** Nachschub aus den hinterlegten Zufallstabellen. */
+/** Nachschub aus den hinterlegten Zufallstabellen – ohne Tabellen, aber mit Ortsgröße: Sortiment des Themes würfeln. */
 export async function restock(mActor, { manual = false } = {}) {
   const merchant = getMerchant(mActor);
+  if (!merchant.tables?.length && merchant.settlement) {
+    const res = await rollAssortment(merchant, { mode: merchant.restock?.mode === "reroll" ? "replace" : "fill" });
+    const added = new Map(res?.added ?? []);
+    return finishRestock(mActor, merchant, added, manual);
+  }
   const drawn = [];
   for (const { uuid, formula } of merchant.tables ?? []) {
     const table = await fromUuid(uuid);
@@ -614,6 +620,10 @@ export async function restock(mActor, { manual = false } = {}) {
     else merchant.stock.push({ id: randomId(), uuid: doc.uuid, qty: 1, infinite: false, hidden: false });
     added.set(doc.name, (added.get(doc.name) ?? 0) + 1);
   }
+  return finishRestock(mActor, merchant, added, manual);
+}
+
+async function finishRestock(mActor, merchant, added, manual) {
   merchant.lastRestockDay = dayIndex();
   pushLog(merchant, `${t("Log.Restock")}: ${[...added].map(([n, c]) => `${n} +${c}`).join(", ") || "–"}`);
   await setMerchant(mActor, merchant);
@@ -645,7 +655,7 @@ export async function onNewDay() {
     merchant.lastDay = today;
     if (merchant.spellRestore !== false && actor.items.some(i => i.type === "spell")) await restoreSpells(actor);
     const every = merchant.restock?.auto === "weekly" ? 7 : merchant.restock?.auto === "daily" ? 1 : 0;
-    const due = every && merchant.tables?.length && (today - (merchant.lastRestockDay ?? lastDay)) >= every;
+    const due = every && (merchant.tables?.length || merchant.settlement) && (today - (merchant.lastRestockDay ?? lastDay)) >= every;
     await setMerchant(actor, merchant);
     if (due) await restock(actor);
   }

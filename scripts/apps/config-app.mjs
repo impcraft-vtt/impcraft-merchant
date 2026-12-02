@@ -6,6 +6,7 @@ import { t, esc, getMerchant, setMerchant, stockItem, fmtCp, itemBaseCp, randomI
 import { merchantSpells, conditionLabel, CONDITION_SPELLS, spellIdentifier } from "../spells.mjs";
 import { craftSettings, itemPacks, clearCraftCache } from "../craft.mjs";
 import { restock } from "../transactions.mjs";
+import { rollAssortment, SETTLEMENTS } from "../stock.mjs";
 
 const { ApplicationV2 } = foundry.applications.api;
 
@@ -45,6 +46,7 @@ export class MerchantConfig extends ApplicationV2 {
       removeStock: MerchantConfig.#onRemoveStock,
       removeTable: MerchantConfig.#onRemoveTable,
       restockNow: MerchantConfig.#onRestockNow,
+      rollStock: MerchantConfig.#onRollStock,
       addPreset: MerchantConfig.#onAddPreset,
       addCustom: MerchantConfig.#onAddCustom,
       removeService: MerchantConfig.#onRemoveService,
@@ -191,7 +193,14 @@ export class MerchantConfig extends ApplicationV2 {
         <label class="dqm-check" data-tooltip="${esc(t("Config.LockedTip"))}"><input type="checkbox" data-path="stock.${i}.locked" ${e.locked ? "checked" : ""}> <i class="fa-solid fa-lock"></i></label>
         <button type="button" class="icon" data-action="removeStock" data-index="${i}"><i class="fa-solid fa-trash"></i></button>
       </div>`).join("");
-    return `<div class="dqm-drop" data-drop="stock"><i class="fa-solid fa-box-open"></i> ${esc(t("Config.DropStock"))}</div>
+    const st = this.data.settlement ?? "";
+    const opts = ["", ...SETTLEMENTS].map(k => `<option value="${k}" ${st === k ? "selected" : ""}>${esc(t(k ? `Settlement.${k}` : "Settlement.none"))}</option>`).join("");
+    return `<div class="dqm-stockroll">
+        <label>${esc(t("Config.Settlement"))} <select data-path="settlement" data-rerender="1">${opts}</select></label>
+        <button type="button" data-action="rollStock" ${st ? "" : "disabled"}><i class="fa-solid fa-dice"></i> ${esc(t("Config.RollStock"))}</button>
+      </div>
+      <p class="dqm-hint">${esc(t("Config.RollStockHint", { theme: resolveTheme(this.data.theme ?? "general").name }))}</p>
+      <div class="dqm-drop" data-drop="stock"><i class="fa-solid fa-box-open"></i> ${esc(t("Config.DropStock"))}</div>
       <div class="dqm-list">${rows || `<p class="dqm-empty">${esc(t("Config.NoStock"))}</p>`}</div>`;
   }
 
@@ -228,7 +237,7 @@ export class MerchantConfig extends ApplicationV2 {
           ${["daily", "weekly", "manual"].map(k => `<option value="${k}" ${d.restock.auto === k ? "selected" : ""}>${esc(t(`Config.Auto.${k}`))}</option>`).join("")}</select></label>
       </div>
       <p class="dqm-hint">${esc(t("Config.RestockHint"))}</p>
-      <div class="dqm-row-btns"><button type="button" data-action="restockNow" ${d.tables.length ? "" : "disabled"}><i class="fa-solid fa-dice"></i> ${esc(t("Config.RestockNow"))}</button></div>`;
+      <div class="dqm-row-btns"><button type="button" data-action="restockNow" ${d.tables.length || d.settlement ? "" : "disabled"}><i class="fa-solid fa-dice"></i> ${esc(t("Config.RestockNow"))}</button></div>`;
   }
 
   #servicesTab() {
@@ -425,6 +434,16 @@ export class MerchantConfig extends ApplicationV2 {
   static #onAddCustom() {
     this.data.services.push({ id: randomId(), kind: "instant", name: t("Config.NewService"), description: "", price: 5, days: 1, target: null, effect: null, icon: "fa-solid fa-handshake" });
     this.render();
+  }
+
+  static async #onRollStock(ev, target) {
+    target.disabled = true;
+    try {
+      const res = await rollAssortment(this.data, { mode: "replace" });
+      if (!res) return;
+      if (!res.picked.length) ui.notifications.warn(t("Config.RollStockEmpty"));
+      else ui.notifications.info(t("Config.RollStockDone", { n: res.picked.length }));
+    } finally { this.render(); }
   }
 
   static async #onRestockNow() {

@@ -20,6 +20,16 @@ Jeder NSC-Akteur kann ein Händler werden. Öffne den Akteur und klicke oben in 
 
 ![Reiter Sortiment](images/config-stock.webp)
 
+### Sortiment auswürfeln
+
+Oben **Ortsgröße** wählen – Dorf, Stadt oder Großstadt – und **Sortiment auswürfeln** klicken. Der Händler bekommt Waren aus den Kompendien, passend zu seinem Theme: der Alchemist Tränke, Gifte und Kräuterzeug, der Schmied Waffen und Rüstungen. In der Großstadt gibt es mehr verschiedene Waren, teurere und auch seltenere magische. Billiges gibt es reichlich, Magisches meist nur einmal.
+
+Das gewürfelte Lager ersetzt das bisherige, unbegrenzte und gesperrte Waren bleiben. Übernommen wird es erst mit **Speichern** – vorher kannst du so oft würfeln, wie du willst, und einzelne Waren löschen oder Mengen ändern.
+
+Welche Waren ein Theme führt und was in Dorf, Stadt und Großstadt erlaubt ist, legst du in der [Vorlagen-Verwaltung](08-vorlagen.md#sortiment-eines-themes) fest. Mit Ortsgröße und ohne Zufallstabellen würfelt auch der automatische [Nachschub](#nachschub) das Sortiment neu.
+
+### Waren von Hand
+
 Items aus einem Kompendium oder aus der Item-Liste in die Ablage ziehen – auch ganze Ordner auf einmal. Pro Ware:
 
 - **Menge**
@@ -39,9 +49,9 @@ Pro Warengruppe einstellen, ob und zu wie viel Prozent des Listenpreises der Hä
 
 ![Reiter Nachschub](images/config-restock.webp)
 
-Zufallstabellen hineinziehen, deren Ergebnisse auf Items verweisen. Pro Tabelle die Zahl der Ziehungen, zum Beispiel `1d4`.
+Zufallstabellen hineinziehen, deren Ergebnisse auf Items verweisen. Pro Tabelle die Zahl der Ziehungen, zum Beispiel `1d4`. Ohne Tabellen, aber mit gesetzter **Ortsgröße** (Reiter Sortiment) würfelt der Nachschub das Sortiment des Themes.
 
-- **Auffüllen:** Gezogene Waren kommen zum Bestand hinzu.
+- **Auffüllen:** Gezogene Waren kommen zum Bestand hinzu. Beim Sortiment des Themes werden vorhandene Waren bis zur gewürfelten Menge aufgefüllt.
 - **Neu würfeln:** Der Bestand wird ersetzt. Unbegrenzte und gesperrte Waren bleiben.
 - **Automatisch:** jeden Tag, jede Woche oder nur per Knopf. Der automatische Nachschub läuft beim Tageswechsel der Weltzeit.
 - **Speichern & Nachschub jetzt würfeln** zieht sofort.
