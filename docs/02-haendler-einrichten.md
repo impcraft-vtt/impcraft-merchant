@@ -26,7 +26,15 @@ Oben **Ortsgröße** wählen – Dorf, Stadt oder Großstadt – und **Sortiment
 
 Das gewürfelte Lager ersetzt das bisherige, unbegrenzte und gesperrte Waren bleiben. Übernommen wird es erst mit **Speichern** – vorher kannst du so oft würfeln, wie du willst, und einzelne Waren löschen oder Mengen ändern.
 
+Ist **Impcraft · Waren** aktiv, kommen die Waren des passenden Händlertyps dazu – bei der Taverne Speisen und Getränke, beim Kräuterhändler Tees und Salben. Dann gibt es zusätzlich die Zeile **Qualität** (ärmlich bis aristokratisch): leer lassen heißt „nach Ortsgröße“, sonst legst du den Laden selbst fest, etwa „ärmlich bis bescheiden“ für die Hafenkaschemme oder „wohlhabend bis aristokratisch“ für die Adelstafel. Die Qualität gilt nur für diese Waren; bei dnd5e-Waren zählen Preis und Seltenheit.
+
 Welche Waren ein Theme führt und was in Dorf, Stadt und Großstadt erlaubt ist, legst du in der [Vorlagen-Verwaltung](08-vorlagen.md#sortiment-eines-themes) fest. Mit Ortsgröße und ohne Zufallstabellen würfelt auch der automatische [Nachschub](#nachschub) das Sortiment neu.
+
+### Auswahlliste „Impcraft · Waren“
+
+![Auswahlliste](images/config-goods.webp)
+
+Mit Impcraft · Waren gibt es unter der Qualität die aufklappbare Liste **Aus „Impcraft · Waren“ auswählen**. Händlertyp, Ordner und Qualität filtern die Waren, **+** legt eine Ware ins Lager (bei vorhandener Ware +1, die Zahl davor zeigt den Bestand). Preis, Gewicht, Beschreibung und Wirkungen kommen fertig aus dem Item. Auftragsarbeiten der Schmiede sind markiert – sie werden nicht vom Lager verkauft, sondern [angefertigt](05-dienste.md#anfertigung).
 
 ### Waren von Hand
 

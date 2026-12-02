@@ -21,6 +21,13 @@
         "Name": "Templates",
         "Label": "Manage templates",
         "Hint": "Edit, export and import themes (banner, colors, buying), lines and tables, service templates and merchant templates."
+      },
+      "GoodsLanguage": {
+        "Name": "Language of Impcraft goods",
+        "Hint": "Which “Impcraft · Goods” compendium the merchant rolls from and fills the selection list with. Automatic = world language.",
+        "auto": "Automatic",
+        "de": "German",
+        "en": "English"
       }
     },
     "UI": {
@@ -400,11 +407,15 @@
       "RollStock": "Roll stock",
       "RollStockHint": "Rolls wares from the compendiums to fit the theme “{theme}” and the settlement size – a city has more and pricier goods than a village. Replaces the stock except unlimited and locked wares. Click “Save” to keep it. Which wares a theme carries is set in the template manager.",
       "RollStockEmpty": "No matching wares found – check the theme's ware groups and the compendiums.",
-      "RollStockDone": "{n} wares rolled. Click “Save” to keep them."
+      "RollStockDone": "{n} wares rolled. Click “Save” to keep them.",
+      "Quality": "Quality",
+      "QualityTo": "to",
+      "QualityAuto": "{q} (by settlement)",
+      "QualityAny": "– any –"
     },
     "Theme": {
       "smith": {
-        "Name": "Smith / Weaponsmith",
+        "Name": "Smith",
         "Greet": {
           "friendly": "“Come in, the forge is hot. What'll it be?”|“Good blade, bad blade – I only sell good ones.”",
           "irritated": "“Hm. Buy something or let me work.”",
@@ -510,6 +521,33 @@
           "angry": "“For you, only yesterday's fish.”"
         },
         "Purchase": "{owner} wraps everything in tarred cloth: “Stays dry, even in a storm.”|{owner} tosses you the bundle with a rough laugh."
+      },
+      "tailor": {
+        "Name": "Tailor",
+        "Greet": {
+          "friendly": "“Come in, come in! Cloth from three lands and seams that hold.”|“Stand still, I'll take your measure. What shall it be?”",
+          "irritated": "“Mind the needles! And don't touch the silk with dirty fingers.”",
+          "angry": "“For you I only sew paid in advance. Twice.”"
+        },
+        "Purchase": "{owner} folds everything with care, wraps it in tissue paper and ties a ribbon around it.|{owner} plucks a last loose thread: “Fits like a glove.”"
+      },
+      "herbalist": {
+        "Name": "Herbalist",
+        "Greet": {
+          "friendly": "“Smell that – cut fresh this morning. What should it help against?”|“There's an herb for every ailment. Tell me where it hurts.”",
+          "irritated": "“Quiet, the tincture needs to steep in peace.”",
+          "angry": "“All I have for you today is nettles.”"
+        },
+        "Purchase": "{owner} ties the herbs with raffia: “Keep them dry and dark.”|{owner} fills everything into linen pouches and writes the contents on them in charcoal."
+      },
+      "armory": {
+        "Name": "Weapons and Armor",
+        "Greet": {
+          "friendly": "“Welcome to the armory. Blades to the left, plate to the right.”|“Feel how it sits in your hand – just don't swing it.”",
+          "irritated": "“Touch only if you mean to buy.”",
+          "angry": "“You want to haggle? Pay for the scratch on that shield first.”"
+        },
+        "Purchase": "{owner} oils the blade one last time and slides it into the scabbard.|{owner} pulls the straps tight: “May it never fail you.”"
       }
     },
     "Give": {
@@ -655,7 +693,9 @@
       "CfgHelpers": "Helpers in the workshop",
       "CfgTypes": "What is made?",
       "CfgPacks": "From which compendiums?",
-      "CfgHint": "Only nonmagical weapons and armor with a price. Work time = price in gp ÷ 10 days, divided by (1 + helpers)."
+      "CfgHint": "Only nonmagical weapons and armor with a price. Work time = price in gp ÷ 10 days, divided by (1 + helpers).",
+      "Commission": "Commissions",
+      "CfgCommission": "With “Impcraft · Goods” this merchant always offers the commissions of its merchant type (14 masterworks at the smith). The compendiums above are added on top."
     },
     "Migrate": {
       "Done": "Impcraft · Merchant: data from an older version taken over ({actors} merchants, {settings} settings, {items} items, {tokens} tokens).",
@@ -782,7 +822,9 @@
       "SettleRarity": "Highest rarity",
       "SettlePrice": "Max. price (gp)",
       "PacksTitle": "Compendiums",
-      "PacksHint": "Stock is rolled from these compendiums. Nothing checked = all item compendiums. If a ware exists more than once, the newer version wins over the old SRD."
+      "PacksHint": "Stock is rolled from these compendiums. Nothing checked = all item compendiums. If a ware exists more than once, the newer version wins over the old SRD.",
+      "SettleQmin": "Quality from",
+      "SettleQmax": "Quality to"
     },
     "Settlement": {
       "none": "– none –",
@@ -813,6 +855,39 @@
       "tradeGood": "Trade goods",
       "wand": "Wands & rods",
       "wondrous": "Wondrous items & rings"
+    },
+    "Quality": {
+      "poor": "poor",
+      "modest": "modest",
+      "comfortable": "comfortable",
+      "wealthy": "wealthy",
+      "aristocratic": "aristocratic"
+    },
+    "Goods": {
+      "Type": {
+        "label": "Merchant type",
+        "tavern": "Tavern",
+        "tailor": "Tailor",
+        "herbalist": "Herbalist",
+        "bowyer": "Bowyer",
+        "alchemist": "Alchemist",
+        "armory": "Weapons and Armor",
+        "bookseller": "Bookseller",
+        "magic": "Magic shop",
+        "smithy": "Smithy",
+        "general": "General store"
+      },
+      "TypeNone": "– none –",
+      "AllCategories": "All folders",
+      "AllQualities": "All qualities",
+      "PickTitle": "Choose from “Impcraft · Goods”",
+      "None": "No goods for this filter.",
+      "Add": "Add to stock (+1)",
+      "Commission": "Commission",
+      "CommissionTip": "Not sold from stock – ordered at the smith under “Commission work”.",
+      "ThemeTitle": "Impcraft · Goods",
+      "ThemeHint": "The merchant rolls from these folders. Quality follows the settlement size or the merchant's setting.",
+      "DndTitle": "Ware groups from the dnd5e compendiums"
     }
   }
 }

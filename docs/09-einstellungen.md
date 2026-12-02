@@ -11,6 +11,7 @@
 | **Preise für Zauberdienste** | Preis in GM je Zaubergrad, beginnend mit Zaubertricks (Grad 0), durch Kommas getrennt. Die Standardwerte sind Vorschläge. |
 | **Reichweite für Geben & Tauschen** | wie nah die Tokens beider Charaktere stehen müssen (Felder). 0 = egal, auch ohne Token auf der Szene. |
 | **Geben & Tauschen im Kampf erlauben** | aus: während eines Kampfes, an dem einer der beiden beteiligt ist, gesperrt |
+| **Sprache der Impcraft-Waren** | aus welchem Kompendium von „Impcraft · Waren“ gewürfelt und die Auswahlliste gefüllt wird: Automatisch (Sprache der Welt), Deutsch oder Englisch. Wirkt nur, wenn Impcraft · Waren aktiv ist. |
 
 ## SL-Reiter im Laden
 

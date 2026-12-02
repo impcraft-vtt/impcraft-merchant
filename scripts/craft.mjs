@@ -3,8 +3,10 @@
  * Regeln 2024: Arbeitszeit = Kaufpreis in gp ÷ 10 Tage (aufgerundet); mehrere Arbeiter teilen die Zeit.
  * Material = halber Kaufpreis → wird als Anzahlung bei der Bestellung fällig, der Rest beim Abholen.
  */
-import { MODULE_ID } from "./constants.mjs";
+import { MODULE_ID, GOODS_ID } from "./constants.mjs";
 import { unitPriceCp, priceFactor, itemBaseCp } from "./data.mjs";
+import { resolveTheme } from "./registry.mjs";
+import { goodsCommissions, goodsActive } from "./stock.mjs";
 
 const ARMOR_TYPES = ["light", "medium", "heavy", "shield"];
 const indexCache = new Map();
@@ -13,8 +15,18 @@ export function craftSettings(merchant) {
   return { enabled: false, packs: [], types: ["weapon", "armor"], helpers: 0, ...(merchant.craft ?? {}) };
 }
 
+/** Auftragsarbeit aus Impcraft · Waren (flags.impcraft-goods.commission)? */
+export const isCommission = entry => !!(entry?.flags?.[GOODS_ID]?.commission ?? entry?.getFlag?.(GOODS_ID, "commission"));
+
+/** Händlertyp aus Impcraft · Waren, dessen Auftragsarbeiten dieser Händler anfertigt (z. B. smithy beim Schmied). */
+export function commissionType(merchant) {
+  if (!goodsActive()) return null;
+  return resolveTheme(merchant.theme ?? "general")?.stock?.goods?.type ?? null;
+}
+
 /** Darf dieses (Index-)Item angefertigt werden? */
 export function isCraftable(entry, types) {
+  if (isCommission(entry)) return true;   // Auftragsarbeiten (auch Werkzeug) laufen immer als Anfertigung
   const sys = entry.system ?? {};
   const props = sys.properties instanceof Set ? [...sys.properties] : (sys.properties ?? []);
   if (props.includes("mgc")) return false;
@@ -51,6 +63,9 @@ export async function craftableList(merchant) {
       out.set(e.name, { uuid: e.uuid ?? `Compendium.${packId}.Item.${e._id}`, name: e.name, img: e.img, type: e.type });
     }
   }
+  // Auftragsarbeiten aus Impcraft · Waren (Schmied) kommen immer dazu, als eigene Gruppe
+  const ctype = commissionType(merchant);
+  if (ctype) for (const c of await goodsCommissions(ctype)) out.set(c.name, { uuid: c.uuid, name: c.name, img: c.img, type: "commission" });
   return [...out.values()].sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
 }
 
@@ -80,6 +95,8 @@ export function craftQuote(item, merchant, actorId, { silver = false } = {}) {
 
 /** Prüft, ob die UUID aus einem freigegebenen Kompendium stammt. */
 export function uuidAllowed(uuid, merchant) {
+  const ctype = commissionType(merchant);
+  if (ctype && String(uuid).startsWith(`Compendium.${GOODS_ID}.${ctype}-`)) return true;
   return craftSettings(merchant).packs.some(p => String(uuid).startsWith(`Compendium.${p}.`));
 }
 

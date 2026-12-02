@@ -5,7 +5,7 @@
  * Die Auswahl selbst (pickAssortment, mergeAssortment) ist rein und ohne Foundry testbar.
  * Kandidaten sind schlanke Objekte: { uuid, name, img, group, price (gp), rarity }.
  */
-import { MODULE_ID } from "./constants.mjs";
+import { MODULE_ID, GOODS_ID, GOODS_TYPES, QUALITIES } from "./constants.mjs";
 import { resolveTheme, getStore } from "./registry.mjs";
 import { loadItem, randomId } from "./data.mjs";
 
@@ -18,10 +18,22 @@ export const SETTLEMENTS = ["village", "town", "city"];
 
 /** Startwerte je Ortsgröße: Anzahl verschiedener Waren, höchste Seltenheit, teuerste Ware in gp. */
 export const DEFAULT_SETTLEMENTS = {
-  village: { min: 4, max: 7, rarity: "common", price: 50 },
-  town: { min: 7, max: 11, rarity: "uncommon", price: 500 },
-  city: { min: 10, max: 16, rarity: "rare", price: 5000 }
+  village: { min: 4, max: 7, rarity: "common", price: 50, qmin: "poor", qmax: "modest" },
+  town: { min: 7, max: 11, rarity: "uncommon", price: 500, qmin: "poor", qmax: "comfortable" },
+  city: { min: 10, max: 16, rarity: "rare", price: 5000, qmin: "modest", qmax: "aristocratic" }
 };
+
+/** Rang einer Qualitätsstufe von Impcraft · Waren (poor = 0 … aristocratic = 4), unbekannt = -1. */
+export const qualityRank = q => QUALITIES.indexOf(q);
+
+/** Qualitätsspanne: am Händler gesetzt, sonst aus der Ortsgröße; vertauschte Grenzen werden sortiert. */
+export function qualityRange(merchantQuality, profile) {
+  const pick = (v, d) => (qualityRank(v) >= 0 ? v : (qualityRank(d) >= 0 ? d : null));
+  let min = pick(merchantQuality?.min, profile?.qmin) ?? QUALITIES[0];
+  let max = pick(merchantQuality?.max, profile?.qmax) ?? QUALITIES.at(-1);
+  if (qualityRank(min) > qualityRank(max)) [min, max] = [max, min];
+  return { min, max };
+}
 
 export const RARITIES = ["common", "uncommon", "rare", "veryRare", "legendary", "artifact"];
 const RANK = { "": 0, common: 1, uncommon: 2, rare: 3, veryRare: 4, legendary: 5, artifact: 6 };
@@ -91,12 +103,15 @@ export function settlementProfile(key, overrides = {}) {
   const o = overrides?.[key] ?? {};
   const num = (v, d, lo = 0) => (Number.isFinite(Number(v)) && v !== "" && v !== null ? Math.max(lo, Number(v)) : d);
   const min = num(o.min, base.min, 1);
+  const q = (v, d) => (qualityRank(v) >= 0 ? v : d);
   return {
     key,
     min,
     max: Math.max(min, num(o.max, base.max, 1)),
     rarity: RANK[o.rarity] !== undefined && o.rarity ? o.rarity : base.rarity,
-    price: num(o.price, base.price, 0)
+    price: num(o.price, base.price, 0),
+    qmin: q(o.qmin, base.qmin),
+    qmax: q(o.qmax, base.qmax)
   };
 }
 
@@ -136,10 +151,13 @@ export function rollQty(c, rng = Math.random) {
  * Die übrigen Plätze werden reihum aus den Warengruppen gezogen, damit kleine Gruppen nicht untergehen;
  * Seltenes wird seltener gezogen.
  */
-export function pickAssortment(cands, { groups = [], include = [], exclude = [] } = {}, profile, rng = Math.random) {
+export function pickAssortment(cands, { groups = [], include = [], exclude = [], quality = null } = {}, profile, rng = Math.random) {
   const ex = new Set(exclude);
-  const ok = c => c && c.price > 0 && c.price <= profile.price && rarityRank(c.rarity) <= rarityRank(profile.rarity)
-    && !ex.has(c.uuid) && !ex.has(`name:${nameKey(c.name)}`);
+  const qLo = quality ? qualityRank(quality.min) : -1;
+  const qHi = quality ? qualityRank(quality.max) : 99;
+  const qOk = c => !c.quality || qualityRank(c.quality) < 0 || (qualityRank(c.quality) >= qLo && qualityRank(c.quality) <= qHi);
+  const ok = c => c && !c.commission && c.price > 0 && c.price <= profile.price && rarityRank(c.rarity) <= rarityRank(profile.rarity)
+    && qOk(c) && !ex.has(c.uuid) && !ex.has(`name:${nameKey(c.name)}`);
   const inc = new Set(include);
   const out = [];
   const names = new Set();
@@ -211,7 +229,8 @@ const PHYSICAL = ["weapon", "equipment", "consumable", "tool", "loot", "containe
 export function stockPackChoices() {
   // mindestens die Hälfte Waren – sonst sind es Klassen-, Zauber- oder Monster-Kompendien mit einzelnen Items
   const isWares = p => { const v = [...(p.index?.values?.() ?? [])]; return v.length > 0 && v.filter(e => PHYSICAL.includes(e.type)).length * 2 >= v.length; };
-  return game.packs.filter(p => p.documentName === "Item" && isWares(p))
+  // Impcraft · Waren nie über die allgemeinen Warengruppen – nur über den Händlertyp des Themes (sonst DE und EN doppelt)
+  return game.packs.filter(p => p.documentName === "Item" && !p.collection.startsWith(`${GOODS_ID}.`) && isWares(p))
     .map(p => ({ id: p.collection, label: `${p.metadata.label} (${p.metadata.packageName ?? p.metadata.package ?? ""})` }))
     .sort((a, b) => a.label.localeCompare(b.label));
 }
@@ -235,7 +254,71 @@ export async function stockCandidates(packIds) {
   return [...out.values()];
 }
 
-export function clearStockCache() { indexCache.clear(); }
+export function clearStockCache() { indexCache.clear(); goodsCache.clear(); }
+
+/* ------------------------------------------------------------------ */
+/*  Impcraft · Waren (optional)                                         */
+/* ------------------------------------------------------------------ */
+
+export const goodsActive = () => !!game.modules?.get?.(GOODS_ID)?.active;
+
+/** Sprache der Waren: Einstellung de/en, bei „auto“ die Sprache der Welt. */
+export function goodsLang() {
+  const set = game.settings.get(MODULE_ID, "goodsLanguage");
+  if (set === "de" || set === "en") return set;
+  return game.i18n.lang === "de" ? "de" : "en";
+}
+
+export function goodsPack(type, lang = goodsLang()) {
+  if (!goodsActive() || !GOODS_TYPES.includes(type)) return null;
+  return game.packs.get(`${GOODS_ID}.${type}-${lang}`) ?? null;
+}
+
+const goodsCache = new Map();
+const GOODS_FIELDS = [...INDEX_FIELDS, "folder", `flags.${GOODS_ID}`];
+
+/**
+ * Waren eines Händlertyps als Kandidaten: Gruppe „goods:<Ordner>“, Qualität, Auftragsarbeit.
+ * Ordnernamen kommen aus dem Kompendium (in der Sprache des Packs).
+ */
+export async function goodsCandidates(type, lang = goodsLang()) {
+  const pack = goodsPack(type, lang);
+  if (!pack) return [];
+  let list = goodsCache.get(pack.collection);
+  if (!list) {
+    let idx;
+    try { idx = await pack.getIndex({ fields: GOODS_FIELDS }); } catch (err) { console.warn(`${MODULE_ID} | Index fehlt: ${pack.collection}`, err); return []; }
+    list = [...idx].map(e => {
+      const f = e.flags?.[GOODS_ID] ?? {};
+      return { ...toCandidate(e, e.uuid ?? `Compendium.${pack.collection}.Item.${e._id}`), group: `goods:${f.category ?? "misc"}`,
+        category: f.category ?? "misc", quality: f.quality ?? "", commission: !!f.commission, key: f.key ?? null };
+    });
+    goodsCache.set(pack.collection, list);
+  }
+  return list;
+}
+
+/** Ordner eines Händlertyps: [{ key, name }] in der Reihenfolge des Kompendiums. */
+export async function goodsCategories(type, lang = goodsLang()) {
+  const pack = goodsPack(type, lang);
+  if (!pack) return [];
+  const cands = await goodsCandidates(type, lang);
+  const folderOf = new Map();
+  for (const e of pack.index.values()) folderOf.set(e._id, e.folder);
+  const out = new Map();
+  for (const c of cands) {
+    if (out.has(c.category)) continue;
+    const id = String(c.uuid).split(".").pop();
+    const folder = pack.folders?.get?.(folderOf.get(id));
+    out.set(c.category, { key: c.category, name: folder?.name ?? c.category, sort: folder?.sort ?? 0 });
+  }
+  return [...out.values()].sort((a, b) => a.sort - b.sort).map(({ key, name }) => ({ key, name }));
+}
+
+/** Auftragsarbeiten (commission) eines Händlertyps, z. B. die Schmiedewaren. */
+export async function goodsCommissions(type, lang = goodsLang()) {
+  return (await goodsCandidates(type, lang)).filter(c => c.commission);
+}
 
 /**
  * Sortiment eines Händlers würfeln (ändert merchant.stock, speichert nicht).
@@ -255,7 +338,19 @@ export async function rollAssortment(merchant, { settlement = merchant.settlemen
   // ausgeschlossene Waren auch dann, wenn dieselbe Ware aus einem anderen Kompendium kommt
   const exclude = [...rules.exclude];
   for (const uuid of rules.exclude) { const doc = await loadItem(uuid); if (doc) exclude.push(`name:${nameKey(doc.name)}`); }
-  const picked = pickAssortment(cands, { ...rules, exclude }, profile);
+  // Impcraft · Waren: Ordner des Händlertyps als eigene Warengruppen, nur in einer Sprache
+  const groups = [...rules.groups];
+  if (rules.goods?.type) {
+    const goods = await goodsCandidates(rules.goods.type);
+    const allowed = rules.goods.categories ? new Set(rules.goods.categories) : null;
+    for (const c of goods) {
+      if (allowed && !allowed.has(c.category)) continue;
+      cands.push(c);
+      if (!groups.includes(c.group)) groups.push(c.group);
+    }
+  }
+  const quality = qualityRange(merchant.quality, profile);
+  const picked = pickAssortment(cands, { ...rules, groups, exclude, quality }, profile);
   const { stock, added } = mergeAssortment(merchant.stock ?? [], picked, { mode, makeId: randomId });
   merchant.stock = stock;
   merchant.settlement = settlement;

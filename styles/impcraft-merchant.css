@@ -543,3 +543,23 @@
 .application.dqm-dialog .form-footer button { background: var(--dqm-field); border: 1px solid var(--dqm-line2); color: var(--dqm-hi); border-radius: 0; font-family: var(--dqm-font); }
 .application.dqm-dialog .form-footer button:hover:not(:disabled) { border-color: var(--dqm-acc); color: #fff; }
 .application.dqm-dialog .form-footer button.default, .application.dqm-dialog .form-footer button[autofocus] { border-color: var(--dqm-acc); }
+
+/* ---------- v0.13 – Impcraft · Waren: Auswahlliste ---------- */
+.dqm-goodspick { margin: 8px 0 10px; border: 1px solid var(--dqm-line2); background: var(--dqm-field); }
+.dqm-goodspick > summary { cursor: pointer; padding: 7px 10px; color: var(--dqm-hi); font-family: var(--dqm-font); list-style: none; }
+.dqm-goodspick > summary::-webkit-details-marker { display: none; }
+.dqm-goodspick > summary .chev { float: right; font-size: 11px; color: var(--dqm-acc); margin-top: 4px; }
+.dqm-goods-filter { display: flex; gap: 8px; padding: 0 10px 8px; flex-wrap: wrap; }
+.dqm-goods-filter select { flex: 1; min-width: 140px; }
+.dqm-goods-list { max-height: 320px; overflow-y: auto; border-top: 1px solid var(--dqm-line); }
+.dqm-goods-row { display: grid; grid-template-columns: 28px 1fr auto 70px 44px; align-items: center; gap: 8px; padding: 3px 10px; border-bottom: 1px solid var(--dqm-line); }
+.dqm-goods-row img { width: 26px; height: 26px; border: 0; object-fit: cover; }
+.dqm-goods-row .n { color: var(--dqm-txt); }
+.dqm-goods-row .n small { display: block; color: var(--dqm-muted); font-size: 11px; }
+.dqm-goods-row .q { font-size: 11px; padding: 1px 6px; border: 1px solid var(--dqm-line2); color: var(--dqm-muted); white-space: nowrap; }
+.dqm-goods-row .q-wealthy, .dqm-goods-row .q-aristocratic { color: var(--dqm-acc); border-color: var(--dqm-acc); }
+.dqm-goods-row .p { text-align: right; color: var(--dqm-acc); font-size: 12px; white-space: nowrap; }
+.dqm-goods-row button.icon { width: auto; min-width: 32px; padding: 0 6px; }
+.dqm-goods-row button.icon small { color: var(--dqm-muted); }
+.dqm-goods-row .tag { font-size: 10.5px; color: var(--dqm-muted); text-align: center; line-height: 1.1; }
+.dqm-goods-row.commission .n { opacity: .75; }

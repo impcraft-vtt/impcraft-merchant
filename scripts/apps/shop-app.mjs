@@ -7,7 +7,7 @@ import {
 } from "../data.mjs";
 import { request, sellOffer, sellTotalCp, serviceTargets, undoLast, resetHaggle, restock, showToAll } from "../transactions.mjs";
 import { merchantSpells, spellPriceCp, removableConditions, conditionLabel } from "../spells.mjs";
-import { craftSettings, craftableList, craftQuote } from "../craft.mjs";
+import { craftSettings, craftableList, craftQuote, commissionType } from "../craft.mjs";
 import { pickLine, pickSign, MOOD_SLOT, signList } from "../registry.mjs";
 
 const { ApplicationV2 } = foundry.applications.api;
@@ -190,8 +190,8 @@ export class ShopApp extends ApplicationV2 {
     // Anfertigung
     let craft = null;
     const cfg = craftSettings(merchant);
-    if (cfg.enabled && cfg.packs.length) {
-      const list = await craftableList(merchant);
+    const list = cfg.enabled && (cfg.packs.length || commissionType(merchant)) ? await craftableList(merchant) : [];
+    if (list.length) {
       const sel = this.craftSel ?? {};
       const uuid = list.some(x => x.uuid === sel.uuid) ? sel.uuid : null;
       const item = uuid ? await loadItem(uuid) : null;
@@ -485,7 +485,7 @@ export class ShopApp extends ApplicationV2 {
     return `<div class="dqm-tsec"><div class="dqm-thead svc"><span class="dqm-h1">${esc(t("Craft.Name"))}</span><span></span><span></span><span></span></div>
       <div class="dqm-craft">
         <div class="dqm-craft-row">
-          <select class="dqm-craft-item"><option value="">${esc(t("Craft.Choose"))}</option>${group("weapon", t("Category.weapon"))}${group("equipment", t("Category.armor"))}</select>
+          <select class="dqm-craft-item"><option value="">${esc(t("Craft.Choose"))}</option>${group("commission", t("Craft.Commission"))}${group("weapon", t("Category.weapon"))}${group("equipment", t("Category.armor"))}</select>
           <input type="text" class="dqm-craft-name" maxlength="80" placeholder="${esc(t("Craft.NamePh"))}" value="${esc(c.name)}">
           ${isWeapon ? `<label class="dqm-check"><input type="checkbox" class="dqm-craft-silver" ${c.silver ? "checked" : ""}> ${esc(t("Craft.Silver"))}</label>` : ""}
         </div>

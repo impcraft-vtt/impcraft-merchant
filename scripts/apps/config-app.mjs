@@ -1,12 +1,12 @@
-import { MODULE_ID, FLAG, CATEGORIES } from "../constants.mjs";
+import { MODULE_ID, FLAG, CATEGORIES, QUALITIES, GOODS_TYPES, GOODS_COMMISSION_TYPES } from "../constants.mjs";
 import { applyPalette } from "../palette.mjs";
 import { listThemes, resolveTheme, listServices, serviceFromPreset, listMerchantTemplates, applyMerchantTemplate,
   merchantTemplateFrom, getStore, saveStore } from "../registry.mjs";
 import { t, esc, getMerchant, setMerchant, stockItem, fmtCp, itemBaseCp, randomId, spellPrices } from "../data.mjs";
 import { merchantSpells, conditionLabel, CONDITION_SPELLS, spellIdentifier } from "../spells.mjs";
-import { craftSettings, itemPacks, clearCraftCache } from "../craft.mjs";
+import { craftSettings, itemPacks, clearCraftCache, commissionType } from "../craft.mjs";
 import { restock } from "../transactions.mjs";
-import { rollAssortment, SETTLEMENTS } from "../stock.mjs";
+import { rollAssortment, SETTLEMENTS, goodsActive, goodsCandidates, goodsCategories, settlementProfile, qualityRange } from "../stock.mjs";
 
 const { ApplicationV2 } = foundry.applications.api;
 
@@ -47,6 +47,7 @@ export class MerchantConfig extends ApplicationV2 {
       removeTable: MerchantConfig.#onRemoveTable,
       restockNow: MerchantConfig.#onRestockNow,
       rollStock: MerchantConfig.#onRollStock,
+      addGoods: MerchantConfig.#onAddGoods,
       addPreset: MerchantConfig.#onAddPreset,
       addCustom: MerchantConfig.#onAddCustom,
       removeService: MerchantConfig.#onRemoveService,
@@ -70,7 +71,19 @@ export class MerchantConfig extends ApplicationV2 {
     }
     const tables = [];
     for (const [i, tb] of this.data.tables.entries()) tables.push({ i, tb, doc: await fromUuid(tb.uuid).catch(() => null) });
-    return { stock, tables };
+    let goods = null;
+    if (this.tab === "stock" && goodsActive()) {
+      const pick = this.#goodsPick();
+      goods = { pick, cats: [], items: [] };
+      if (pick.open) {
+        goods.cats = await goodsCategories(pick.type);
+        const catName = Object.fromEntries(goods.cats.map(c => [c.key, c.name]));
+        goods.items = (await goodsCandidates(pick.type))
+          .filter(c => (!pick.category || c.category === pick.category) && (!pick.quality || c.quality === pick.quality))
+          .map(c => ({ ...c, catName: catName[c.category] ?? c.category }));
+      }
+    }
+    return { stock, tables, goods };
   }
 
   async _renderHTML(ctx) {
@@ -106,6 +119,16 @@ export class MerchantConfig extends ApplicationV2 {
 
   _onRender() {
     { const th = resolveTheme(this.data?.theme ?? "general"); applyPalette(this.element, th.ground, th.accent); }
+    const pickBox = this.element.querySelector(".dqm-goodspick");
+    pickBox?.addEventListener("toggle", () => { const p = this.#goodsPick(); if (p.open !== pickBox.open) { p.open = pickBox.open; this.render(); } });
+    for (const sel of this.element.querySelectorAll("[data-goods]")) {
+      sel.addEventListener("change", () => {
+        const p = this.#goodsPick();
+        p[sel.dataset.goods] = sel.value;
+        if (sel.dataset.goods === "type") p.category = "";
+        this.render();
+      });
+    }
     for (const input of this.element.querySelectorAll("[data-path]")) {
       input.addEventListener("change", ev => this.#onInput(ev));
     }
@@ -181,6 +204,53 @@ export class MerchantConfig extends ApplicationV2 {
       </div>`;
   }
 
+  /** Auswahlliste „Impcraft · Waren“: Händlertyp vorbelegt mit dem des Themes. */
+  #goodsPick() {
+    if (!this._goodsPick) {
+      const type = resolveTheme(this.data.theme ?? "general")?.stock?.goods?.type;
+      this._goodsPick = { open: false, type: GOODS_TYPES.includes(type) ? type : GOODS_TYPES[0], category: "", quality: "" };
+    }
+    return this._goodsPick;
+  }
+
+  #qualityRow() {
+    const q = this.data.quality ?? {};
+    const profile = settlementProfile(this.data.settlement, getStore().stock?.settlements);
+    const auto = profile ? qualityRange({}, profile) : null;
+    const sel = (field, v) => `<select data-path="quality.${field}">
+        <option value="">${esc(auto ? t("Config.QualityAuto", { q: t(`Quality.${auto[field]}`) }) : t("Config.QualityAny"))}</option>
+        ${QUALITIES.map(k => `<option value="${k}" ${v === k ? "selected" : ""}>${esc(t(`Quality.${k}`))}</option>`).join("")}</select>`;
+    return `<div class="dqm-stockroll">
+        <label>${esc(t("Config.Quality"))} ${sel("min", q.min)}</label>
+        <label>${esc(t("Config.QualityTo"))} ${sel("max", q.max)}</label>
+      </div>`;
+  }
+
+  #goodsPicker(goods) {
+    const p = goods.pick;
+    const typeOpts = GOODS_TYPES.map(k => `<option value="${k}" ${p.type === k ? "selected" : ""}>${esc(t(`Goods.Type.${k}`))}</option>`).join("");
+    const catOpts = [`<option value="">${esc(t("Goods.AllCategories"))}</option>`, ...goods.cats.map(c => `<option value="${esc(c.key)}" ${p.category === c.key ? "selected" : ""}>${esc(c.name)}</option>`)].join("");
+    const qOpts = [`<option value="">${esc(t("Goods.AllQualities"))}</option>`, ...QUALITIES.map(k => `<option value="${k}" ${p.quality === k ? "selected" : ""}>${esc(t(`Quality.${k}`))}</option>`)].join("");
+    const have = new Map(this.data.stock.map(e => [e.uuid, e.qty]));
+    const rows = goods.items.map(c => `<div class="dqm-goods-row ${c.commission ? "commission" : ""}">
+        <img src="${esc(c.img ?? "")}" alt="">
+        <span class="n">${esc(c.name)} <small>${esc(c.catName)}</small></span>
+        <span class="q q-${esc(c.quality)}">${esc(c.quality ? t(`Quality.${c.quality}`) : "")}</span>
+        <span class="p">${esc(fmtCp(Math.round(c.price * 100)))}</span>
+        ${c.commission ? `<span class="tag" data-tooltip="${esc(t("Goods.CommissionTip"))}">${esc(t("Goods.Commission"))}</span>`
+          : `<button type="button" class="icon" data-action="addGoods" data-uuid="${esc(c.uuid)}" data-tooltip="${esc(t("Goods.Add"))}">${have.has(c.uuid) ? `<small>${have.get(c.uuid)}</small> ` : ""}<i class="fa-solid fa-plus"></i></button>`}
+      </div>`).join("");
+    return `<details class="dqm-goodspick" ${p.open ? "open" : ""}>
+        <summary><i class="fa-solid fa-boxes-stacked"></i> ${esc(t("Goods.PickTitle"))}<i class="chev fa-solid ${p.open ? "fa-chevron-up" : "fa-chevron-down"}"></i></summary>
+        ${p.open ? `<div class="dqm-goods-filter">
+          <select data-goods="type">${typeOpts}</select>
+          <select data-goods="category">${catOpts}</select>
+          <select data-goods="quality">${qOpts}</select>
+        </div>
+        <div class="dqm-goods-list">${rows || `<p class="dqm-empty">${esc(t("Goods.None"))}</p>`}</div>` : ""}
+      </details>`;
+  }
+
   #stockTab(ctx) {
     const rows = ctx.stock.map(({ i, e, item }) => `
       <div class="dqm-crow-item ${item ? "" : "missing"}">
@@ -199,7 +269,9 @@ export class MerchantConfig extends ApplicationV2 {
         <label>${esc(t("Config.Settlement"))} <select data-path="settlement" data-rerender="1">${opts}</select></label>
         <button type="button" data-action="rollStock" ${st ? "" : "disabled"}><i class="fa-solid fa-dice"></i> ${esc(t("Config.RollStock"))}</button>
       </div>
+      ${ctx.goods ? this.#qualityRow() : ""}
       <p class="dqm-hint">${esc(t("Config.RollStockHint", { theme: resolveTheme(this.data.theme ?? "general").name }))}</p>
+      ${ctx.goods ? this.#goodsPicker(ctx.goods) : ""}
       <div class="dqm-drop" data-drop="stock"><i class="fa-solid fa-box-open"></i> ${esc(t("Config.DropStock"))}</div>
       <div class="dqm-list">${rows || `<p class="dqm-empty">${esc(t("Config.NoStock"))}</p>`}</div>`;
   }
@@ -298,7 +370,8 @@ export class MerchantConfig extends ApplicationV2 {
         </div>
         <span class="dqm-lab">${esc(t("Craft.CfgPacks"))}</span>
         <div class="dqm-packlist">${packs}</div>
-        <p class="dqm-hint">${esc(t("Craft.CfgHint"))}</p>` : ""}`;
+        <p class="dqm-hint">${esc(t("Craft.CfgHint"))}</p>
+        ${commissionType(d) ? `<p class="dqm-hint"><i class="fa-solid fa-boxes-stacked"></i> ${esc(t("Craft.CfgCommission"))}</p>` : ""}` : ""}`;
   }
 
   /* ---------------- Eingaben ---------------- */
@@ -324,6 +397,7 @@ export class MerchantConfig extends ApplicationV2 {
       const sv = this.#preset(key);
       if (sv) this.data.services.push(sv);
     }
+    if (GOODS_COMMISSION_TYPES.includes(th.stock?.goods?.type) && goodsActive()) this.data.craft = { ...craftSettings(this.data), enabled: true };
   }
 
   #preset(key) {
@@ -433,6 +507,15 @@ export class MerchantConfig extends ApplicationV2 {
 
   static #onAddCustom() {
     this.data.services.push({ id: randomId(), kind: "instant", name: t("Config.NewService"), description: "", price: 5, days: 1, target: null, effect: null, icon: "fa-solid fa-handshake" });
+    this.render();
+  }
+
+  /** Ware aus der Auswahlliste ins Lager: neu mit Menge 1, vorhandene Ware +1. */
+  static #onAddGoods(ev, target) {
+    const uuid = target.dataset.uuid;
+    const e = this.data.stock.find(x => x.uuid === uuid && !x.data);
+    if (e) { if (!e.infinite) e.qty = (Number(e.qty) || 0) + 1; }
+    else this.data.stock.push({ id: randomId(), uuid, qty: 1, infinite: false, hidden: false });
     this.render();
   }
 

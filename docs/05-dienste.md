@@ -48,5 +48,11 @@ Beim Händler lassen sich **nichtmagische Waffen und Rüstungen** in Auftrag geb
 
 Einrichten in der Händler-Konfiguration → Dienste → **Anfertigung**: einschalten, Zahl der Gehilfen, Arten (Waffen, Rüstungen) und die Kompendien, aus denen gefertigt wird.
 
+### Auftragsarbeiten aus Impcraft · Waren
+
+![Auftragsarbeiten beim Schmied](images/shop-commission.webp)
+
+Ist **Impcraft · Waren** aktiv, bietet der Schmied die 14 Meisterstücke der Schmiede (Waffen, Rüstungen, Werkzeug) immer als **Auftragsarbeiten** an – zusätzlich zu den gewählten Kompendien. Sie kommen nie ins Lager. Es gelten dieselben Regeln: Das Langschwert „Grenzwächter“ (600 GM) kostet 300 GM Anzahlung und braucht allein 60 Tage, mit 2 Gehilfen 20. Beim Theme Schmied ist die Anfertigung dann von Anfang an eingeschaltet.
+
 ---
 [← Verkaufen und Feilschen](04-verkaufen-feilschen.md) · [Übersicht](README.md) · weiter: [Geben und Tauschen →](06-geben-tauschen.md)

@@ -80,6 +80,13 @@ Hooks.once("init", () => {
     hint: "DQM.Settings.TradeInCombat.Hint",
     scope: "world", config: true, type: Boolean, default: false
   });
+  game.settings.register(MODULE_ID, "goodsLanguage", {
+    name: "DQM.Settings.GoodsLanguage.Name",
+    hint: "DQM.Settings.GoodsLanguage.Hint",
+    scope: "world", config: true, type: String, default: "auto",
+    choices: { auto: "DQM.Settings.GoodsLanguage.auto", de: "DQM.Settings.GoodsLanguage.de", en: "DQM.Settings.GoodsLanguage.en" },
+    onChange: () => import("./stock.mjs").then(m => m.clearStockCache())
+  });
   game.settings.register(MODULE_ID, "legacyMigrated", { scope: "world", config: false, type: Boolean, default: false });
 });
 

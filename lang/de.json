@@ -21,6 +21,13 @@
         "Name": "Vorlagen",
         "Label": "Vorlagen verwalten",
         "Hint": "Themes (Banner, Farben, Ankauf), Sprüche und Tabellen, Dienst-Vorlagen und Händler-Vorlagen bearbeiten, exportieren und importieren."
+      },
+      "GoodsLanguage": {
+        "Name": "Sprache der Impcraft-Waren",
+        "Hint": "Aus welchem Kompendium von „Impcraft · Waren“ der Händler würfelt und die Auswahlliste füllt. Automatisch = Sprache der Welt.",
+        "auto": "Automatisch",
+        "de": "Deutsch",
+        "en": "Englisch"
       }
     },
     "UI": {
@@ -400,11 +407,15 @@
       "RollStock": "Sortiment auswürfeln",
       "RollStockHint": "Würfelt Waren aus den Kompendien passend zum Theme „{theme}“ und zur Ortsgröße – in der Großstadt mehr und Teureres als im Dorf. Ersetzt das Lager bis auf unbegrenzte und gesperrte Waren. Erst „Speichern“ übernimmt es. Welche Waren ein Theme führt, legst du in der Vorlagen-Verwaltung fest.",
       "RollStockEmpty": "Keine passenden Waren gefunden – Warengruppen des Themes und Kompendien prüfen.",
-      "RollStockDone": "{n} Waren ausgewürfelt. Mit „Speichern“ übernehmen."
+      "RollStockDone": "{n} Waren ausgewürfelt. Mit „Speichern“ übernehmen.",
+      "Quality": "Qualität",
+      "QualityTo": "bis",
+      "QualityAuto": "{q} (nach Ortsgröße)",
+      "QualityAny": "– alle –"
     },
     "Theme": {
       "smith": {
-        "Name": "Schmied / Waffenhändler",
+        "Name": "Schmied",
         "Greet": {
           "friendly": "„Komm rein, das Feuer brennt schon. Was darf's sein?“|„Gute Klinge, schlechte Klinge – bei mir gibt's nur gute.“|„Pass auf die Funken auf. Schau dich ruhig um.“",
           "irritated": "„Mhm. Kauf was oder lass mich arbeiten.“|„Ich hab nicht den ganzen Tag.“",
@@ -510,6 +521,33 @@
           "angry": "„Für dich gibt's nur noch den Fisch von gestern.“"
         },
         "Purchase": "{owner} schlägt alles in geteertes Tuch ein: „Hält trocken, auch bei Sturm.“|{owner} wirft dir das Bündel zu und lacht rau."
+      },
+      "tailor": {
+        "Name": "Schneiderei",
+        "Greet": {
+          "friendly": "„Herein, herein! Stoff aus drei Ländern und Nähte, die halten.“|„Steh still, ich nehme gleich Maß. Was soll es werden?“",
+          "irritated": "„Vorsicht, die Nadeln! Und fass die Seide nicht mit schmutzigen Fingern an.“",
+          "angry": "„Für dich nähe ich nur noch gegen Vorkasse. Doppelt.“"
+        },
+        "Purchase": "{owner} faltet alles sorgfältig, schlägt es in Seidenpapier ein und bindet ein Band darum.|{owner} zupft einen letzten Faden ab: „Sitzt wie angegossen.“"
+      },
+      "herbalist": {
+        "Name": "Kräuterhändler",
+        "Greet": {
+          "friendly": "„Riech mal – frisch geschnitten heute früh. Wogegen soll es helfen?“|„Für jedes Zipperlein wächst ein Kraut. Sag mir, wo es zwickt.“",
+          "irritated": "„Leise, die Tinktur muss in Ruhe ziehen.“",
+          "angry": "„Für dich hab ich heute nur Brennnesseln.“"
+        },
+        "Purchase": "{owner} bindet die Kräuter mit Bast zusammen: „Trocken und dunkel lagern.“|{owner} füllt alles in Leinensäckchen und schreibt mit Kohle drauf, was drin ist."
+      },
+      "armory": {
+        "Name": "Waffen und Rüstungen",
+        "Greet": {
+          "friendly": "„Willkommen in der Rüstkammer. Klingen links, Panzer rechts.“|„Probier ruhig, wie sie in der Hand liegt – nur nicht schwingen.“",
+          "irritated": "„Anfassen nur mit Kaufabsicht.“",
+          "angry": "„Du willst handeln? Dann zahl erst mal den Kratzer im Schild.“"
+        },
+        "Purchase": "{owner} ölt die Klinge ein letztes Mal und schiebt sie in die Scheide.|{owner} zieht die Riemen fest: „Möge sie dich nie im Stich lassen.“"
       }
     },
     "Give": {
@@ -655,7 +693,9 @@
       "CfgHelpers": "Gehilfen in der Werkstatt",
       "CfgTypes": "Was wird gefertigt?",
       "CfgPacks": "Aus welchen Kompendien?",
-      "CfgHint": "Nur nichtmagische Waffen und Rüstungen mit Preis. Arbeitszeit = Preis in gp ÷ 10 Tage, geteilt durch (1 + Gehilfen)."
+      "CfgHint": "Nur nichtmagische Waffen und Rüstungen mit Preis. Arbeitszeit = Preis in gp ÷ 10 Tage, geteilt durch (1 + Gehilfen).",
+      "Commission": "Auftragsarbeiten",
+      "CfgCommission": "Mit „Impcraft · Waren“ bietet dieser Händler die Auftragsarbeiten seines Händlertyps immer an (beim Schmied 14 Meisterstücke). Die Kompendien oben kommen zusätzlich dazu."
     },
     "Migrate": {
       "Done": "Impcraft · Händler: Daten einer älteren Version übernommen ({actors} Händler, {settings} Einstellungen, {items} Items, {tokens} Tokens).",
@@ -782,7 +822,9 @@
       "SettleRarity": "Höchste Seltenheit",
       "SettlePrice": "Höchstpreis (GM)",
       "PacksTitle": "Kompendien",
-      "PacksHint": "Aus diesen Kompendien wird gewürfelt. Nichts angehakt = alle Item-Kompendien. Gibt es eine Ware mehrfach, gewinnt die neuere Fassung vor dem alten SRD."
+      "PacksHint": "Aus diesen Kompendien wird gewürfelt. Nichts angehakt = alle Item-Kompendien. Gibt es eine Ware mehrfach, gewinnt die neuere Fassung vor dem alten SRD.",
+      "SettleQmin": "Qualität ab",
+      "SettleQmax": "Qualität bis"
     },
     "Settlement": {
       "none": "– keine –",
@@ -813,6 +855,39 @@
       "tradeGood": "Handelswaren",
       "wand": "Zauberstäbe & Stäbe",
       "wondrous": "Wundersame Gegenstände & Ringe"
+    },
+    "Quality": {
+      "poor": "ärmlich",
+      "modest": "bescheiden",
+      "comfortable": "komfortabel",
+      "wealthy": "wohlhabend",
+      "aristocratic": "aristokratisch"
+    },
+    "Goods": {
+      "Type": {
+        "label": "Händlertyp",
+        "tavern": "Taverne",
+        "tailor": "Schneiderei",
+        "herbalist": "Kräuterhändler",
+        "bowyer": "Bogenmacher",
+        "alchemist": "Alchemist",
+        "armory": "Waffen und Rüstungen",
+        "bookseller": "Buchhandlung",
+        "magic": "Magieladen",
+        "smithy": "Schmiede",
+        "general": "Gemischtwaren"
+      },
+      "TypeNone": "– keine –",
+      "AllCategories": "Alle Ordner",
+      "AllQualities": "Alle Qualitäten",
+      "PickTitle": "Aus „Impcraft · Waren“ auswählen",
+      "None": "Keine Waren für diesen Filter.",
+      "Add": "Ins Lager (+1)",
+      "Commission": "Auftragsarbeit",
+      "CommissionTip": "Wird nicht vom Lager verkauft, sondern beim Schmied unter „Anfertigung“ bestellt.",
+      "ThemeTitle": "Impcraft · Waren",
+      "ThemeHint": "Aus diesen Ordnern würfelt der Händler. Die Qualität richtet sich nach Ortsgröße oder der Einstellung am Händler.",
+      "DndTitle": "Warengruppen aus den dnd5e-Kompendien"
     }
   }
 }

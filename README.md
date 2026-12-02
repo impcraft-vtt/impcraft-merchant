@@ -81,6 +81,9 @@ Jedes Theme bringt eigenes Banner, Farben, Begrüßungen, Ankaufsregeln und pass
 | Stallmeister | Unterstellen, Hufe beschlagen | Ausrüstung |
 | Hehler | – | fast alles, aber nur 30–40 % |
 | Hafenmarkt | Überfahrt | Proviant, Ausrüstung, Beute |
+| Schneiderei (v0.13) | Reparieren, Rüstung anpassen | Ausrüstung, Schätze, Beute |
+| Kräuterhändler (v0.13) | Gift bestimmen | Verbrauchsgüter, Tränke, Beute |
+| Waffen und Rüstungen (v0.13) | Reparieren, Rüstung anpassen, Versilbern | Waffen, Rüstungen |
 
 Das Zimmer in der Taverne löst keine Rast aus – die Spieler starten ihre lange Rast danach selbst. Alle Vorgaben lassen sich pro Händler ändern; ein eigenes Ladenbild ersetzt das Theme-Banner.
 
@@ -120,6 +123,7 @@ Inoffizielles Fan-Modul, nicht mit Wizards of the Coast verbunden. Es liefert ke
 - Beim Auswürfeln kommen auch allgemeine Schriftrollen wie „Spell Scroll, Level 1“ ins Lager, die keinen bestimmten Zauber enthalten. Wer das nicht will, legt sie beim Theme unter „Nie anbieten“ ab.
 
 ## Änderungen
+- **0.13.0** – **Anbindung an „Impcraft · Waren“** (optional): Themes würfeln zusätzlich aus dem passenden Händlertyp, die Ordner sind eigene Warengruppen und lassen sich je Theme abwählen · nur in einer Sprache (Einstellung: automatisch, Deutsch, Englisch) · neue **Qualität** am Händler (ärmlich bis aristokratisch), ohne Angabe nach Ortsgröße · **Auswahlliste** im Reiter Sortiment mit Filter nach Händlertyp, Ordner und Qualität · Auftragsarbeiten der Schmiede laufen beim Schmied als Anfertigung (Anzahlung, Arbeitszeit nach 2024-Regeln), nie als Lagerware · drei neue Themes mit eigenen Bannern: **Schneiderei**, **Kräuterhändler**, **Waffen und Rüstungen**; „Schmied / Waffenhändler“ heißt jetzt „Schmied“ · behoben: seit 0.12.0 konnten Waren von Impcraft · Waren in beiden Sprachen gleichzeitig ins Lager kommen · Taverne und Schneiderei ohne Werkzeug als feste Ware.
 - **0.12.0** – **Sortiment auswürfeln:** Ortsgröße Dorf, Stadt oder Großstadt wählen, und der Händler bekommt Waren aus den Kompendien passend zu seinem Theme – in der Großstadt mehr, teurer und auch Selteneres · je Theme Warengruppen, feste Waren und „nie anbieten“ in der Vorlagen-Verwaltung, dazu ein Probewurf · neuer Reiter „Sortiment“ für Ortsgrößen und Kompendien · Nachschub ohne Tabellen würfelt das Sortiment neu · API: `createMerchant(…, { settlement })`, `rollStock()`, `listSettlements()` · Feilschen, Menge beim Verkauf und Entfernen-Abfrage im Look des Ladens, Feilschen nennt den vollen Händlernamen.
 - **0.11.2** – Fehler behoben: Wurde ein gekauftes Item wieder verkauft und danach beides rückgängig gemacht, blieb ein Exemplar übrig (der Verkauf legte es beim Rückgängigmachen doppelt an) · Kit-Knöpfe ohne roten Foundry-Fokusrahmen.
 - **0.11.1** – Schließen- und Menü-Knopf oben rechts in den Fenstern wieder im Foundry-Standard (das Knopf-Styling des Landingpage-Looks gilt nur noch im Fensterinhalt).

@@ -2,9 +2,9 @@
 
 Jedes Theme bringt Banner, Farben, Begrüßungen, Ankaufsregeln und passende Dienst-Vorlagen mit. Das Theme wird in der Händler-Konfiguration (Reiter Allgemein) gewählt. Alle Vorgaben lassen sich pro Händler ändern, ein eigenes Ladenbild ersetzt das Banner. Eigene Themes legst du in der [Vorlagen-Verwaltung](08-vorlagen.md) an.
 
-### Schmied / Waffenhändler
+### Schmied
 ![Schmied](../assets/banners/smith.webp)
-Dienste: Ausrüstung reparieren, Rüstung anpassen, Waffe versilbern · Ankauf: Waffen und Rüstungen 50 %, Werkzeug 40 %, Ausrüstung 20 %
+Dienste: Ausrüstung reparieren, Rüstung anpassen, Waffe versilbern, Anfertigung · Ankauf: Waffen und Rüstungen 50 %, Werkzeug 40 %, Ausrüstung 20 % · Impcraft · Waren: Schmiede (als Auftragsarbeiten)
 
 ### Zauberladen
 ![Zauberladen](../assets/banners/arcane.webp)
@@ -46,11 +46,25 @@ Dienste: Unterstellen, Hufe beschlagen · Ankauf: Ausrüstung 40 %, Werkzeug 30 
 ![Hehler](../assets/banners/fence.webp)
 Dienste: keine · Ankauf: fast alles, aber nur 30 % (Schätze und Beute 40 %)
 
+### Schneiderei
+![Schneiderei](../assets/banners/tailor.webp)
+Dienste: Ausrüstung reparieren, Rüstung anpassen · Ankauf: Ausrüstung und Schätze 40 %, Beute 30 % · Impcraft · Waren: Schneiderei
+
+### Kräuterhändler
+![Kräuterhändler](../assets/banners/herbalist.webp)
+Dienste: Gift bestimmen · Ankauf: Verbrauchsgüter und Tränke 40 %, Beute 30 % · Impcraft · Waren: Kräuterhändler
+
+### Waffen und Rüstungen
+![Waffen und Rüstungen](../assets/banners/armory.webp)
+Dienste: Ausrüstung reparieren, Rüstung anpassen, Waffe versilbern · Ankauf: Waffen und Rüstungen 50 % · Impcraft · Waren: Waffen und Rüstungen
+
 ### Hafenmarkt
 ![Hafenmarkt](../assets/banners/harbor.webp)
 Dienste: Überfahrt buchen · Ankauf: Schätze 50 %, Verbrauchsgüter, Ausrüstung und Beute 40 %
 
 ---
+
+**Impcraft · Waren:** Ist das Modul aktiv, würfelt ein Theme zusätzlich aus dem passenden Händlertyp: Zauberladen → Magieladen, Alchemist → Alchemist, Gemischtwaren → Gemischtwaren, Taverne → Taverne, Bogner → Bogenmacher, Schreiber → Buchhandlung, dazu die drei neuen Themes oben. Tempel, Juwelier, Stallmeister, Hehler und Hafenmarkt haben keinen eigenen Händlertyp.
 
 **Bildnachweis:** Die Banner sind KI-generiert (Magnific) und für die Verwendung mit diesem Modul bestimmt. Sie dürfen nicht einzeln weiterverbreitet oder verkauft werden.
 

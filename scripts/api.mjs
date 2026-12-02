@@ -2,7 +2,7 @@
  * Öffentliche Schnittstelle für andere Module (z. B. impcraft-nscgenerator).
  * game.modules.get("impcraft-merchant").api – rein additiv, apiVersion 1.
  */
-import { CATEGORIES } from "./constants.mjs";
+import { CATEGORIES, GOODS_ID, GOODS_COMMISSION_TYPES } from "./constants.mjs";
 import { getMerchant, setMerchant } from "./data.mjs";
 import {
   listThemes as registryThemes, resolveTheme, resolveService, serviceFromPreset,
@@ -49,6 +49,11 @@ export function applyThemeDefaults(merchant, themeKey) {
     if (merchant.services.some(s => s.presetKey === key)) continue;
     const sv = serviceFromPreset(key);
     if (sv) merchant.services.push(sv);
+  }
+  // Schmied mit Impcraft · Waren: Auftragsarbeiten laufen über die Anfertigung
+  if (GOODS_COMMISSION_TYPES.includes(th.stock?.goods?.type) && game.modules?.get?.(GOODS_ID)?.active) {
+    const base = { packs: [], types: ["weapon", "armor"], helpers: 0 };
+    merchant.craft = { ...base, ...(merchant.craft ?? {}), enabled: true };
   }
   return merchant;
 }

@@ -98,7 +98,7 @@ export function resolveTheme(key, store = getStore()) {
     accent: o.accent || base.accent, ground: o.ground || base.ground,
     buy: o.buy ? clone(o.buy) : clone(base.buy),
     services: Array.isArray(o.services) ? [...o.services] : [...base.services],
-    stock: o.stock ? normStock(o.stock) : builtinStock(base),
+    stock: o.stock ? withGoods(normStock(o.stock), o.stock, base) : builtinStock(base),
     hidden: !!o.hidden,
     changed: !!ov && !!builtin && Object.keys(ov).some(k => k !== "lines")
   };
@@ -142,12 +142,25 @@ export function themeOverride(key, edited, store) {
 /** Sortiment-Regeln eines eingebauten Themes; feste Waren über die Werkzeug-UUIDs von dnd5e. */
 export function builtinStock(theme) {
   const ids = globalThis.CONFIG?.DND5E?.toolIds ?? {};
-  return { groups: [...(theme?.stock?.groups ?? [])], include: (theme?.stock?.base ?? []).map(k => ids[k]).filter(Boolean), exclude: [] };
+  const goods = theme?.stock?.goods ? { type: theme.stock.goods, categories: null } : null;
+  return { groups: [...(theme?.stock?.groups ?? [])], include: (theme?.stock?.base ?? []).map(k => ids[k]).filter(Boolean), exclude: [], goods };
 }
 
+/**
+ * goods = { type, categories } – Händlertyp aus Impcraft · Waren; categories null = alle Ordner.
+ * Fehlt goods ganz (Anpassungen aus 0.12), gilt der eingebaute Händlertyp weiter.
+ */
 export function normStock(st) {
   const arr = a => (Array.isArray(a) ? [...new Set(a.filter(x => typeof x === "string" && x))] : []);
-  return { groups: arr(st?.groups), include: arr(st?.include), exclude: arr(st?.exclude) };
+  const g = st?.goods;
+  const goods = g && typeof g === "object" && typeof g.type === "string" && g.type
+    ? { type: g.type, categories: Array.isArray(g.categories) ? arr(g.categories) : null } : null;
+  return { groups: arr(st?.groups), include: arr(st?.include), exclude: arr(st?.exclude), goods };
+}
+
+function withGoods(st, raw, base) {
+  if (!raw || !("goods" in raw)) st.goods = builtinStock(base).goods;
+  return st;
 }
 
 function sameBuy(a, b) {
