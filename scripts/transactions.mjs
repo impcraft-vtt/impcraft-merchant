@@ -550,9 +550,10 @@ export async function undoLast(mActor) {
       else await it.delete();
     }
     if (rec.removed?.length) {
+      // Erst aufteilen, dann anlegen – sonst würde ein gerade wiederhergestelltes Item als „belegt“ gelten und doppelt entstehen.
       const free = rec.removed.filter(d => !buyer.items.has(d._id));
-      if (free.length) await buyer.createEmbeddedDocuments("Item", free, { keepId: true });
       const taken = rec.removed.filter(d => buyer.items.has(d._id)).map(d => { const c = { ...d }; delete c._id; return c; });
+      if (free.length) await buyer.createEmbeddedDocuments("Item", free, { keepId: true });
       if (taken.length) await buyer.createEmbeddedDocuments("Item", taken);
     }
     if (rec.identified) await buyer.items.get(rec.identified.itemId)?.update({ "system.identified": false });

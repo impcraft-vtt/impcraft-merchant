@@ -108,11 +108,15 @@ Das Zimmer in der Taverne löst keine Rast aus – die Spieler starten ihre lang
 
 Außerdem: `openShop(actor)`, `openConfig(actor)`, `restock(actor)`, `openTradeMenu(actor)`, `openGiveItem(item, recipient)`, `openTemplates()`.
 
+## Rechtliches
+Inoffizielles Fan-Modul, nicht mit Wizards of the Coast verbunden. Es liefert keine Inhalte aus D&D-Büchern mit, sondern arbeitet mit den Kompendien in deiner Welt. Regelbegriffe entsprechen dem SRD 5.2 (CC-BY-4.0).
+
 ## Bekannte Grenzen
 - Bündel (z. B. 20 Pfeile) werden zum Bündelpreis angekauft. Angebrochene Bündel zahlen anteilig, landen aber nicht im Händlerlager.
 - Rückgängig betrifft nur die letzte Transaktion eines Händlers (bis zu 10 nacheinander).
 
 ## Änderungen
+- **0.11.2** – Fehler behoben: Wurde ein gekauftes Item wieder verkauft und danach beides rückgängig gemacht, blieb ein Exemplar übrig (der Verkauf legte es beim Rückgängigmachen doppelt an) · Kit-Knöpfe ohne roten Foundry-Fokusrahmen.
 - **0.11.1** – Schließen- und Menü-Knopf oben rechts in den Fenstern wieder im Foundry-Standard (das Knopf-Styling des Landingpage-Looks gilt nur noch im Fensterinhalt).
 - **0.11.0** – Neues Feld **Ladenname**: steht im Laden groß als Titel, darunter klein der Name des Händlers · Modul-API für andere Module (`apiVersion: 1`): `listThemes()`, `listMerchantTemplates()`, `createMerchant(actor, { theme, template, shopName, restock })` – damit richtet z. B. der NSC-Generator Händler direkt ein.
 - **0.10.0** – Neuer Look im Stil der Impcraft-Landingpage: Schrift Spectral, Gold als Akzent, Zier-Rahmen und Kit-Knöpfe · jedes Theme hat eine eigene dunkle **Grundfarbe** (Nachtblau, Waldgrün, Violett, Tiefseeblau …), Rahmen und Flächen werden daraus berechnet · in der Vorlagen-Verwaltung Grundfarbe und Akzent statt vier Einzelfarben · Chat-Karten im selben Stil.

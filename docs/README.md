@@ -18,6 +18,7 @@ Immersive Läden für **Foundry VTT V14** mit **dnd5e 6.x**: gemalte Banner, Hä
 | [Vorlagen-Verwaltung](08-vorlagen.md) | Themes, Sprüche, Dienst- und Händler-Vorlagen anpassen |
 | [Einstellungen und SL-Werkzeuge](09-einstellungen.md) | Moduleinstellungen, SL-Reiter, Rückgängig |
 | [Fragen und bekannte Grenzen](10-fragen.md) | Häufige Fragen |
+| [Modul-API](11-api.md) | Händler per Makro oder aus anderen Modulen anlegen |
 
 Die Liste der Änderungen steht im [README](../README.md#änderungen).
 

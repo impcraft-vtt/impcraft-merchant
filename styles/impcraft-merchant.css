@@ -513,3 +513,7 @@
 
 /* v0.11 – Ladenname mit Händlername darunter */
 .impcraft-merchant .dqm-names .dqm-owner { margin-top: -2px; font-size: 13px; letter-spacing: .14em; font-weight: 600; text-transform: uppercase; color: var(--dqm-acc); text-shadow: 0 1px 4px rgba(0,0,0,.9); }
+
+/* v0.11.2 – Fokus der Kit-Knöpfe: kein roter Foundry-Rahmen, beim Tastatur-Fokus ein dezenter Goldrahmen */
+.impcraft-merchant :is(.dqm-tabs > button, .dqm-pay, .dqm-kit, .dqm-cfg-head .dqm-save):focus { box-shadow: none; outline: none; }
+.impcraft-merchant :is(.dqm-tabs > button, .dqm-pay, .dqm-kit, .dqm-cfg-head .dqm-save):focus-visible { outline: 1px solid var(--dqm-acc); outline-offset: 3px; }
