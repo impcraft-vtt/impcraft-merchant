@@ -22,6 +22,7 @@ export function listThemes() {
     name: th.name,
     ground: th.ground,
     accent: th.accent,
+    banner: th.banner || null,   // ab 0.13.1: Pfad zum Banner (2000 × 450), auch bei eigenen Themes
     serviceNames: th.services.map(k => resolveService(k)?.name).filter(Boolean)
   }));
 }

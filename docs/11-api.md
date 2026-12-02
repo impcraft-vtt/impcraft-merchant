@@ -12,7 +12,7 @@ Sie steht ab dem `init`-Hook bereit. `api.apiVersion` ist aktuell `1`; neue Funk
 
 | Funktion | Rückgabe |
 |---|---|
-| `listThemes()` | `[{ key, name, ground, accent, serviceNames }]` – alle sichtbaren Themes inklusive eigener, ohne ausgeblendete |
+| `listThemes()` | `[{ key, name, ground, accent, banner, serviceNames }]` – alle sichtbaren Themes inklusive eigener, ohne ausgeblendete |
 | `listMerchantTemplates()` | `[{ id, name, theme }]` – die gespeicherten Händler-Vorlagen |
 | `listSettlements()` | `[{ key, name }]` – die Ortsgrößen `village`, `town`, `city` (ab 0.12.0) |
 | `await createMerchant(actor, { theme, template = null, shopName = null, settlement = null, restock = true })` | die gespeicherten Händlerdaten |
